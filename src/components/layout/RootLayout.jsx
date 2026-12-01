@@ -1,4 +1,4 @@
-import { Link, NavLink, Outlet, useLocation } from 'react-router'
+import { Link, Outlet, useLocation } from 'react-router'
 import seatlyLogo from '../../assets/seatly-logo-dark.png'
 import { useAuth } from '../../hooks/useAuth.js'
 
@@ -31,7 +31,7 @@ function SiteHeader() {
           {navLinks.map(({ label, hash }) => {
             const isActive = activeHash === hash
             return (
-              <NavLink
+              <Link
                 key={hash}
                 to={{ pathname: '/', hash }}
                 aria-current={isActive ? 'page' : undefined}
@@ -40,7 +40,7 @@ function SiteHeader() {
                 }`}
               >
                 {label}
-              </NavLink>
+              </Link>
             )
           })}
         </nav>
