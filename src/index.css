@@ -1,0 +1,31 @@
+@import 'tailwindcss';
+
+/* Seatly brand palette — from Seatly_UI_UX_Showcase.pdf (Brand / Design System) */
+@theme {
+  --color-vermilion: #96190f;
+  --color-brand-red: #b83324;
+  --color-nile-teal: #366664;
+  --color-alabaster: #fff8f6;
+  --color-espresso: #261816;
+  --color-aegean-blue: #005177;
+
+  /* Fonts: Afacad Flux (headlines), Instrument Sans (interface), Source Code Pro (ticket references) */
+  --font-headline: "Afacad Flux", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-alabaster font-sans text-espresso antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-headline;
+  }
+}
