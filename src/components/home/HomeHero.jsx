@@ -9,7 +9,7 @@ const highlights = [
   { icon: 'verified_user', label: 'Zero Service Fees' },
 ]
 
-function HomeHero({ search, category, onSearch, featuredEvent, isFeaturedLoading }) {
+function HomeHero({ onSearch, featuredEvent, isFeaturedLoading }) {
   const handleSubmit = (event) => {
     event.preventDefault()
     const form = new FormData(event.currentTarget)
@@ -49,7 +49,6 @@ function HomeHero({ search, category, onSearch, featuredEvent, isFeaturedLoading
               <input
                 type="search"
                 name="search"
-                defaultValue={search}
                 maxLength={100}
                 placeholder="Search events or venues..."
                 className="min-h-11 w-full rounded-lg bg-transparent pr-3 pl-10 text-sm placeholder:text-muted focus:ring-2 focus:ring-vermilion/40 focus:outline-none"
@@ -60,7 +59,6 @@ function HomeHero({ search, category, onSearch, featuredEvent, isFeaturedLoading
               <Icon name="expand_more" className="pointer-events-none absolute right-3 text-[20px] text-muted" />
               <select
                 name="category"
-                defaultValue={category}
                 className="min-h-11 w-full cursor-pointer appearance-none rounded-lg bg-transparent pr-10 pl-3 text-sm focus:ring-2 focus:ring-vermilion/40 focus:outline-none"
               >
                 <option value="">All Categories</option>
