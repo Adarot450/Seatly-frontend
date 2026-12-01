@@ -1,0 +1,33 @@
+const EVENT_TIME_ZONE = 'Africa/Cairo'
+
+const dayFormatter = new Intl.DateTimeFormat('en-GB', {
+  weekday: 'short',
+  day: 'numeric',
+  month: 'short',
+  timeZone: EVENT_TIME_ZONE,
+})
+
+const timeFormatter = new Intl.DateTimeFormat('en-GB', {
+  hour: '2-digit',
+  minute: '2-digit',
+  hour12: false,
+  timeZone: EVENT_TIME_ZONE,
+})
+
+const priceFormatter = new Intl.NumberFormat('en-EG', {
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 2,
+})
+
+export function formatEventDate(iso) {
+  const date = new Date(iso)
+  return `${dayFormatter.format(date)} · ${timeFormatter.format(date)}`
+}
+
+export function formatPrice(amount) {
+  return `EGP ${priceFormatter.format(amount)}`
+}
+
+export function toDateParam(date) {
+  return date.toLocaleDateString('en-CA', { timeZone: EVENT_TIME_ZONE })
+}
