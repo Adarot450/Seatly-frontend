@@ -1,0 +1,105 @@
+import { Link, useLocation, useNavigate } from 'react-router'
+import { AuthCard, FormError, SubmitButton } from '../components/auth/AuthCard.jsx'
+import AuthLayout from '../components/auth/AuthLayout.jsx'
+import FormField from '../components/auth/FormField.jsx'
+import { useAuth } from '../hooks/useAuth.js'
+import { useZodForm } from '../hooks/useZodForm.js'
+import { applyServerErrors } from '../lib/forms.js'
+import { loginSchema } from '../schemas/auth.js'
+
+const stats = [
+  { value: '8', label: 'Event Categories' },
+  { value: '3', label: 'Booking Modes' },
+  { value: 'EGP 0', label: 'Service Fees' },
+]
+
+function LoginPage() {
+  const { login } = useAuth()
+  const navigate = useNavigate()
+  const location = useLocation()
+  const redirectTo = location.state?.from ?? '/'
+
+  const {
+    register,
+    handleSubmit,
+    setError,
+    formState: { errors, isSubmitting },
+  } = useZodForm(loginSchema, { defaultValues: { email: '', password: '' } })
+
+  const onSubmit = async (credentials) => {
+    try {
+      await login(credentials)
+      navigate(redirectTo, { replace: true })
+    } catch (error) {
+      if (error.status === 401) {
+        setError('root.server', { type: 'server', message: 'Incorrect email or password.' })
+      } else {
+        applyServerErrors(setError, error, ['email', 'password'])
+      }
+    }
+  }
+
+  return (
+    <AuthLayout
+      headline={
+        <>
+          Your front-row pass
+          <br className="hidden lg:block" /> to Egypt&apos;s live culture.
+        </>
+      }
+      description="Access your reserved seats, browse individual digital QR tickets, and manage upcoming reservations across Cairo, Giza, Alexandria, and El Alamein."
+      highlights={
+        <dl className="grid grid-cols-3 gap-4">
+          {stats.map(({ value, label }) => (
+            <div key={label} className="flex flex-col-reverse">
+              <dt className="text-xs tracking-[0.01em] text-outline-variant">{label}</dt>
+              <dd className="font-headline text-[22px] leading-7 font-semibold text-white tabular-nums">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      }
+      eyebrow="Customer Sign In"
+      title="Welcome back"
+      subtitle="Sign in to manage your bookings and digital QR tickets."
+    >
+      <AuthCard footerText="New to Seatly?" footerLinkText="Create an account" footerLinkTo="/register" footerLinkState={location.state}>
+        <form noValidate onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
+          <FormError message={errors.root?.server?.message} />
+          <FormField
+            label="Email address"
+            type="email"
+            autoComplete="email"
+            placeholder="name@example.com"
+            error={errors.email?.message}
+            {...register('email')}
+            required
+          />
+          <FormField
+            label="Password"
+            type="password"
+            autoComplete="current-password"
+            placeholder="Enter your password"
+            error={errors.password?.message}
+            {...register('password')}
+            required
+          />
+          <SubmitButton isSubmitting={isSubmitting} submittingText="Signing in…">
+            Sign In to Seatly
+          </SubmitButton>
+        </form>
+      </AuthCard>
+
+      <div className="text-center">
+        <Link
+          to="/"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.02em] text-muted hover:text-espresso"
+        >
+          <span aria-hidden="true">←</span>
+          Continue browsing as Guest
+        </Link>
+      </div>
+    </AuthLayout>
+  )
+}
+
+export default LoginPage
