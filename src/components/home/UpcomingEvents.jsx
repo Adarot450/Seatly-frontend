@@ -1,25 +1,21 @@
+import Button from '../ui/Button.jsx'
 import Icon from '../ui/Icon.jsx'
+import StatusPanel from '../ui/StatusPanel.jsx'
 import EventCard, { EventCardSkeleton } from './EventCard.jsx'
 
 const SKELETON_COUNT = 3
 
-function StatusPanel({ icon, title, children }) {
-  return (
-    <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-outline-variant bg-white px-6 py-12 text-center">
-      <Icon name={icon} className="text-[32px] text-vermilion" />
-      <p className="text-lg leading-[26px] font-semibold">{title}</p>
-      {children}
-    </div>
-  )
+function buildCatalogLink(search, category) {
+  const params = new URLSearchParams()
+  if (search) params.set('q', search)
+  if (category) params.set('category', category)
+  const query = params.toString()
+  return query ? `/events?${query}` : '/events'
 }
-
-const secondaryButton =
-  'inline-flex min-h-11 items-center justify-center gap-1 rounded-lg border border-outline-variant bg-white px-4 text-sm font-semibold tracking-[0.01em] text-espresso transition-colors duration-[120ms] ease-out hover:bg-surface-container-low focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-70'
 
 function UpcomingEvents({
   sectionRef,
   data,
-  canShowMore,
   error,
   isLoading,
   search,
@@ -27,10 +23,9 @@ function UpcomingEvents({
   isAuthenticated,
   onRetry,
   onClearFilters,
-  onShowMore,
 }) {
   const events = data?.items ?? []
-  const hasMore = canShowMore && data ? events.length < data.totalItems : false
+  const hasMore = data ? events.length < data.totalItems : false
   const isFiltered = Boolean(search || category)
   const heading = search ? 'Search results' : category ? category : 'Upcoming in Cairo & Beyond'
 
@@ -39,10 +34,10 @@ function UpcomingEvents({
     content = (
       <StatusPanel icon="error" title="We couldn't load events">
         <p className="text-sm text-muted">{error.message}</p>
-        <button type="button" onClick={onRetry} className={secondaryButton}>
+        <Button onClick={onRetry}>
           <Icon name="refresh" className="text-[18px]" />
           Try again
-        </button>
+        </Button>
       </StatusPanel>
     )
   } else if (isLoading && !data) {
@@ -59,9 +54,9 @@ function UpcomingEvents({
         <p className="text-sm text-muted">
           {search ? 'Try a different name or venue, or another category.' : 'Try another category, or check back soon.'}
         </p>
-        <button type="button" onClick={onClearFilters} className={secondaryButton}>
+        <Button onClick={onClearFilters}>
           Clear filters
-        </button>
+        </Button>
       </StatusPanel>
     ) : (
       <StatusPanel icon="calendar_month" title="No upcoming events yet">
@@ -84,9 +79,10 @@ function UpcomingEvents({
         {error && <p role="alert" className="mt-4 text-sm text-error">{error.message}</p>}
         {hasMore && (
           <div className="mt-8 flex justify-center">
-            <button type="button" onClick={onShowMore} disabled={isLoading} className={secondaryButton}>
-              {isLoading ? 'Loading…' : 'Show more events'}
-            </button>
+            <Button to={buildCatalogLink(search, category)}>
+              Show more events
+              <Icon name="arrow_forward" className="text-[18px]" />
+            </Button>
           </div>
         )}
       </>
@@ -117,9 +113,9 @@ function UpcomingEvents({
           </p>
         </div>
         {isFiltered && (
-          <button type="button" onClick={onClearFilters} className={secondaryButton}>
+          <Button onClick={onClearFilters}>
             Clear filters
-          </button>
+          </Button>
         )}
       </div>
       <div aria-live="polite">{content}</div>
