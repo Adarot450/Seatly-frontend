@@ -12,6 +12,7 @@
   "dependencies": {
     "@hookform/resolvers": "^7.0.10",
     "axios": "^1.21.1",
+    "qrcode": "^1.5.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-hook-form": "^7.92.0",

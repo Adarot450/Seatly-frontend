@@ -6,7 +6,7 @@ import SeatAvailability from './SeatAvailability.jsx'
 function EventCard({ event }) {
   return (
     <Link
-      to={`/events/${event.eventId}`}
+      to={`/events/${event.eventId}/book`}
       className="group flex h-full flex-col overflow-hidden rounded-xl border border-outline-variant bg-white transition-colors duration-[120ms] ease-out hover:border-vermilion focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none"
     >
       <EventImage src={event.imageUrl} alt={event.title} className="h-48 w-full" />
