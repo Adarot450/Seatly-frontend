@@ -1,6 +1,7 @@
 import { createBrowserRouter } from 'react-router'
 import { GuestOnly } from '../components/auth/RouteGuards.jsx'
 import RootLayout from '../components/layout/RootLayout.jsx'
+import EventsPage from '../pages/EventsPage.jsx'
 import HomePage from '../pages/HomePage.jsx'
 import LoginPage from '../pages/LoginPage.jsx'
 import NotFoundPage from '../pages/NotFoundPage.jsx'
@@ -19,6 +20,7 @@ export const router = createBrowserRouter([
     element: <RootLayout />,
     children: [
       { index: true, element: <HomePage /> },
+      { path: 'events', element: <EventsPage /> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

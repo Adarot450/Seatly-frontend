@@ -1,15 +1,15 @@
 import { useCallback, useEffect, useState } from 'react'
 import { getEvents } from '../api/events.js'
 
-export function useEvents({ search, category, pageSize }) {
+export function useEvents({ search, category, startDate, endDate, pageNumber, pageSize }) {
   const [attempt, setAttempt] = useState(0)
-  const filterKey = JSON.stringify([search, category])
-  const requestKey = JSON.stringify([filterKey, pageSize, attempt])
+  const filterKey = JSON.stringify([search, category, startDate, endDate])
+  const requestKey = JSON.stringify([filterKey, pageNumber, pageSize, attempt])
   const [result, setResult] = useState({ key: null, filterKey: null, data: null, error: null })
 
   useEffect(() => {
     const controller = new AbortController()
-    getEvents({ search, category, pageSize }, { signal: controller.signal })
+    getEvents({ search, category, startDate, endDate, pageNumber, pageSize }, { signal: controller.signal })
       .then((data) => setResult({ key: requestKey, filterKey, data, error: null }))
       .catch((error) => {
         if (controller.signal.aborted) return
@@ -21,7 +21,7 @@ export function useEvents({ search, category, pageSize }) {
         }))
       })
     return () => controller.abort()
-  }, [requestKey, filterKey, search, category, pageSize])
+  }, [requestKey, filterKey, search, category, startDate, endDate, pageNumber, pageSize])
 
   const retry = useCallback(() => setAttempt((n) => n + 1), [])
   const isLoading = result.key !== requestKey

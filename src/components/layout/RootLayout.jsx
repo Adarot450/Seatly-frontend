@@ -1,6 +1,7 @@
-import { Link, Outlet, useLocation } from 'react-router'
+import { Link, Outlet, ScrollRestoration, useLocation } from 'react-router'
 import seatlyLogo from '../../assets/seatly-logo-dark.png'
 import { useAuth } from '../../hooks/useAuth.js'
+import Button from '../ui/Button.jsx'
 
 const CURRENT_YEAR = new Date().getFullYear()
 
@@ -8,12 +9,6 @@ const navLinks = [
   { label: 'Discover', hash: '#discover' },
   { label: 'Categories', hash: '#categories' },
 ]
-
-const outlineButton =
-  'inline-flex min-h-10 items-center justify-center rounded-lg border border-outline-variant bg-white px-4 text-sm font-semibold tracking-[0.01em] text-espresso transition-colors duration-[120ms] ease-out hover:bg-surface-container-low focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none'
-
-const primaryButton =
-  'inline-flex min-h-10 items-center justify-center rounded-lg bg-vermilion px-4 text-sm font-semibold tracking-[0.01em] text-white transition-colors duration-[120ms] ease-out hover:bg-brand-red focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:ring-offset-2 focus-visible:outline-none'
 
 function SiteHeader() {
   const { isAuthenticated, user, logout } = useAuth()
@@ -49,18 +44,18 @@ function SiteHeader() {
           {isAuthenticated ? (
             <>
               <span className="hidden text-sm text-muted sm:inline">Hi, {user.fullName}</span>
-              <button type="button" onClick={logout} className={outlineButton}>
+              <Button size="sm" onClick={logout}>
                 Sign Out
-              </button>
+              </Button>
             </>
           ) : (
             <>
-              <Link to="/login" state={{ from: location.pathname + location.search }} className={outlineButton}>
+              <Button size="sm" to="/login" state={{ from: location.pathname + location.search }}>
                 Sign In
-              </Link>
-              <Link to="/register" state={{ from: location.pathname + location.search }} className={primaryButton}>
+              </Button>
+              <Button size="sm" variant="primary" to="/register" state={{ from: location.pathname + location.search }}>
                 Create Account
-              </Link>
+              </Button>
             </>
           )}
         </div>
@@ -91,6 +86,7 @@ function RootLayout() {
         <Outlet />
       </main>
       <SiteFooter />
+      <ScrollRestoration />
     </div>
   )
 }
