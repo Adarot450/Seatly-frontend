@@ -47,7 +47,7 @@ function FeaturedEventCard({ event, isLoading }) {
           </span>
         </div>
         <Link
-          to={`/events/${event.eventId}`}
+          to={`/events/${event.eventId}/book`}
           className="inline-flex min-h-11 items-center gap-1 rounded-lg bg-vermilion px-6 text-sm font-semibold tracking-[0.01em] whitespace-nowrap text-white transition-colors duration-[120ms] ease-out hover:bg-brand-red focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:ring-offset-2 focus-visible:outline-none"
         >
           {isSoldOut ? 'View Event' : 'Select Seats'}

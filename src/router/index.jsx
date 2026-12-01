@@ -1,11 +1,14 @@
 import { createBrowserRouter } from 'react-router'
-import { GuestOnly } from '../components/auth/RouteGuards.jsx'
+import { GuestOnly, RequireAuth } from '../components/auth/RouteGuards.jsx'
+import BookingConfirmationPage from '../pages/BookingConfirmationPage.jsx'
 import RootLayout from '../components/layout/RootLayout.jsx'
 import EventsPage from '../pages/EventsPage.jsx'
 import HomePage from '../pages/HomePage.jsx'
 import LoginPage from '../pages/LoginPage.jsx'
 import NotFoundPage from '../pages/NotFoundPage.jsx'
 import RegisterPage from '../pages/RegisterPage.jsx'
+import ReservationReviewPage from '../pages/ReservationReviewPage.jsx'
+import SeatSelectionPage from '../pages/SeatSelectionPage.jsx'
 
 export const router = createBrowserRouter([
   {
@@ -21,6 +24,14 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <HomePage /> },
       { path: 'events', element: <EventsPage /> },
+      {
+        element: <RequireAuth />,
+        children: [
+          { path: 'events/:eventId/book', element: <SeatSelectionPage /> },
+          { path: 'events/:eventId/book/review', element: <ReservationReviewPage /> },
+          { path: 'bookings/:bookingId', element: <BookingConfirmationPage /> },
+        ],
+      },
       { path: '*', element: <NotFoundPage /> },
     ],
   },
