@@ -1,4 +1,10 @@
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:5248/api').replace(/\/$/, '')
+import axios from 'axios'
+
+const http = axios.create({
+  baseURL: import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:5248/api',
+  headers: { Accept: 'application/json' },
+  timeout: 15_000,
+})
 
 export class ApiError extends Error {
   constructor(status, message, fieldErrors = {}) {
@@ -23,42 +29,38 @@ function parseFieldErrors(errors) {
   )
 }
 
-function buildUrl(path, query) {
-  const url = `${API_BASE_URL}${path}`
-  if (!query) return url
-  const params = new URLSearchParams()
-  for (const [key, value] of Object.entries(query)) {
-    if (value !== undefined && value !== null && value !== '') params.append(key, String(value))
+function cleanQuery(query) {
+  if (!query) return undefined
+  return Object.fromEntries(
+    Object.entries(query).filter(([, value]) => value !== undefined && value !== null && value !== ''),
+  )
+}
+
+function toApiError(error) {
+  if (axios.isCancel(error)) return error
+
+  const { response } = error
+  if (!response) {
+    return new ApiError(0, "We couldn't reach Seatly. Check your connection and try again.")
   }
-  const queryString = params.toString()
-  return queryString ? `${url}?${queryString}` : url
+
+  const data = response.data
+  const message = data?.detail ?? data?.title ?? 'Something went wrong. Please try again.'
+  return new ApiError(response.status, message, parseFieldErrors(data?.errors))
 }
 
 export async function apiRequest(path, { method = 'GET', body, query, token, signal } = {}) {
-  const headers = { Accept: 'application/json' }
-  if (body !== undefined) headers['Content-Type'] = 'application/json'
-  if (token) headers.Authorization = `Bearer ${token}`
-
-  let response
   try {
-    response = await fetch(buildUrl(path, query), {
+    const response = await http.request({
+      url: path,
       method,
-      headers,
-      body: body !== undefined ? JSON.stringify(body) : undefined,
+      data: body,
+      params: cleanQuery(query),
+      headers: token ? { Authorization: `Bearer ${token}` } : undefined,
       signal,
     })
+    return response.data
   } catch (error) {
-    if (error.name === 'AbortError') throw error
-    throw new ApiError(0, "We couldn't reach Seatly. Check your connection and try again.")
+    throw toApiError(error)
   }
-
-  const isJson = response.headers.get('content-type')?.includes('json')
-  const data = isJson ? await response.json().catch(() => null) : null
-
-  if (!response.ok) {
-    const message = data?.detail ?? data?.title ?? 'Something went wrong. Please try again.'
-    throw new ApiError(response.status, message, parseFieldErrors(data?.errors))
-  }
-
-  return data
 }
