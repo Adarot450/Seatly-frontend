@@ -29,18 +29,17 @@ function Seat({ seat, state, onToggle, className = '' }) {
       disabled={state === 'booked'}
       aria-pressed={state === 'booked' ? undefined : state === 'selected'}
       aria-label={`Row ${seat.rowLabel}, seat ${seat.seatNumber}, ${state}`}
-      title={label}
       onClick={() => onToggle(seat)}
       className={`${seatBase} ${seatStyles[state]} ${className}`}
     >
-      {state === 'booked' ? <Icon name="close" className="text-[16px]" /> : state === 'selected' ? label : seat.seatNumber}
+      {state === 'booked' ? <Icon name="close" className="text-[16px]" /> : label}
     </button>
   )
 }
 
 function SeatLegend() {
   const items = [
-    { state: 'available', label: 'Available', content: '1' },
+    { state: 'available', label: 'Available', content: 'A1' },
     { state: 'selected', label: 'Selected', content: <Icon name="check" className="text-[14px]" /> },
     { state: 'booked', label: 'Booked', content: <Icon name="close" className="text-[14px]" /> },
   ]
@@ -48,7 +47,7 @@ function SeatLegend() {
     <ul aria-label="Seat legend" className="flex flex-wrap items-center gap-6 border-b border-outline-variant pb-4">
       {items.map(({ state, label, content }) => (
         <li key={state} className="flex items-center gap-2 text-xs leading-4 font-semibold tracking-[0.02em]">
-          <span aria-hidden="true" className={`${seatBase} size-6 text-[11px] ${seatStyles[state]} cursor-default`}>
+          <span aria-hidden="true" className={`${seatBase} size-7 text-[10px] ${seatStyles[state]} cursor-default`}>
             {content}
           </span>
           {label}

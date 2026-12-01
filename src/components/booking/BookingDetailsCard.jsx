@@ -1,14 +1,6 @@
 import { formatEventDate, formatPrice } from '../../lib/format.js'
+import { seatLabel } from '../../lib/seats.js'
 import EventImage from '../home/EventImage.jsx'
-
-function describeSeats(seats) {
-  const rows = new Map()
-  for (const seat of seats) {
-    if (!rows.has(seat.rowLabel)) rows.set(seat.rowLabel, [])
-    rows.get(seat.rowLabel).push(seat.seatNumber)
-  }
-  return [...rows].map(([row, numbers]) => `Row ${row} · ${numbers.join(', ')}`)
-}
 
 function Detail({ label, children, valueClass = '' }) {
   return (
@@ -41,11 +33,7 @@ function BookingDetailsCard({ booking }) {
             <time dateTime={booking.eventDate}>{formatEventDate(booking.eventDate)}</time>
           </Detail>
           <Detail label={`Seats (${booking.seats.length})`} valueClass="font-mono">
-            {describeSeats(booking.seats).map((line) => (
-              <span key={line} className="block">
-                {line}
-              </span>
-            ))}
+            {booking.seats.map(seatLabel).join(', ')}
           </Detail>
           <Detail label="Total Reserved" valueClass="font-mono text-vermilion tabular-nums">
             {formatPrice(booking.totalPrice)}

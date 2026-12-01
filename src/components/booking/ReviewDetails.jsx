@@ -1,4 +1,5 @@
 import { formatEventDate } from '../../lib/format.js'
+import { seatLabel } from '../../lib/seats.js'
 import EventImage from '../home/EventImage.jsx'
 
 const cardClass = 'flex flex-col gap-4 rounded-xl border border-outline-variant bg-white p-6'
@@ -10,7 +11,7 @@ export function SeatChips({ seats, tone = 'default' }) {
     <ul className="flex flex-wrap gap-2">
       {seats.map((seat) => (
         <li key={seat.seatId} className={`rounded-md px-2 py-1 font-mono text-[11px] leading-4 ${toneClass}`}>
-          Row {seat.rowLabel} · Seat {seat.seatNumber}
+          {seatLabel(seat)}
         </li>
       ))}
     </ul>

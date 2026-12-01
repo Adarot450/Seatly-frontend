@@ -1,5 +1,5 @@
 import { formatEventDate, formatPrice } from '../../lib/format.js'
-import { MAX_SEATS_PER_BOOKING } from '../../lib/seats.js'
+import { MAX_SEATS_PER_BOOKING, seatLabel } from '../../lib/seats.js'
 import EventImage from '../home/EventImage.jsx'
 import Button from '../ui/Button.jsx'
 import Icon from '../ui/Icon.jsx'
@@ -49,7 +49,7 @@ function BookingSummary({ event, selectedSeats, notice, onRemoveSeat, onReview }
                   aria-label={`Remove row ${seat.rowLabel}, seat ${seat.seatNumber}`}
                   className="inline-flex items-center gap-1 rounded-md bg-surface-container px-2 py-1 font-mono text-[11px] leading-4 text-espresso transition-colors hover:bg-blush focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none"
                 >
-                  Row {seat.rowLabel} · Seat {seat.seatNumber}
+                  {seatLabel(seat)}
                   <Icon name="close" className="text-[12px] text-muted" />
                 </button>
               </li>
