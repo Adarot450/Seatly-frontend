@@ -38,3 +38,7 @@ export function bookingSeatsUrl(eventId, seatIds, step = '') {
 export function bookingCode(bookingId) {
   return `STL-${String(bookingId).padStart(5, '0')}`
 }
+
+export function formatSeatList(seats) {
+  return seats.map(seatLabel).join(', ')
+}
