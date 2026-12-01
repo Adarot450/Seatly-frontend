@@ -5,6 +5,7 @@ import RootLayout from '../components/layout/RootLayout.jsx'
 import EventsPage from '../pages/EventsPage.jsx'
 import HomePage from '../pages/HomePage.jsx'
 import LoginPage from '../pages/LoginPage.jsx'
+import MyBookingsPage from '../pages/MyBookingsPage.jsx'
 import NotFoundPage from '../pages/NotFoundPage.jsx'
 import RegisterPage from '../pages/RegisterPage.jsx'
 import ReservationReviewPage from '../pages/ReservationReviewPage.jsx'
@@ -29,6 +30,7 @@ export const router = createBrowserRouter([
         children: [
           { path: 'events/:eventId/book', element: <SeatSelectionPage /> },
           { path: 'events/:eventId/book/review', element: <ReservationReviewPage /> },
+          { path: 'bookings', element: <MyBookingsPage /> },
           { path: 'bookings/:bookingId', element: <BookingConfirmationPage /> },
         ],
       },

@@ -6,6 +6,8 @@ const base =
 const variants = {
   primary: 'bg-vermilion text-white hover:bg-brand-red focus-visible:ring-offset-2',
   secondary: 'border border-outline-variant bg-white text-espresso hover:bg-surface-container-low',
+  danger: 'border border-outline-variant bg-white text-error hover:bg-error-container',
+  'danger-solid': 'bg-error text-white hover:bg-on-error-container focus-visible:ring-offset-2',
 }
 
 const sizes = {

@@ -2,18 +2,26 @@ import { Link, Outlet, ScrollRestoration, useLocation } from 'react-router'
 import seatlyLogo from '../../assets/seatly-logo-dark.png'
 import { useAuth } from '../../hooks/useAuth.js'
 import Button from '../ui/Button.jsx'
+import Icon from '../ui/Icon.jsx'
 
 const CURRENT_YEAR = new Date().getFullYear()
 
 const navLinks = [
-  { label: 'Discover', hash: '#discover' },
-  { label: 'Categories', hash: '#categories' },
+  { label: 'Discover', to: { pathname: '/', hash: '#discover' } },
+  { label: 'Categories', to: { pathname: '/', hash: '#categories' } },
 ]
+
+const accountLinks = [{ label: 'My Bookings', to: { pathname: '/bookings' } }]
+
+function isNavLinkActive({ pathname, hash }, location) {
+  if (hash) return location.pathname === '/' && (location.hash || '#discover') === hash
+  return location.pathname === pathname || location.pathname.startsWith(`${pathname}/`)
+}
 
 function SiteHeader() {
   const { isAuthenticated, user, logout } = useAuth()
   const location = useLocation()
-  const activeHash = location.pathname === '/' ? location.hash || '#discover' : null
+  const links = isAuthenticated ? [...navLinks, ...accountLinks] : navLinks
 
   return (
     <header className="sticky top-0 z-30 border-b border-outline-variant bg-white">
@@ -23,12 +31,12 @@ function SiteHeader() {
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
-          {navLinks.map(({ label, hash }) => {
-            const isActive = activeHash === hash
+          {links.map(({ label, to }) => {
+            const isActive = isNavLinkActive(to, location)
             return (
               <Link
-                key={hash}
-                to={{ pathname: '/', hash }}
+                key={label}
+                to={to}
                 aria-current={isActive ? 'page' : undefined}
                 className={`border-b-2 py-1 text-sm font-semibold tracking-[0.01em] transition-colors duration-[120ms] ${
                   isActive ? 'border-vermilion text-vermilion' : 'border-transparent text-muted hover:text-espresso'
@@ -44,6 +52,9 @@ function SiteHeader() {
           {isAuthenticated ? (
             <>
               <span className="hidden text-sm text-muted sm:inline">Hi, {user.fullName}</span>
+              <Button size="sm" to="/bookings" aria-label="My Bookings" className="md:hidden">
+                <Icon name="confirmation_number" className="text-[18px]" />
+              </Button>
               <Button size="sm" onClick={logout}>
                 Sign Out
               </Button>
