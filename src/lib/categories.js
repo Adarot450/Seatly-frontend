@@ -9,6 +9,10 @@ export const categories = [
   { value: 'Exhibitions', icon: 'museum' },
 ]
 
+export function categoryPath(value) {
+  return `/categories/${value.toLowerCase()}`
+}
+
 export function normalizeCategory(value) {
   if (!value) return ''
   const match = categories.find((category) => category.value.toLowerCase() === value.toLowerCase())

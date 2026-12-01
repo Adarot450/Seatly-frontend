@@ -1,4 +1,4 @@
-import { Link, Outlet, ScrollRestoration, useLocation } from 'react-router'
+import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router'
 import seatlyLogo from '../../assets/seatly-logo-dark.png'
 import { useAuth } from '../../hooks/useAuth.js'
 import Button from '../ui/Button.jsx'
@@ -7,16 +7,11 @@ import Icon from '../ui/Icon.jsx'
 const CURRENT_YEAR = new Date().getFullYear()
 
 const navLinks = [
-  { label: 'Discover', to: { pathname: '/', hash: '#discover' } },
-  { label: 'Categories', to: { pathname: '/', hash: '#categories' } },
+  { label: 'Discover', to: '/', end: true },
+  { label: 'Categories', to: '/categories' },
 ]
 
-const accountLinks = [{ label: 'My Bookings', to: { pathname: '/bookings' } }]
-
-function isNavLinkActive({ pathname, hash }, location) {
-  if (hash) return location.pathname === '/' && (location.hash || '#discover') === hash
-  return location.pathname === pathname || location.pathname.startsWith(`${pathname}/`)
-}
+const accountLinks = [{ label: 'My Bookings', to: '/bookings' }]
 
 function SiteHeader() {
   const { isAuthenticated, user, logout } = useAuth()
@@ -31,21 +26,20 @@ function SiteHeader() {
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
-          {links.map(({ label, to }) => {
-            const isActive = isNavLinkActive(to, location)
-            return (
-              <Link
-                key={label}
-                to={to}
-                aria-current={isActive ? 'page' : undefined}
-                className={`border-b-2 py-1 text-sm font-semibold tracking-[0.01em] transition-colors duration-[120ms] ${
+          {links.map(({ label, to, end }) => (
+            <NavLink
+              key={label}
+              to={to}
+              end={end}
+              className={({ isActive }) =>
+                `border-b-2 py-1 text-sm font-semibold tracking-[0.01em] transition-colors duration-[120ms] ${
                   isActive ? 'border-vermilion text-vermilion' : 'border-transparent text-muted hover:text-espresso'
-                }`}
-              >
-                {label}
-              </Link>
-            )
-          })}
+                }`
+              }
+            >
+              {label}
+            </NavLink>
+          ))}
         </nav>
 
         <div className="flex shrink-0 items-center gap-2 justify-self-end">
