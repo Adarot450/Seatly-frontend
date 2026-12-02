@@ -16,7 +16,7 @@ function SeatSelectionPage() {
   const [notice, setNotice] = useState(null)
   const [now] = useState(() => Date.now())
 
-  const backTo = '/events'
+  const backTo = `/events/${eventId}`
   const requestedIds = parseSeatIds(searchParams.get('seats'))
   // Seats booked by someone else since the selection was made drop out automatically.
   const selectedSeats = (seats ?? []).filter((seat) => !seat.isBooked && requestedIds.includes(seat.seatId))

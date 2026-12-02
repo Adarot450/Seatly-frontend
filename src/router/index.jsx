@@ -3,6 +3,7 @@ import { GuestOnly, RequireAuth } from '../components/auth/RouteGuards.jsx'
 import BookingConfirmationPage from '../pages/BookingConfirmationPage.jsx'
 import CategoriesPage from '../pages/CategoriesPage.jsx'
 import RootLayout from '../components/layout/RootLayout.jsx'
+import EventDetailsPage from '../pages/EventDetailsPage.jsx'
 import EventsPage from '../pages/EventsPage.jsx'
 import HomePage from '../pages/HomePage.jsx'
 import LoginPage from '../pages/LoginPage.jsx'
@@ -26,6 +27,7 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <HomePage /> },
       { path: 'events', element: <EventsPage /> },
+      { path: 'events/:eventId', element: <EventDetailsPage /> },
       { path: 'categories', element: <CategoriesPage /> },
       { path: 'categories/:category', element: <CategoriesPage /> },
       {

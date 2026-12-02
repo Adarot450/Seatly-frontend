@@ -21,8 +21,6 @@ function FeaturedEventCard({ event, isLoading }) {
 
   if (!event) return null
 
-  const isSoldOut = event.availableSeats <= 0
-
   return (
     <article className="flex flex-col gap-4 rounded-xl border border-outline-variant bg-white p-6 text-espresso shadow-xl">
       <div className="flex items-center justify-between gap-2">
@@ -47,10 +45,10 @@ function FeaturedEventCard({ event, isLoading }) {
           </span>
         </div>
         <Link
-          to={`/events/${event.eventId}/book`}
+          to={`/events/${event.eventId}`}
           className="inline-flex min-h-11 items-center gap-1 rounded-lg bg-vermilion px-6 text-sm font-semibold tracking-[0.01em] whitespace-nowrap text-white transition-colors duration-[120ms] ease-out hover:bg-brand-red focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:ring-offset-2 focus-visible:outline-none"
         >
-          {isSoldOut ? 'View Event' : 'Select Seats'}
+          View Event
           <Icon name="arrow_forward" className="text-[18px]" />
         </Link>
       </div>
