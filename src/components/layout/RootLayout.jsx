@@ -1,6 +1,7 @@
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router'
 import seatlyLogo from '../../assets/seatly-logo-dark.png'
 import { useAuth } from '../../hooks/useAuth.js'
+import Avatar from '../ui/Avatar.jsx'
 import Button from '../ui/Button.jsx'
 import Icon from '../ui/Icon.jsx'
 
@@ -45,7 +46,18 @@ function SiteHeader() {
         <div className="flex shrink-0 items-center gap-2 justify-self-end">
           {isAuthenticated ? (
             <>
-              <span className="hidden text-sm text-muted sm:inline">Hi, {user.fullName}</span>
+              <NavLink
+                to="/profile"
+                aria-label="My Profile"
+                className={({ isActive }) =>
+                  `inline-flex items-center gap-2 rounded-full border-2 p-0.5 text-sm font-semibold transition-colors duration-[120ms] focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none sm:pr-3 ${
+                    isActive ? 'border-vermilion text-vermilion' : 'border-outline-variant text-espresso hover:border-vermilion'
+                  }`
+                }
+              >
+                <Avatar name={user.fullName} />
+                <span className="hidden max-w-[160px] truncate sm:inline">{user.fullName}</span>
+              </NavLink>
               <Button size="sm" to="/bookings" aria-label="My Bookings" className="md:hidden">
                 <Icon name="confirmation_number" className="text-[18px]" />
               </Button>

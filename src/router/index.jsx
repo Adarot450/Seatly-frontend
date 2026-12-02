@@ -9,6 +9,7 @@ import HomePage from '../pages/HomePage.jsx'
 import LoginPage from '../pages/LoginPage.jsx'
 import MyBookingsPage from '../pages/MyBookingsPage.jsx'
 import NotFoundPage from '../pages/NotFoundPage.jsx'
+import ProfilePage from '../pages/ProfilePage.jsx'
 import RegisterPage from '../pages/RegisterPage.jsx'
 import ReservationReviewPage from '../pages/ReservationReviewPage.jsx'
 import SeatSelectionPage from '../pages/SeatSelectionPage.jsx'
@@ -37,6 +38,7 @@ export const router = createBrowserRouter([
           { path: 'events/:eventId/book/review', element: <ReservationReviewPage /> },
           { path: 'bookings', element: <MyBookingsPage /> },
           { path: 'bookings/:bookingId', element: <BookingConfirmationPage /> },
+          { path: 'profile', element: <ProfilePage /> },
         ],
       },
       { path: '*', element: <NotFoundPage /> },
