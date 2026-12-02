@@ -1,36 +1,28 @@
 import { useState } from 'react'
-import { Link, useParams } from 'react-router'
+import { useLocation, useNavigate, useParams } from 'react-router'
 import { BookingPageShell, EventLoadError, bookingGridClass } from '../components/booking/BookingPageStates.jsx'
 import EventTicketPanel, { EventTicketPanelSkeleton } from '../components/events/EventTicketPanel.jsx'
 import EventImage from '../components/home/EventImage.jsx'
 import Icon from '../components/ui/Icon.jsx'
 import { useEvent } from '../hooks/useEvent.js'
-import { categoryPath, categories } from '../lib/categories.js'
+import { categories } from '../lib/categories.js'
 import { formatEventDateLong } from '../lib/format.js'
 import { hasEventStarted } from '../lib/seats.js'
 
-const crumbLink =
-  'rounded transition-colors duration-[120ms] hover:text-vermilion focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none'
+function BackButton({ className = '' }) {
+  const navigate = useNavigate()
+  const location = useLocation()
+  const hasHistory = location.key !== 'default'
 
-function Breadcrumb({ event }) {
   return (
-    <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1 text-sm font-semibold tracking-[0.01em] text-muted">
-      <Link to="/events" className={crumbLink}>
-        Events
-      </Link>
-      {event && (
-        <>
-          <Icon name="chevron_right" className="shrink-0 text-[16px]" />
-          <Link to={categoryPath(event.category)} className={crumbLink}>
-            {event.category}
-          </Link>
-          <Icon name="chevron_right" className="shrink-0 text-[16px]" />
-          <span aria-current="page" className="truncate text-espresso">
-            {event.title}
-          </span>
-        </>
-      )}
-    </nav>
+    <button
+      type="button"
+      onClick={() => (hasHistory ? navigate(-1) : navigate('/events'))}
+      className={`inline-flex items-center gap-1 self-start rounded text-sm font-semibold tracking-[0.01em] text-muted transition-colors duration-120 hover:text-vermilion focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none ${className}`}
+    >
+      <Icon name="arrow_back" className="text-[18px]" />
+      Back
+    </button>
   )
 }
 
@@ -118,17 +110,10 @@ function EventDetailsPage() {
   const { event, error, isLoading, reload } = useEvent(eventId)
   const [now] = useState(() => Date.now())
 
-  const header = (
-    <div className="border-b border-outline-variant bg-white">
-      <div className="mx-auto max-w-[1280px] px-4 py-4 sm:px-6">
-        <Breadcrumb event={isLoading ? null : event} />
-      </div>
-    </div>
-  )
-
   if (error) {
     return (
-      <BookingPageShell header={header}>
+      <BookingPageShell>
+        <BackButton className="mb-4" />
         <EventLoadError error={error} onRetry={reload} />
       </BookingPageShell>
     )
@@ -136,7 +121,7 @@ function EventDetailsPage() {
 
   if (isLoading) {
     return (
-      <BookingPageShell header={header}>
+      <BookingPageShell>
         <div className={bookingGridClass}>
           <EventDetailsSkeleton />
           <EventTicketPanelSkeleton />
@@ -146,7 +131,8 @@ function EventDetailsPage() {
   }
 
   return (
-    <BookingPageShell header={header}>
+    <BookingPageShell>
+      <BackButton className="mb-4" />
       <div className={bookingGridClass}>
         <EventDetails event={event} />
         <EventTicketPanel event={event} hasStarted={hasEventStarted(event, now)} />
