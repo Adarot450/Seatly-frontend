@@ -31,3 +31,16 @@ export function formatPrice(amount) {
 export function toDateParam(date) {
   return date.toLocaleDateString('en-CA', { timeZone: EVENT_TIME_ZONE })
 }
+
+const longDayFormatter = new Intl.DateTimeFormat('en-GB', {
+  weekday: 'short',
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: EVENT_TIME_ZONE,
+})
+
+export function formatEventDateLong(iso) {
+  const date = new Date(iso)
+  return `${longDayFormatter.format(date)} · ${timeFormatter.format(date)}`
+}
