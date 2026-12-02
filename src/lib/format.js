@@ -40,6 +40,16 @@ const longDayFormatter = new Intl.DateTimeFormat('en-GB', {
   timeZone: EVENT_TIME_ZONE,
 })
 
+const monthYearFormatter = new Intl.DateTimeFormat('en-GB', {
+  month: 'short',
+  year: 'numeric',
+  timeZone: EVENT_TIME_ZONE,
+})
+
+export function formatMonthYear(iso) {
+  return monthYearFormatter.format(new Date(iso))
+}
+
 export function formatEventDateLong(iso) {
   const date = new Date(iso)
   return `${longDayFormatter.format(date)} · ${timeFormatter.format(date)}`

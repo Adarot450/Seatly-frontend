@@ -6,6 +6,7 @@ import Button from '../components/ui/Button.jsx'
 import Icon from '../components/ui/Icon.jsx'
 import StatusPanel from '../components/ui/StatusPanel.jsx'
 import { useMyBookings } from '../hooks/useMyBookings.js'
+import { groupBookings } from '../lib/bookings.js'
 import { bookingCode } from '../lib/seats.js'
 
 const TABS = [
@@ -13,20 +14,6 @@ const TABS = [
   { id: 'past', label: 'Past', empty: 'No past events yet', hint: 'Events you attended will move here once they start.' },
   { id: 'cancelled', label: 'Cancelled', empty: 'No cancelled reservations', hint: 'Reservations you cancel will be listed here.' },
 ]
-
-const byEventDate = (a, b) => new Date(a.eventDate) - new Date(b.eventDate)
-
-function groupBookings(bookings, now) {
-  const groups = { upcoming: [], past: [], cancelled: [] }
-  for (const booking of bookings) {
-    if (booking.status === 'Cancelled') groups.cancelled.push(booking)
-    else if (new Date(booking.eventDate).getTime() > now) groups.upcoming.push(booking)
-    else groups.past.push(booking)
-  }
-  groups.upcoming.sort(byEventDate)
-  groups.past.sort((a, b) => byEventDate(b, a))
-  return groups
-}
 
 function normalizeTab(value) {
   return TABS.some((tab) => tab.id === value) ? value : 'upcoming'
