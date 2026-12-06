@@ -16,3 +16,13 @@ export function RequireAuth() {
   }
   return <Outlet />
 }
+
+export function RequireAdmin() {
+  const { isAuthenticated, user } = useAuth()
+  const location = useLocation()
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace state={{ from: location.pathname + location.search }} />
+  }
+  if (user?.role !== 'Admin') return <Navigate to="/" replace />
+  return <Outlet />
+}

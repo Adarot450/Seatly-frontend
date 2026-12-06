@@ -14,10 +14,13 @@ const navLinks = [
 
 const accountLinks = [{ label: 'My Bookings', to: '/bookings' }]
 
+const adminLinks = [{ label: 'Admin', to: '/admin' }]
+
 function SiteHeader() {
   const { isAuthenticated, user, logout } = useAuth()
   const location = useLocation()
-  const links = isAuthenticated ? [...navLinks, ...accountLinks] : navLinks
+  const isAdmin = user?.role === 'Admin'
+  const links = isAuthenticated ? [...navLinks, ...accountLinks, ...(isAdmin ? adminLinks : [])] : navLinks
 
   return (
     <header className="sticky top-0 z-30 border-b border-outline-variant bg-white">
