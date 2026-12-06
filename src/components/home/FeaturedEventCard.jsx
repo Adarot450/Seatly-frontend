@@ -1,63 +1,67 @@
 import { Link } from 'react-router'
-import { formatEventDate, formatPrice, toDateParam } from '../../lib/format.js'
+import { formatCountdown, formatEventDate, formatPrice } from '../../lib/format.js'
 import Icon from '../ui/Icon.jsx'
-import EventImage from './EventImage.jsx'
 import SeatAvailability from './SeatAvailability.jsx'
 
-function isTonight(iso) {
-  return toDateParam(new Date(iso)) === toDateParam(new Date())
-}
+const panel = 'rounded-2xl border border-white/15 bg-night/60 p-4 shadow-2xl backdrop-blur-md sm:p-5'
 
+// The hero shows the featured event's photo behind this panel, so the panel itself stays text-only.
 function FeaturedEventCard({ event, isLoading }) {
   if (isLoading) {
     return (
-      <div aria-hidden="true" className="animate-pulse overflow-hidden rounded-xl border border-outline-variant bg-white shadow-xl">
-        <div className="aspect-[16/9] w-full bg-surface-container" />
-        <div className="flex flex-col gap-4 p-6">
-          <div className="h-5 w-32 rounded-full bg-surface-container" />
-          <div className="h-7 w-3/4 rounded bg-surface-container" />
-          <div className="h-4 w-1/2 rounded bg-surface-container" />
-          <div className="mt-2 h-11 w-full rounded bg-surface-container" />
-        </div>
+      <div aria-hidden="true" className={`${panel} flex animate-pulse flex-col gap-3`}>
+        <div className="h-4 w-24 rounded-full bg-white/15" />
+        <div className="h-6 w-3/4 rounded bg-white/15" />
+        <div className="h-4 w-1/2 rounded bg-white/10" />
+        <div className="mt-2 h-11 w-full rounded-lg bg-white/10" />
       </div>
     )
   }
 
   if (!event) return null
 
+  const countdown = formatCountdown(event.eventDate)
+
   return (
-    <article className="overflow-hidden rounded-xl border border-outline-variant bg-white text-espresso shadow-xl">
-      <EventImage src={event.imageUrl} alt={event.title} className="aspect-[16/9] w-full" />
-      <div className="flex flex-col gap-4 p-6">
-        <div className="flex items-center justify-between gap-2">
-          <span className="rounded-full bg-surface-container px-3 py-1 text-[11px] leading-[14px] font-semibold tracking-[0.03em] text-vermilion uppercase">
-            {isTonight(event.eventDate) ? 'Featured Tonight' : 'Next Up'}
-          </span>
-          <SeatAvailability availableSeats={event.availableSeats} />
-        </div>
-        <div>
-          <h2 className="text-[22px] leading-7 font-semibold tracking-[-0.005em]">{event.title}</h2>
-          <p className="mt-1 text-sm text-muted">
-            {event.category} · {event.location}
-          </p>
-        </div>
-        <div className="flex items-center justify-between gap-4 border-t border-outline-variant pt-4">
-          <div>
-            <time dateTime={event.eventDate} className="block text-xs leading-4 tracking-[0.01em] text-muted">
-              {formatEventDate(event.eventDate)}
-            </time>
-            <span className="font-mono text-sm leading-5 font-semibold tracking-[0.02em] tabular-nums">
-              {formatPrice(event.ticketPrice)}
-            </span>
-          </div>
-          <Link
-            to={`/events/${event.eventId}`}
-            className="inline-flex min-h-11 items-center gap-1 rounded-lg bg-vermilion px-6 text-sm font-semibold tracking-[0.01em] whitespace-nowrap text-white transition-colors duration-[120ms] ease-out hover:bg-brand-red focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:ring-offset-2 focus-visible:outline-none"
-          >
-            View Event
-            <Icon name="arrow_forward" className="text-[18px]" />
-          </Link>
-        </div>
+    <article aria-labelledby="featured-event-title" className={`${panel} flex flex-col gap-3 text-blush`}>
+      <div className="flex items-center justify-between gap-2">
+        <span className="flex items-center gap-2 text-[11px] leading-[14px] font-semibold tracking-[0.08em] text-white uppercase">
+          <span className="size-2 rounded-full bg-vermilion" aria-hidden="true" />
+          {countdown === 'Tonight' ? 'Featured tonight' : 'Next up'}
+        </span>
+        <SeatAvailability availableSeats={event.availableSeats} />
+      </div>
+
+      <div>
+        <h2 id="featured-event-title" className="text-lg leading-6 font-semibold text-white sm:text-[22px] sm:leading-7">
+          {event.title}
+        </h2>
+        <p className="mt-1 flex items-center gap-1 text-sm text-blush/80">
+          <Icon name="location_on" className="text-[16px]" />
+          <span className="truncate">{event.location}</span>
+        </p>
+      </div>
+
+      <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+        <span className="flex items-center gap-1">
+          <Icon name="event" className="text-[16px]" />
+          <time dateTime={event.eventDate}>{formatEventDate(event.eventDate)}</time>
+        </span>
+        <span className="rounded-full bg-white/10 px-2 py-0.5 text-xs font-semibold text-white">{countdown}</span>
+      </p>
+
+      <div className="flex items-center justify-between gap-4 border-t border-white/15 pt-3">
+        <p className="text-xs text-blush/80">
+          From{' '}
+          <span className="block font-mono text-base font-semibold text-white tabular-nums">{formatPrice(event.ticketPrice)}</span>
+        </p>
+        <Link
+          to={`/events/${event.eventId}`}
+          className="inline-flex min-h-11 items-center gap-1 rounded-lg bg-vermilion px-5 text-sm font-semibold tracking-[0.01em] whitespace-nowrap text-white transition-colors duration-[120ms] ease-out hover:bg-brand-red focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-night focus-visible:outline-none"
+        >
+          Book Seats
+          <Icon name="arrow_forward" className="text-[18px]" />
+        </Link>
       </div>
     </article>
   )

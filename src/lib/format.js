@@ -28,6 +28,14 @@ export function formatPrice(amount) {
   return `EGP ${priceFormatter.format(amount)}`
 }
 
+// Counted in Cairo calendar days: "Tonight", "Tomorrow", "In 5 days".
+export function formatCountdown(iso, now = new Date()) {
+  const days = Math.round((Date.parse(toDateParam(new Date(iso))) - Date.parse(toDateParam(now))) / 86_400_000)
+  if (days <= 0) return 'Tonight'
+  if (days === 1) return 'Tomorrow'
+  return `In ${days} days`
+}
+
 // 0.0123 -> "1.2%"
 export function formatRate(rate) {
   return `${Math.round(rate * 1000) / 10}%`
