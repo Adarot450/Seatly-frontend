@@ -1,12 +1,9 @@
 import { useState } from 'react'
 import { categories } from '../../lib/categories.js'
 import { CUSTOM_RANGE, CUSTOM_RANGE_OPTION, customRangeError } from '../../lib/dateRanges.js'
+import { fieldBase, labelText } from '../../lib/formStyles.js'
 import Button from '../ui/Button.jsx'
 import Icon from '../ui/Icon.jsx'
-
-const labelText = 'text-xs leading-4 font-semibold tracking-[0.02em] text-espresso'
-const fieldBase =
-  'min-h-11 w-full rounded-lg border border-outline-variant bg-white text-sm text-espresso focus:border-vermilion focus:ring-2 focus:ring-vermilion/40 focus:outline-none'
 
 function SelectField({ label, name, defaultValue, onChange, children }) {
   return (

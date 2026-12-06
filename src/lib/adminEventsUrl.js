@@ -1,4 +1,5 @@
 import { normalizeCategory } from './categories.js'
+import { normalizeDateParam } from './dateRanges.js'
 import { parsePage } from './eventsUrl.js'
 
 export const STATUS_OPTIONS = [
@@ -6,12 +7,6 @@ export const STATUS_OPTIONS = [
   { value: 'active', label: 'Active' },
   { value: 'inactive', label: 'Inactive' },
 ]
-
-const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/
-
-export function normalizeDate(value) {
-  return value && DATE_PATTERN.test(value) ? value : ''
-}
 
 function normalizeStatus(value) {
   return STATUS_OPTIONS.some((option) => option.value === value) ? value : ''
@@ -23,8 +18,8 @@ export function readAdminEventFilters(searchParams) {
     search: searchParams.get('q') ?? '',
     category: normalizeCategory(searchParams.get('category')),
     status: normalizeStatus(searchParams.get('status') ?? ''),
-    from: normalizeDate(searchParams.get('from')),
-    to: normalizeDate(searchParams.get('to')),
+    from: normalizeDateParam(searchParams.get('from')),
+    to: normalizeDateParam(searchParams.get('to')),
     page: parsePage(searchParams.get('page')),
   }
 }

@@ -1,3 +1,5 @@
+import { CUSTOM_RANGE } from './dateRanges.js'
+
 export function parsePage(value) {
   const page = Number.parseInt(value ?? '', 10)
   return Number.isFinite(page) && page > 0 ? page : 1
@@ -9,7 +11,7 @@ export function toEventsSearchParams({ search, category, dateRange, from, to, pa
   if (search) params.set('q', search)
   if (category) params.set('category', category)
   if (dateRange) params.set('date', dateRange)
-  if (dateRange === 'custom') {
+  if (dateRange === CUSTOM_RANGE) {
     if (from) params.set('from', from)
     if (to) params.set('to', to)
   }

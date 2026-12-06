@@ -1,4 +1,4 @@
-import { normalizeDate } from './adminEventsUrl.js'
+import { normalizeDateParam } from './dateRanges.js'
 import { parsePage } from './eventsUrl.js'
 
 // Values match the backend BookingStatus enum, which is sent as a string.
@@ -22,8 +22,8 @@ export function readAdminBookingFilters(searchParams) {
     search: searchParams.get('q') ?? '',
     eventId: normalizeEventId(searchParams.get('event')),
     status: normalizeBookingStatus(searchParams.get('status') ?? ''),
-    from: normalizeDate(searchParams.get('from')),
-    to: normalizeDate(searchParams.get('to')),
+    from: normalizeDateParam(searchParams.get('from')),
+    to: normalizeDateParam(searchParams.get('to')),
     page: parsePage(searchParams.get('page')),
   }
 }

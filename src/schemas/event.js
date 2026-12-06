@@ -59,7 +59,7 @@ export const eventSchema = z.object({
 
 export const EVENT_FIELDS = Object.keys(eventSchema.shape)
 
-export const emptyEventValues = {
+const emptyEventValues = {
   title: '',
   description: '',
   location: '',
