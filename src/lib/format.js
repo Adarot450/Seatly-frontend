@@ -28,6 +28,11 @@ export function formatPrice(amount) {
   return `EGP ${priceFormatter.format(amount)}`
 }
 
+// 0.0123 -> "1.2%"
+export function formatRate(rate) {
+  return `${Math.round(rate * 1000) / 10}%`
+}
+
 export function toDateParam(date) {
   return date.toLocaleDateString('en-CA', { timeZone: EVENT_TIME_ZONE })
 }
