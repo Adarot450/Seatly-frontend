@@ -8,7 +8,7 @@ const td = 'px-4 py-4 align-middle'
 
 function EventBreakdownTable({ events }) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-outline-variant bg-white">
+    <div className="relative overflow-x-auto rounded-xl border border-outline-variant bg-white">
       <table className="w-full min-w-[760px] text-sm">
         <caption className="sr-only">Sales and occupancy per event</caption>
         <thead className="border-b border-outline-variant bg-surface-container-low">
