@@ -133,7 +133,7 @@ function AdminEventsPage() {
         {data && (
           <p aria-live="polite" className="font-mono text-xs text-muted tabular-nums">
             {data.totalItems} {data.totalItems === 1 ? 'event' : 'events'}
-            {isFiltered ? ' match your filters' : ' in total'}
+            {isFiltered ? ` ${data.totalItems === 1 ? 'matches' : 'match'} your filters` : ' in total'}
           </p>
         )}
 
