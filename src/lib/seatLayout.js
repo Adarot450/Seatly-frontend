@@ -13,6 +13,9 @@ const STAGE_THICKNESS = 26
 const VIEW_PADDING = 36
 const LABEL_GAP = 12
 const SECTION_LABEL_OFFSET = 44
+const GLOW_CENTER_Y = STAGE_RADIUS + 40
+const GLOW_MAX_RADIUS = 260
+const GLOW_FADE_END = 0.85
 
 const SECTION_NAMES = {
   1: ['Main'],
@@ -140,6 +143,11 @@ export function buildSeatLayout(seats) {
       thickness: STAGE_THICKNESS,
       labelY: STAGE_RADIUS + 5,
     },
-    cone: { radius: coneRadius },
+    // The glow must fade out before it reaches the viewBox edge, or the clip shows as a hard rectangle.
+    cone: {
+      cy: GLOW_CENTER_Y,
+      radius: Math.min(coneRadius, GLOW_MAX_RADIUS, (GLOW_CENTER_Y - (bounds.minY - VIEW_PADDING)) / GLOW_FADE_END),
+      fadeEnd: GLOW_FADE_END,
+    },
   }
 }

@@ -111,13 +111,13 @@ function SeatMapCanvas({ layout, selectedIds, onToggle, price, screenLabel }) {
   return (
     <svg viewBox={layout.viewBox} role="group" aria-label="Venue seat map" className="mx-auto block h-auto w-full select-none">
       <defs>
-        <radialGradient id={`${gradientId}-cone`} gradientUnits="userSpaceOnUse" cx="0" cy="0" r={layout.cone.radius}>
-          <stop offset="0.2" className="[stop-color:var(--color-brand-red)]" stopOpacity="0.4" />
-          <stop offset="1" className="[stop-color:var(--color-brand-red)]" stopOpacity="0" />
+        <radialGradient id={`${gradientId}-cone`} gradientUnits="userSpaceOnUse" cx="0" cy={layout.cone.cy} r={layout.cone.radius}>
+          <stop offset="0" className="[stop-color:var(--color-brand-red)]" stopOpacity="0.45" />
+          <stop offset={layout.cone.fadeEnd} className="[stop-color:var(--color-brand-red)]" stopOpacity="0" />
         </radialGradient>
       </defs>
 
-      <circle r={layout.cone.radius} fill={`url(#${gradientId}-cone)`} aria-hidden="true" />
+      <circle cy={layout.cone.cy} r={layout.cone.radius} fill={`url(#${gradientId}-cone)`} aria-hidden="true" />
 
       <g aria-hidden="true">
         <path d={layout.stage.path} strokeWidth={layout.stage.thickness} strokeLinecap="round" className="fill-none stroke-brand-red drop-shadow-[0_0_16px_rgba(184,51,36,0.85)]" />
