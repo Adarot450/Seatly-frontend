@@ -1,6 +1,6 @@
 import { groupSeatsByRow } from './seats.js'
 
-const VIEW_PADDING = 28
+const VIEW_PADDING = 18
 const LABEL_GAP = 14
 const SECTION_LABEL_OFFSET = 38
 const MAX_SEAT_SIZE = 30
@@ -144,9 +144,9 @@ function buildVenue(venue, preset, widest) {
     }
   }
 
-  const outer = front - (preset === PRESETS.arena ? 62 : 92)
-  const inner = outer - (preset === PRESETS.arena ? 70 : 52)
-  const halfAngle = preset === PRESETS.arena ? 0.62 : halfAngleFor(widest * 0.78, outer)
+  const outer = front - (preset === PRESETS.arena ? 62 : 64)
+  const inner = outer - (preset === PRESETS.arena ? 70 : 40)
+  const halfAngle = preset === PRESETS.arena ? 0.62 : halfAngleFor(widest * 0.7, outer)
   const corner = polar(inner, halfAngle)
   return {
     ...venue,
