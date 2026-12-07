@@ -1,134 +1,270 @@
-import { useId, useState } from 'react'
+import { useId, useMemo, useRef, useState } from 'react'
+import { getSeatState } from '../../lib/seats.js'
 
-const seatFill = {
-  available: 'fill-muted stroke-outline-variant/40 group-hover/seat:fill-blush group-hover/seat:stroke-white group-focus-visible/seat:fill-blush group-focus-visible/seat:stroke-white',
-  selected: 'fill-brand-red stroke-white',
-  booked: 'fill-white/5 stroke-transparent',
+const chairTone = {
+  available: {
+    frame: 'fill-nile-teal group-hover/seat:fill-espresso group-focus-visible/seat:fill-espresso',
+    cushion:
+      'fill-secondary-container stroke-nile-teal group-hover/seat:fill-secondary-light group-focus-visible/seat:fill-secondary-light',
+    text: 'fill-on-secondary-container',
+  },
+  selected: {
+    frame: 'fill-espresso',
+    cushion: 'fill-vermilion stroke-vermilion',
+    text: 'fill-white',
+  },
+  booked: {
+    frame: 'fill-outline-variant/70',
+    cushion: 'fill-surface-container stroke-outline-variant',
+    text: 'fill-muted',
+  },
 }
 
-const seatMotion =
-  'origin-center [transform-box:fill-box] transition-transform duration-150 ease-out motion-reduce:transition-none'
+const toneMotion = 'transition-colors duration-150 motion-reduce:transition-none'
 
-const seatScale = {
-  available: 'group-hover/seat:scale-125 group-focus-visible/seat:scale-125',
-  selected: 'scale-[1.12] animate-seat-pop group-hover/seat:scale-125 motion-reduce:animate-none',
-  booked: '',
-}
-
-function getSeatState(seat, selectedIds) {
-  if (seat.isBooked) return 'booked'
-  return selectedIds.has(seat.seatId) ? 'selected' : 'available'
-}
-
-function SeatShape({ size, state }) {
-  const half = size / 2
-  const backHeight = size * 0.36
-  const cushionTop = -half + size * 0.44
+// A chair seen from above: cushion toward the stage, backrest and armrests behind and beside it.
+export function Chair({ size, state, number, rotation = 0 }) {
+  const s = size
+  const tone = chairTone[state]
+  const glyphY = -s * 0.15
   return (
     <>
-      <rect x={-half} y={-half} width={size} height={backHeight} rx={size * 0.18} className={`${seatFill[state]} opacity-80`} strokeWidth="1" />
-      <rect x={-half} y={cushionTop} width={size} height={size * 0.56} rx={size * 0.2} className={seatFill[state]} strokeWidth="1" />
+      <rect x={-s / 2} y={-s * 0.3} width={s * 0.13} height={s * 0.62} rx={s * 0.065} className={`${tone.frame} ${toneMotion}`} />
+      <rect x={s * 0.37} y={-s * 0.3} width={s * 0.13} height={s * 0.62} rx={s * 0.065} className={`${tone.frame} ${toneMotion}`} />
+      <rect x={-s / 2} y={s * 0.2} width={s} height={s * 0.28} rx={s * 0.12} className={`${tone.frame} ${toneMotion}`} />
+      <rect
+        x={-s * 0.36}
+        y={-s * 0.48}
+        width={s * 0.72}
+        height={s * 0.66}
+        rx={s * 0.18}
+        strokeWidth={s * 0.04}
+        className={`${tone.cushion} ${toneMotion}`}
+      />
+      {state === 'available' && number !== undefined && (
+        <text
+          y={glyphY}
+          textAnchor="middle"
+          dominantBaseline="central"
+          fontSize={s * (String(number).length > 2 ? 0.3 : 0.38)}
+          transform={`rotate(${(-rotation).toFixed(2)} 0 ${glyphY.toFixed(2)})`}
+          className={`${tone.text} pointer-events-none font-sans font-semibold select-none`}
+        >
+          {number}
+        </text>
+      )}
       {state === 'selected' && (
         <path
-          d={`M ${-size * 0.2} ${cushionTop + size * 0.28} l ${size * 0.14} ${size * 0.14} l ${size * 0.26} ${-size * 0.28}`}
-          className="fill-none stroke-white"
-          strokeWidth="2"
+          d={`M ${-s * 0.16} ${glyphY} l ${s * 0.11} ${s * 0.11} l ${s * 0.21} ${-s * 0.22}`}
+          strokeWidth={s * 0.09}
           strokeLinecap="round"
           strokeLinejoin="round"
+          className="fill-none stroke-white"
         />
       )}
       {state === 'booked' && (
         <path
-          d={`M ${-size * 0.18} ${cushionTop + size * 0.12} l ${size * 0.36} ${size * 0.32} m 0 ${-size * 0.32} l ${-size * 0.36} ${size * 0.32}`}
-          className="fill-none stroke-white/25"
-          strokeWidth="1.5"
+          d={`M ${-s * 0.13} ${glyphY - s * 0.13} l ${s * 0.26} ${s * 0.26} m 0 ${-s * 0.26} l ${-s * 0.26} ${s * 0.26}`}
+          strokeWidth={s * 0.06}
           strokeLinecap="round"
+          className="fill-none stroke-muted/60"
         />
       )}
     </>
   )
 }
 
-function Seat({ placed, size, state, onToggle, onHover }) {
+function Seat({ placed, layout, state, isActive, onToggle, onHover, onKeyDown, onFocusSeat, registerRef }) {
   const { seat, x, y, rotation } = placed
   const interactive = state !== 'booked'
-  const toggle = () => interactive && onToggle(seat)
+  const s = layout.seatSize
+  const statusText = { available: 'available', selected: 'selected', booked: 'already booked' }[state]
 
   return (
     <g
+      ref={(node) => registerRef(seat.seatId, node)}
       transform={`translate(${x.toFixed(2)} ${y.toFixed(2)})`}
       role="button"
-      tabIndex={interactive ? 0 : -1}
+      tabIndex={isActive ? 0 : -1}
       aria-pressed={interactive ? state === 'selected' : undefined}
       aria-disabled={!interactive}
-      aria-label={`Row ${seat.rowLabel}, seat ${seat.seatNumber}, ${state}`}
-      className={`group/seat rounded-full outline-none ${interactive ? 'cursor-pointer' : 'cursor-not-allowed'}`}
-      onClick={toggle}
-      onKeyDown={(event) => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault()
-          toggle()
-        }
-      }}
-      onPointerEnter={() => onHover(placed)}
-      onPointerLeave={() => onHover(null)}
-      onFocus={() => onHover(placed)}
+      aria-label={`Row ${seat.rowLabel}, seat ${seat.seatNumber}, ${statusText}`}
+      className={`group/seat outline-none ${interactive ? 'cursor-pointer' : 'cursor-not-allowed'}`}
+      onClick={() => interactive && onToggle(seat)}
+      onKeyDown={(event) => onKeyDown(event, placed)}
+      onPointerEnter={(event) => event.pointerType === 'mouse' && onHover(placed)}
+      onPointerLeave={(event) => event.pointerType === 'mouse' && onHover(null)}
+      onFocus={() => onFocusSeat(placed)}
       onBlur={() => onHover(null)}
     >
-      <circle r={size * 0.85} className="fill-transparent" />
       <g transform={`rotate(${rotation.toFixed(2)})`}>
-        <g className={`${seatMotion} ${seatScale[state]}`}>
-          <SeatShape size={size} state={state} />
+        <rect x={-layout.pitch / 2} y={-layout.rowGap / 2} width={layout.pitch} height={layout.rowGap} className="fill-transparent" />
+        <rect
+          x={-s * 0.66}
+          y={-s * 0.66}
+          width={s * 1.32}
+          height={s * 1.32}
+          rx={s * 0.3}
+          strokeWidth="2.5"
+          className="fill-none stroke-transparent group-focus-visible/seat:stroke-aegean-blue"
+        />
+        <g
+          className={`origin-center transition-[scale] duration-150 ease-out [transform-box:fill-box] motion-reduce:transition-none ${
+            interactive ? 'group-hover/seat:scale-110 group-focus-visible/seat:scale-110' : ''
+          }`}
+        >
+          <Chair size={s} state={state} number={seat.seatNumber} rotation={rotation} />
         </g>
+        {state === 'selected' && (
+          <circle
+            r={s * 0.62}
+            strokeWidth="2"
+            className="pointer-events-none origin-center animate-seat-settle fill-none stroke-vermilion opacity-0 [transform-box:fill-box] motion-reduce:hidden"
+          />
+        )}
       </g>
     </g>
   )
 }
 
-function SeatTooltip({ placed, size, state, price }) {
-  const title = `Row ${placed.seat.rowLabel} · Seat ${placed.seat.seatNumber}`
-  const detail = state === 'booked' ? 'Already booked' : price
-  const width = Math.max(title.length, detail.length) * 6.6 + 22
-  return (
-    <g transform={`translate(${placed.x.toFixed(2)} ${(placed.y - size - 12).toFixed(2)})`} className="pointer-events-none" aria-hidden="true">
-      <rect x={-width / 2} y={-36} width={width} height={34} rx={9} className="fill-white drop-shadow-[0_4px_10px_rgba(0,0,0,0.45)]" />
-      <path d="M -6 -2.5 L 0 4 L 6 -2.5 Z" className="fill-white" />
-      <text y={-23} textAnchor="middle" className="fill-espresso font-sans text-[11px] font-semibold">
-        {title}
-      </text>
-      <text y={-10} textAnchor="middle" className={`font-mono text-[10px] ${state === 'booked' ? 'fill-muted' : 'fill-vermilion font-semibold'}`}>
-        {detail}
-      </text>
-    </g>
-  )
-}
-
-function SeatMapCanvas({ layout, selectedIds, onToggle, price, screenLabel }) {
-  const gradientId = useId()
-  const [hovered, setHovered] = useState(null)
-  const hoveredState = hovered ? getSeatState(hovered.seat, selectedIds) : null
-
-  return (
-    <svg viewBox={layout.viewBox} role="group" aria-label="Venue seat map" className="mx-auto block h-auto w-full select-none">
-      <defs>
-        <radialGradient id={`${gradientId}-cone`} gradientUnits="userSpaceOnUse" cx="0" cy={layout.cone.cy} r={layout.cone.radius}>
-          <stop offset="0" className="[stop-color:var(--color-brand-red)]" stopOpacity="0.45" />
-          <stop offset={layout.cone.fadeEnd} className="[stop-color:var(--color-brand-red)]" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-
-      <circle cy={layout.cone.cy} r={layout.cone.radius} fill={`url(#${gradientId}-cone)`} aria-hidden="true" />
-
+function Venue({ venue, beamId }) {
+  if (venue.kind === 'screen') {
+    return (
       <g aria-hidden="true">
-        <path d={layout.stage.path} strokeWidth={layout.stage.thickness} strokeLinecap="round" className="fill-none stroke-brand-red drop-shadow-[0_0_16px_rgba(184,51,36,0.85)]" />
-        <path d={layout.stage.path} strokeWidth="2" className="fill-none stroke-white/40" />
-        <text y={layout.stage.labelY} textAnchor="middle" className="fill-white font-sans text-[11px] font-semibold tracking-[0.3em] uppercase">
-          {screenLabel}
+        <polygon points={venue.beam} fill={`url(#${beamId})`} />
+        <path d={venue.path} strokeWidth="9" strokeLinecap="round" className="fill-none stroke-espresso" />
+        <path d={venue.path} strokeWidth="3" strokeLinecap="round" className="fill-none stroke-blush" />
+        <text y={venue.labelY} textAnchor="middle" className="fill-muted font-sans text-[14px] font-semibold">
+          {venue.label}
         </text>
       </g>
+    )
+  }
+
+  if (venue.kind === 'pitch') {
+    const { x, y, width, height } = venue.pitch
+    const midY = y + height / 2
+    const stripe = width / 10
+    return (
+      <g aria-hidden="true">
+        <rect x={x} y={y} width={width} height={height} rx="8" className="fill-nile-teal" />
+        {Array.from({ length: 5 }, (_, index) => (
+          <rect key={index} x={x + stripe * (index * 2 + 1)} y={y} width={stripe} height={height} className="fill-white/[0.06]" />
+        ))}
+        <g strokeWidth="2" className="fill-none stroke-white/75">
+          <rect x={x + 8} y={y + 8} width={width - 16} height={height - 16} rx="2" />
+          <line x1="0" y1={y + 8} x2="0" y2={y + height - 8} />
+          <circle cx="0" cy={midY} r="22" />
+          <rect x={x + 8} y={midY - 32} width="32" height="64" />
+          <rect x={x + width - 40} y={midY - 32} width="32" height="64" />
+        </g>
+        <circle cx="0" cy={midY} r="2.5" className="fill-white/75" />
+      </g>
+    )
+  }
+
+  return (
+    <g aria-hidden="true">
+      <path d={venue.path} className="fill-vermilion" />
+      <text y={venue.labelY} textAnchor="middle" dominantBaseline="central" className="fill-white font-sans text-[16px] font-semibold">
+        {venue.label}
+      </text>
+    </g>
+  )
+}
+
+function nearestSeat(row, x) {
+  if (!row) return null
+  return row.seats.reduce((best, placed) => (Math.abs(placed.x - x) < Math.abs(best.x - x) ? placed : best))
+}
+
+function defaultFocusSeat(layout) {
+  const row = layout.rows[layout.idealRow] ?? layout.rows[0]
+  if (!row) return null
+  const free = row.seats.filter((placed) => !placed.seat.isBooked)
+  return nearestSeat({ seats: free.length > 0 ? free : row.seats }, 0)
+}
+
+function SeatMapCanvas({ layout, selectedIds, onToggle, onHover, label }) {
+  const beamId = useId()
+  const seatRefs = useRef(new Map())
+  const [focusId, setFocusId] = useState(null)
+
+  const positions = useMemo(() => {
+    const map = new Map()
+    layout.rows.forEach((row, rowIndex) => row.seats.forEach((placed, index) => map.set(placed.seat.seatId, { rowIndex, index })))
+    return map
+  }, [layout])
+
+  const activeId = positions.has(focusId) ? focusId : defaultFocusSeat(layout)?.seat.seatId
+
+  const registerRef = (seatId, node) => {
+    seatRefs.current.set(seatId, node)
+    return () => seatRefs.current.delete(seatId)
+  }
+
+  const focusSeat = (placed) => {
+    setFocusId(placed.seat.seatId)
+    onHover(placed)
+  }
+
+  // Roving focus: one tab stop for the whole map, arrows move between seats.
+  const handleKeyDown = (event, placed) => {
+    const { rowIndex, index } = positions.get(placed.seat.seatId)
+    const row = layout.rows[rowIndex]
+    let target = null
+    switch (event.key) {
+      case 'ArrowRight':
+        target = row.seats[index + 1]
+        break
+      case 'ArrowLeft':
+        target = row.seats[index - 1]
+        break
+      case 'ArrowDown':
+        target = nearestSeat(layout.rows[rowIndex + 1], placed.x)
+        break
+      case 'ArrowUp':
+        target = nearestSeat(layout.rows[rowIndex - 1], placed.x)
+        break
+      case 'Home':
+        target = row.seats[0]
+        break
+      case 'End':
+        target = row.seats[row.seats.length - 1]
+        break
+      case 'Enter':
+      case ' ':
+        event.preventDefault()
+        if (!placed.seat.isBooked) onToggle(placed.seat)
+        return
+      case 'Escape':
+        event.currentTarget.blur()
+        return
+      default:
+        return
+    }
+    event.preventDefault()
+    if (!target) return
+    setFocusId(target.seat.seatId)
+    seatRefs.current.get(target.seat.seatId)?.focus()
+  }
+
+  return (
+    <svg viewBox={layout.viewBox} role="group" aria-label={label} className="block h-auto w-full touch-pan-x touch-pan-y select-none">
+      <defs>
+        <linearGradient id={beamId} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" className="[stop-color:var(--color-vermilion)]" stopOpacity="0.16" />
+          <stop offset="1" className="[stop-color:var(--color-vermilion)]" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+
+      <Venue venue={layout.venue} beamId={beamId} />
 
       {layout.rows.map((row) => (
         <g key={row.label} role="group" aria-label={`Row ${row.label}`}>
+          {row.band && (
+            <path d={row.band} strokeWidth={layout.rowGap - 6} strokeLinecap="round" aria-hidden="true" className="fill-none stroke-surface-container-low" />
+          )}
           {row.labels.map((point, index) => (
             <text
               key={index}
@@ -137,7 +273,7 @@ function SeatMapCanvas({ layout, selectedIds, onToggle, price, screenLabel }) {
               textAnchor="middle"
               dominantBaseline="central"
               aria-hidden="true"
-              className="fill-outline-variant/70 font-mono text-[10px]"
+              className="fill-muted font-sans text-[13px] font-semibold"
             >
               {row.label}
             </text>
@@ -146,30 +282,32 @@ function SeatMapCanvas({ layout, selectedIds, onToggle, price, screenLabel }) {
             <Seat
               key={placed.seat.seatId}
               placed={placed}
-              size={layout.seatSize}
+              layout={layout}
               state={getSeatState(placed.seat, selectedIds)}
+              isActive={placed.seat.seatId === activeId}
               onToggle={onToggle}
-              onHover={setHovered}
+              onHover={onHover}
+              onKeyDown={handleKeyDown}
+              onFocusSeat={focusSeat}
+              registerRef={registerRef}
             />
           ))}
         </g>
       ))}
 
-      {layout.sectionLabels.map((label) => (
+      {layout.sectionLabels.map((section) => (
         <text
-          key={label.name}
-          x={label.x}
-          y={label.y}
+          key={section.name}
+          x={section.x}
+          y={section.y}
           textAnchor="middle"
           dominantBaseline="central"
           aria-hidden="true"
-          className="fill-outline-variant/60 font-sans text-[10px] font-semibold tracking-[0.25em] uppercase"
+          className="fill-muted/80 font-sans text-[13px]"
         >
-          {label.name}
+          {section.name}
         </text>
       ))}
-
-      {hovered && <SeatTooltip placed={hovered} size={layout.seatSize} state={hoveredState} price={price} />}
     </svg>
   )
 }

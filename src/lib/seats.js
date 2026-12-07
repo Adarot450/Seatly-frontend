@@ -22,6 +22,11 @@ export function serializeSeatIds(ids) {
   return ids.join(',')
 }
 
+export function getSeatState(seat, selectedIds) {
+  if (seat.isBooked) return 'booked'
+  return selectedIds.has(seat.seatId) ? 'selected' : 'available'
+}
+
 export function seatLabel(seat) {
   return `${seat.rowLabel}${seat.seatNumber}`
 }

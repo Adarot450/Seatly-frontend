@@ -1,26 +1,48 @@
 import { groupSeatsByRow } from './seats.js'
 
-const FIRST_ROW_RADIUS = 190
-const ROW_GAP = 40
-const MAX_SEAT_PITCH = 30
-const MIN_SEAT_PITCH = 16
-const MAX_SEAT_SIZE = 24
-const MAX_ROW_SPAN = 2.3
-const AISLE_ANGLE = 0.14
-const STAGE_RADIUS = FIRST_ROW_RADIUS - 66
-const STAGE_HALF_SPAN = 1.05
-const STAGE_THICKNESS = 26
-const VIEW_PADDING = 36
-const LABEL_GAP = 12
-const SECTION_LABEL_OFFSET = 44
-const GLOW_CENTER_Y = STAGE_RADIUS + 40
-const GLOW_MAX_RADIUS = 260
-const GLOW_FADE_END = 0.85
+const VIEW_PADDING = 28
+const LABEL_GAP = 14
+const SECTION_LABEL_OFFSET = 38
+const MAX_SEAT_SIZE = 30
+
+// Screen venues (cinema, theatre): near-straight rows facing the front.
+// Arena venues (concerts, sports): rows curved around a stage or pitch.
+const PRESETS = {
+  screen: {
+    firstRowRadius: 1400,
+    rowGap: 44,
+    maxPitch: 38,
+    minPitch: 28,
+    maxRowSpan: 0.7,
+    aisleWidth: 34,
+    idealRowRatio: 0.6,
+  },
+  arena: {
+    firstRowRadius: 300,
+    rowGap: 42,
+    maxPitch: 36,
+    minPitch: 26,
+    maxRowSpan: 2.3,
+    aisleWidth: 34,
+    idealRowRatio: 0.15,
+  },
+}
+
+const VENUES = {
+  Cinema: { preset: 'screen', kind: 'screen', label: 'Screen' },
+  Theatre: { preset: 'screen', kind: 'stage', label: 'Stage' },
+  Sports: { preset: 'arena', kind: 'pitch', label: 'Pitch' },
+}
+const DEFAULT_VENUE = { preset: 'arena', kind: 'stage', label: 'Stage' }
 
 const SECTION_NAMES = {
   1: ['Main'],
   2: ['Left', 'Right'],
   3: ['Left', 'Center', 'Right'],
+}
+
+export function venueFor(category) {
+  return VENUES[category] ?? DEFAULT_VENUE
 }
 
 export function sectionCountFor(seatCount) {
@@ -54,32 +76,99 @@ function sectionIndexOf(sizes, indexInRow) {
   return sizes.length - 1
 }
 
-function fitPitch(rows) {
-  let pitch = MAX_SEAT_PITCH
+function fitPitch(rows, preset) {
+  let pitch = preset.maxPitch
   rows.forEach((row, index) => {
-    if (row.seats.length < 2) return
-    const radius = FIRST_ROW_RADIUS + index * ROW_GAP
-    const aisles = (sectionCountFor(row.seats.length) - 1) * AISLE_ANGLE
-    const room = ((MAX_ROW_SPAN - aisles) * radius) / (row.seats.length - 1)
-    pitch = Math.min(pitch, room)
+    const count = row.seats.length
+    if (count < 2) return
+    const radius = preset.firstRowRadius + index * preset.rowGap
+    const aisles = (sectionCountFor(count) - 1) * preset.aisleWidth
+    pitch = Math.min(pitch, (preset.maxRowSpan * radius - aisles) / (count - 1))
   })
-  return Math.max(MIN_SEAT_PITCH, pitch)
+  return Math.max(preset.minPitch, pitch)
+}
+
+function fmt(value) {
+  return value.toFixed(2)
 }
 
 function arcPath(radius, halfSpan) {
   const start = polar(radius, -halfSpan)
   const end = polar(radius, halfSpan)
-  return `M ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${radius} ${radius} 0 0 0 ${end.x.toFixed(2)} ${end.y.toFixed(2)}`
+  return `M ${fmt(start.x)} ${fmt(start.y)} A ${radius} ${radius} 0 0 0 ${fmt(end.x)} ${fmt(end.y)}`
 }
 
-export function buildSeatLayout(seats) {
+function bandPath(inner, outer, halfSpan) {
+  const a = polar(outer, -halfSpan)
+  const b = polar(outer, halfSpan)
+  const c = polar(inner, halfSpan)
+  const d = polar(inner, -halfSpan)
+  return `M ${fmt(a.x)} ${fmt(a.y)} A ${outer} ${outer} 0 0 0 ${fmt(b.x)} ${fmt(b.y)} L ${fmt(c.x)} ${fmt(c.y)} A ${inner} ${inner} 0 0 1 ${fmt(d.x)} ${fmt(d.y)} Z`
+}
+
+function halfAngleFor(halfWidth, radius) {
+  return Math.asin(Math.min(0.95, halfWidth / radius))
+}
+
+// The one bold element of the plan: a lit screen, a stage block or a pitch, sized to the seating in front of it.
+function buildVenue(venue, preset, widest) {
+  const front = preset.firstRowRadius
+
+  if (venue.kind === 'screen') {
+    const radius = front - 116
+    const halfAngle = halfAngleFor(widest * 0.88, radius)
+    const end = polar(radius, halfAngle)
+    const beamBottom = front + preset.rowGap * 1.6
+    const spread = end.x * 1.14
+    return {
+      ...venue,
+      path: arcPath(radius, halfAngle),
+      beam: `${fmt(-end.x)},${fmt(end.y)} ${fmt(end.x)},${fmt(end.y)} ${fmt(spread)},${fmt(beamBottom)} ${fmt(-spread)},${fmt(beamBottom)}`,
+      labelY: radius + 30,
+      extent: [
+        { x: -end.x, y: end.y - 14 },
+        { x: end.x, y: radius + 36 },
+      ],
+    }
+  }
+
+  if (venue.kind === 'pitch') {
+    const pitch = { x: -150, y: 70, width: 300, height: 150 }
+    return {
+      ...venue,
+      pitch,
+      extent: [
+        { x: pitch.x, y: pitch.y - 10 },
+        { x: pitch.x + pitch.width, y: pitch.y + pitch.height },
+      ],
+    }
+  }
+
+  const outer = front - (preset === PRESETS.arena ? 62 : 92)
+  const inner = outer - (preset === PRESETS.arena ? 70 : 52)
+  const halfAngle = preset === PRESETS.arena ? 0.62 : halfAngleFor(widest * 0.78, outer)
+  const corner = polar(inner, halfAngle)
+  return {
+    ...venue,
+    path: bandPath(inner, outer, halfAngle),
+    labelY: (inner + outer) / 2,
+    extent: [
+      { x: -polar(outer, halfAngle).x, y: corner.y - 10 },
+      { x: polar(outer, halfAngle).x, y: outer },
+    ],
+  }
+}
+
+export function buildSeatLayout(seats, category) {
+  const venueInfo = venueFor(category)
+  const preset = PRESETS[venueInfo.preset]
   const rows = groupSeatsByRow(seats).map((row) => ({
     ...row,
     seats: [...row.seats].sort((a, b) => a.seatNumber - b.seatNumber),
   }))
-  const pitch = fitPitch(rows)
-  const seatSize = Math.min(MAX_SEAT_SIZE, Math.round(pitch * 0.8))
-  const bounds = { minX: -STAGE_RADIUS, maxX: STAGE_RADIUS, minY: 0, maxY: STAGE_RADIUS }
+  const pitch = fitPitch(rows, preset)
+  const seatSize = Math.min(MAX_SEAT_SIZE, Math.round(pitch * 0.84))
+  const bounds = { minX: Infinity, maxX: -Infinity, minY: Infinity, maxY: -Infinity }
 
   const grow = ({ x, y }) => {
     bounds.minX = Math.min(bounds.minX, x)
@@ -89,25 +178,30 @@ export function buildSeatLayout(seats) {
   }
 
   const placedRows = rows.map((row, rowIndex) => {
-    const radius = FIRST_ROW_RADIUS + rowIndex * ROW_GAP
+    const radius = preset.firstRowRadius + rowIndex * preset.rowGap
     const count = row.seats.length
     const sizes = sectionSizes(count)
-    const aisles = (sizes.length - 1) * AISLE_ANGLE
-    const span = Math.max(0, count - 1) * (pitch / radius) + aisles
+    const step = pitch / radius
+    const aisle = preset.aisleWidth / radius
+    const span = Math.max(0, count - 1) * step + (sizes.length - 1) * aisle
     const placedSeats = row.seats.map((seat, index) => {
       const section = sectionIndexOf(sizes, index)
-      const angle = -span / 2 + index * (pitch / radius) + section * AISLE_ANGLE
+      const angle = -span / 2 + index * step + section * aisle
       const point = polar(radius, angle)
-      grow({ x: point.x - seatSize, y: point.y - seatSize })
-      grow({ x: point.x + seatSize, y: point.y + seatSize })
+      grow({ x: point.x - seatSize * 0.7, y: point.y - seatSize * 0.7 })
+      grow({ x: point.x + seatSize * 0.7, y: point.y + seatSize * 0.7 })
       return { seat, x: point.x, y: point.y, rotation: (-angle * 180) / Math.PI, section }
     })
 
     // A fixed distance past the end seat keeps labels equally close on every row, however wide the arc.
-    const labelAngle = span / 2 + (seatSize + LABEL_GAP) / radius
+    const labelAngle = span / 2 + (seatSize * 0.6 + LABEL_GAP) / radius
     const labels = [polar(radius, -labelAngle), polar(radius, labelAngle)]
-    labels.forEach(grow)
-    return { label: row.label, radius, seats: placedSeats, labels }
+    labels.forEach(({ x, y }) => {
+      grow({ x: x - 10, y })
+      grow({ x: x + 10, y })
+    })
+    const band = venueInfo.preset === 'screen' ? arcPath(radius, span / 2 + (seatSize * 0.6) / radius) : null
+    return { label: row.label, radius, span, seats: placedSeats, labels, band }
   })
 
   const lastRow = placedRows[placedRows.length - 1]
@@ -124,30 +218,50 @@ export function buildSeatLayout(seats) {
       const last = group[group.length - 1]
       const midAngle = Math.atan2((first.x + last.x) / 2, (first.y + last.y) / 2)
       const point = polar(lastRow.radius + SECTION_LABEL_OFFSET, midAngle)
-      grow(point)
+      grow({ x: point.x, y: point.y + 8 })
       sectionLabels.push({ name: names[index], ...point })
     })
   }
 
+  const widest = Math.max(120, ...placedRows.map((row) => row.radius * Math.sin(row.span / 2)))
+  const venue = buildVenue(venueInfo, preset, widest)
+  venue.extent.forEach(grow)
+
   const width = bounds.maxX - bounds.minX + VIEW_PADDING * 2
   const height = bounds.maxY - bounds.minY + VIEW_PADDING * 2
-  const coneRadius = (lastRow ? lastRow.radius : FIRST_ROW_RADIUS) + SECTION_LABEL_OFFSET
 
   return {
     rows: placedRows,
     sectionLabels,
     seatSize,
-    viewBox: `${(bounds.minX - VIEW_PADDING).toFixed(1)} ${(bounds.minY - VIEW_PADDING).toFixed(1)} ${width.toFixed(1)} ${height.toFixed(1)}`,
-    stage: {
-      path: arcPath(STAGE_RADIUS, STAGE_HALF_SPAN),
-      thickness: STAGE_THICKNESS,
-      labelY: STAGE_RADIUS + 5,
-    },
-    // The glow must fade out before it reaches the viewBox edge, or the clip shows as a hard rectangle.
-    cone: {
-      cy: GLOW_CENTER_Y,
-      radius: Math.min(coneRadius, GLOW_MAX_RADIUS, (GLOW_CENTER_Y - (bounds.minY - VIEW_PADDING)) / GLOW_FADE_END),
-      fadeEnd: GLOW_FADE_END,
-    },
+    pitch,
+    rowGap: preset.rowGap,
+    venue,
+    width,
+    idealRow: Math.round((placedRows.length - 1) * preset.idealRowRatio),
+    viewBox: `${fmt(bounds.minX - VIEW_PADDING)} ${fmt(bounds.minY - VIEW_PADDING)} ${fmt(width)} ${fmt(height)}`,
   }
+}
+
+// Finds `count` free seats side by side in one section, preferring the venue's best rows and the centre line.
+export function findBestBlock(layout, count) {
+  let best = null
+  layout.rows.forEach((row, rowIndex) => {
+    const rowCost = Math.abs(rowIndex - layout.idealRow) * 4
+    const sections = new Map()
+    row.seats.forEach((placed) => {
+      if (!sections.has(placed.section)) sections.set(placed.section, [])
+      sections.get(placed.section).push(placed)
+    })
+    for (const group of sections.values()) {
+      for (let start = 0; start + count <= group.length; start += 1) {
+        const block = group.slice(start, start + count)
+        if (block.some((placed) => placed.seat.isBooked)) continue
+        const centerX = (block[0].x + block[block.length - 1].x) / 2
+        const cost = rowCost + Math.abs(centerX) / layout.pitch
+        if (!best || cost < best.cost) best = { cost, ids: block.map((placed) => placed.seat.seatId) }
+      }
+    }
+  })
+  return best ? best.ids : null
 }
