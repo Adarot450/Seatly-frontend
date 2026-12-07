@@ -139,9 +139,6 @@ export function buildSeatLayout(seats) {
       thickness: STAGE_THICKNESS,
       labelY: STAGE_RADIUS + 5,
     },
-    cone: {
-      radius: coneRadius,
-      path: `M 0 0 L ${polar(coneRadius, -STAGE_HALF_SPAN).x.toFixed(1)} ${polar(coneRadius, -STAGE_HALF_SPAN).y.toFixed(1)} A ${coneRadius} ${coneRadius} 0 0 0 ${polar(coneRadius, STAGE_HALF_SPAN).x.toFixed(1)} ${polar(coneRadius, STAGE_HALF_SPAN).y.toFixed(1)} Z`,
-    },
+    cone: { radius: coneRadius },
   }
 }

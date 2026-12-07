@@ -117,7 +117,7 @@ function SeatMapCanvas({ layout, selectedIds, onToggle, price, screenLabel }) {
         </radialGradient>
       </defs>
 
-      <path d={layout.cone.path} fill={`url(#${gradientId}-cone)`} />
+      <circle r={layout.cone.radius} fill={`url(#${gradientId}-cone)`} aria-hidden="true" />
 
       <g aria-hidden="true">
         <path d={layout.stage.path} strokeWidth={layout.stage.thickness} strokeLinecap="round" className="fill-none stroke-brand-red drop-shadow-[0_0_16px_rgba(184,51,36,0.85)]" />
