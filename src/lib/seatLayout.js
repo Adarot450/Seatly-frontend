@@ -11,7 +11,7 @@ const STAGE_RADIUS = FIRST_ROW_RADIUS - 66
 const STAGE_HALF_SPAN = 1.05
 const STAGE_THICKNESS = 26
 const VIEW_PADDING = 36
-const LABEL_OFFSET_ANGLE = 0.1
+const LABEL_GAP = 12
 const SECTION_LABEL_OFFSET = 44
 
 const SECTION_NAMES = {
@@ -100,7 +100,8 @@ export function buildSeatLayout(seats) {
       return { seat, x: point.x, y: point.y, rotation: (-angle * 180) / Math.PI, section }
     })
 
-    const labelAngle = span / 2 + LABEL_OFFSET_ANGLE + seatSize / radius
+    // A fixed distance past the end seat keeps labels equally close on every row, however wide the arc.
+    const labelAngle = span / 2 + (seatSize + LABEL_GAP) / radius
     const labels = [polar(radius, -labelAngle), polar(radius, labelAngle)]
     labels.forEach(grow)
     return { label: row.label, radius, seats: placedSeats, labels }
