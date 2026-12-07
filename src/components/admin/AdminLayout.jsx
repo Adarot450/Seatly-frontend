@@ -8,6 +8,7 @@ const adminLinks = [
   { label: 'Dashboard', to: '/admin', icon: 'dashboard', end: true },
   { label: 'Events', to: '/admin/events', icon: 'event' },
   { label: 'Bookings', to: '/admin/bookings', icon: 'receipt_long' },
+  { label: 'Scan tickets', to: '/admin/scan', icon: 'qr_code_scanner' },
 ]
 
 const focusRing = 'focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none'
