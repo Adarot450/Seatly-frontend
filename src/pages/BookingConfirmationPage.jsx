@@ -1,14 +1,16 @@
+import { useRef, useState } from 'react'
 import { useLocation, useParams } from 'react-router'
-import BookingDetailsCard from '../components/booking/BookingDetailsCard.jsx'
 import ConfirmationHero from '../components/booking/ConfirmationHero.jsx'
-import BookingTicketPanel from '../components/booking/BookingTicketPanel.jsx'
+import Ticket, { TicketSkeleton } from '../components/booking/Ticket.jsx'
+import TicketActions from '../components/booking/TicketActions.jsx'
 import Button from '../components/ui/Button.jsx'
 import Icon from '../components/ui/Icon.jsx'
 import StatusPanel from '../components/ui/StatusPanel.jsx'
 import { useAuth } from '../hooks/useAuth.js'
 import { useBooking } from '../hooks/useBooking.js'
+import { ticketState } from '../lib/bookings.js'
 
-const pageClass = 'mx-auto max-w-[1280px] px-4 py-8 sm:px-6 lg:py-12'
+const pageClass = 'mx-auto flex max-w-[920px] flex-col gap-8 px-4 py-8 sm:px-6 lg:py-12'
 
 function BookingLoadError({ error, onRetry }) {
   if (error.status === 404 || error.status === 403) {
@@ -30,45 +32,38 @@ function BookingLoadError({ error, onRetry }) {
   )
 }
 
-function ConfirmationSkeleton() {
-  return (
-    <div aria-hidden="true" className="grid animate-pulse grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_400px]">
-      <div className="flex flex-col gap-6">
-        <div className="h-36 rounded-xl border border-outline-variant bg-white" />
-        <div className="h-48 rounded-xl border border-outline-variant bg-white" />
-      </div>
-      <div className="h-96 rounded-xl border border-outline-variant bg-white" />
-    </div>
-  )
-}
-
 function BookingConfirmationPage() {
   const { bookingId } = useParams()
   const location = useLocation()
   const { user } = useAuth()
   const { booking, error, isLoading, reload } = useBooking(bookingId, location.state?.booking)
 
+  const ticketRef = useRef(null)
+  const [now] = useState(() => Date.now())
+
   let content
   if (error) {
     content = <BookingLoadError error={error} onRetry={reload} />
   } else if (isLoading || !booking) {
-    content = <ConfirmationSkeleton />
+    content = <TicketSkeleton />
   } else {
+    const state = ticketState(booking, now)
+    const holderName = user?.role === 'Admin' ? null : user?.fullName
     content = (
-      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_400px]">
-        <div className="flex min-w-0 flex-col gap-6">
-          <ConfirmationHero booking={booking} holderName={user?.role === 'Admin' ? null : user?.fullName} />
-          <BookingDetailsCard booking={booking} />
+      <>
+        <ConfirmationHero booking={booking} state={state} isNew={Boolean(location.state?.booking)} holderName={holderName} />
+        <Ticket ref={ticketRef} booking={booking} state={state} holderName={holderName} />
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <TicketActions booking={booking} ticketRef={ticketRef} canAddToCalendar={state === 'valid'} />
           <div className="flex flex-wrap gap-3">
             <Button to="/bookings">
               <Icon name="confirmation_number" className="text-[18px]" />
-              Go to My Bookings
+              My Bookings
             </Button>
-            <Button to="/events">Browse More Events</Button>
+            <Button to="/events">Browse events</Button>
           </div>
         </div>
-        <BookingTicketPanel booking={booking} />
-      </div>
+      </>
     )
   }
 

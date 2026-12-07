@@ -12,3 +12,9 @@ export function groupBookings(bookings, now) {
   groups.past.sort((a, b) => byEventDate(b, a))
   return groups
 }
+
+// 'valid' tickets get scanned at the door; cancelled ones are void and past ones have expired.
+export function ticketState(booking, now) {
+  if (booking.status === 'Cancelled') return 'cancelled'
+  return new Date(booking.eventDate).getTime() > now ? 'valid' : 'past'
+}
