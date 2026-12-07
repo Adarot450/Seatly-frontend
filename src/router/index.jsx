@@ -2,7 +2,7 @@ import { createBrowserRouter } from 'react-router'
 import AdminLayout from '../components/admin/AdminLayout.jsx'
 import { GuestOnly, RedirectAdmin, RequireAdmin, RequireAuth } from '../components/auth/RouteGuards.jsx'
 import AdminBookingsPage from '../pages/admin/AdminBookingsPage.jsx'
-import AdminDashboardPage from '../pages/admin/AdminDashboardPage.jsx'
+import AdminDashboardRoute from '../pages/admin/AdminDashboardRoute.jsx'
 import AdminEventFormPage from '../pages/admin/AdminEventFormPage.jsx'
 import AdminEventsPage from '../pages/admin/AdminEventsPage.jsx'
 import AdminScanPage from '../pages/admin/AdminScanPage.jsx'
@@ -35,7 +35,7 @@ export const router = createBrowserRouter([
       {
         element: <AdminLayout />,
         children: [
-          { index: true, element: <AdminDashboardPage /> },
+          { index: true, element: <AdminDashboardRoute /> },
           { path: 'events', element: <AdminEventsPage /> },
           { path: 'events/new', element: <AdminEventFormPage /> },
           { path: 'events/:eventId/edit', element: <AdminEventFormPage /> },

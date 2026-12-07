@@ -74,4 +74,16 @@ export function formatEventDay(iso) {
 
 export function formatEventTime(iso) {
   return timeFormatter.format(new Date(iso))
+
+// For "YYYY-MM-DD" day keys, which are already calendar days.
+const dayKeyFormatter = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })
+
+export function formatDayKey(key) {
+  return dayKeyFormatter.format(new Date(key))
+}
+
+const compactFormatter = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 })
+
+export function formatCompact(value) {
+  return compactFormatter.format(value)
 }
