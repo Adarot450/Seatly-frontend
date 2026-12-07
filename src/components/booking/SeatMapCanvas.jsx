@@ -1,4 +1,4 @@
-import { useId, useMemo, useRef, useState } from 'react'
+import { memo, useCallback, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { getSeatState } from '../../lib/seats.js'
 
 const chairTone = {
@@ -74,7 +74,8 @@ export function Chair({ size, state, number, rotation = 0 }) {
   )
 }
 
-function Seat({ placed, layout, state, isActive, onToggle, onHover, onKeyDown, onFocusSeat, registerRef }) {
+// Memoised so a hover or a single selection only re-renders the seats whose state changed.
+const Seat = memo(function Seat({ placed, layout, state, isActive, onToggle, onHover, onKeyDown, onFocusSeat, registerRef }) {
   const { seat, x, y, rotation } = placed
   const interactive = state !== 'booked'
   const s = layout.seatSize
@@ -125,7 +126,7 @@ function Seat({ placed, layout, state, isActive, onToggle, onHover, onKeyDown, o
       </g>
     </g>
   )
-}
+})
 
 function Venue({ venue, beamId }) {
   if (venue.kind === 'screen') {
@@ -198,18 +199,28 @@ function SeatMapCanvas({ layout, selectedIds, onToggle, onHover, label }) {
 
   const activeId = positions.has(focusId) ? focusId : defaultFocusSeat(layout)?.seat.seatId
 
-  const registerRef = (seatId, node) => {
+  // Seats get stable callbacks that read the latest props, so memoised seats stay untouched between renders.
+  const latest = useRef({ layout, positions, onToggle, onHover })
+  useLayoutEffect(() => {
+    latest.current = { layout, positions, onToggle, onHover }
+  })
+
+  const registerRef = useCallback((seatId, node) => {
     seatRefs.current.set(seatId, node)
     return () => seatRefs.current.delete(seatId)
-  }
+  }, [])
 
-  const focusSeat = (placed) => {
+  const toggle = useCallback((seat) => latest.current.onToggle(seat), [])
+  const hover = useCallback((placed) => latest.current.onHover(placed), [])
+
+  const focusSeat = useCallback((placed) => {
     setFocusId(placed.seat.seatId)
-    onHover(placed)
-  }
+    latest.current.onHover(placed)
+  }, [])
 
   // Roving focus: one tab stop for the whole map, arrows move between seats.
-  const handleKeyDown = (event, placed) => {
+  const handleKeyDown = useCallback((event, placed) => {
+    const { layout, positions, onToggle } = latest.current
     const { rowIndex, index } = positions.get(placed.seat.seatId)
     const row = layout.rows[rowIndex]
     let target = null
@@ -247,7 +258,7 @@ function SeatMapCanvas({ layout, selectedIds, onToggle, onHover, label }) {
     if (!target) return
     setFocusId(target.seat.seatId)
     seatRefs.current.get(target.seat.seatId)?.focus()
-  }
+  }, [])
 
   return (
     <svg viewBox={layout.viewBox} role="group" aria-label={label} className="block h-auto w-full touch-pan-x touch-pan-y select-none">
@@ -285,8 +296,8 @@ function SeatMapCanvas({ layout, selectedIds, onToggle, onHover, label }) {
               layout={layout}
               state={getSeatState(placed.seat, selectedIds)}
               isActive={placed.seat.seatId === activeId}
-              onToggle={onToggle}
-              onHover={onHover}
+              onToggle={toggle}
+              onHover={hover}
               onKeyDown={handleKeyDown}
               onFocusSeat={focusSeat}
               registerRef={registerRef}
