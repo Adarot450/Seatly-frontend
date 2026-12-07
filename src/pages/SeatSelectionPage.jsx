@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router'
 import BookingHeader from '../components/booking/BookingHeader.jsx'
 import { BookingClosed, BookingPageShell, EventLoadError, bookingGridClass } from '../components/booking/BookingPageStates.jsx'
@@ -23,18 +23,19 @@ function SeatSelectionPage() {
   const selectedSeats = (seats ?? []).filter((seat) => !seat.isBooked && requestedIds.includes(seat.seatId))
   const selectedIds = new Set(selectedSeats.map((seat) => seat.seatId))
 
-  // Updates read the latest URL, so quick successive clicks never overwrite each other.
+  // Clicks that land before the URL re-renders build on the newest pending selection, so none are lost.
+  const pendingIds = useRef(null)
+  useEffect(() => {
+    pendingIds.current = null
+  }, [searchParams])
+
   const updateSelection = (change) => {
-    setSearchParams(
-      (current) => {
-        const next = new URLSearchParams(current)
-        const ids = change(parseSeatIds(current.get('seats')))
-        if (ids.length > 0) next.set('seats', serializeSeatIds(ids))
-        else next.delete('seats')
-        return next
-      },
-      { replace: true },
-    )
+    const ids = change(pendingIds.current ?? requestedIds)
+    pendingIds.current = ids
+    const next = new URLSearchParams(searchParams)
+    if (ids.length > 0) next.set('seats', serializeSeatIds(ids))
+    else next.delete('seats')
+    setSearchParams(next, { replace: true })
   }
 
   const toggleSeat = (seat) => {
@@ -43,12 +44,17 @@ function SeatSelectionPage() {
       updateSelection((ids) => ids.filter((id) => id !== seat.seatId))
       return
     }
-    if (selectedIds.size >= MAX_SEATS_PER_BOOKING) {
+    if ((pendingIds.current ?? requestedIds).length >= MAX_SEATS_PER_BOOKING) {
       setNotice(`You can book up to ${MAX_SEATS_PER_BOOKING} seats at a time. Remove one of your seats to choose another.`)
       return
     }
     setNotice(null)
     updateSelection((ids) => (ids.includes(seat.seatId) ? ids : [...ids, seat.seatId]).slice(0, MAX_SEATS_PER_BOOKING))
+  }
+
+  const clearSelection = () => {
+    setNotice(null)
+    updateSelection(() => [])
   }
 
   const pickBestSeats = (ids, count) => {
@@ -116,7 +122,7 @@ function SeatSelectionPage() {
           notice={notice}
           price={event.ticketPrice}
         />
-        <BookingSummary event={event} selectedSeats={selectedSeats} onRemoveSeat={toggleSeat} onReview={goToReview} />
+        <BookingSummary event={event} selectedSeats={selectedSeats} onRemoveSeat={toggleSeat} onClear={clearSelection} onReview={goToReview} />
       </div>
       <MobileCheckoutBar selectedSeats={selectedSeats} price={event.ticketPrice} onReview={goToReview} />
     </BookingPageShell>
