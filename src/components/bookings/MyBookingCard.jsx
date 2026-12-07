@@ -44,14 +44,10 @@ function MyBookingCard({ booking, isPast, onCancel }) {
       </div>
 
       <div className="flex shrink-0 flex-wrap items-center gap-2">
-        {isCancelled ? (
-          <Button to={`/bookings/${booking.bookingId}`}>View Booking</Button>
-        ) : (
-          <Button variant="primary" to={`/bookings/${booking.bookingId}`}>
-            <Icon name="qr_code_2" className="text-[18px]" />
-            View QR Ticket
-          </Button>
-        )}
+        <Button variant={canCancel ? 'primary' : 'secondary'} to={`/bookings/${booking.bookingId}`}>
+          <Icon name="qr_code_2" className="text-[18px]" />
+          {isCancelled ? 'View void ticket' : 'View ticket'}
+        </Button>
         {canCancel && (
           <Button variant="danger" onClick={() => onCancel(booking)}>
             Cancel

@@ -47,3 +47,14 @@ export function bookingCode(bookingId) {
 export function formatSeatList(seats) {
   return seats.map(seatLabel).join(', ')
 }
+
+// The ticket QR carries the printed booking reference, e.g. "STL-00012".
+export function ticketPayload(bookingId) {
+  return bookingCode(bookingId)
+}
+
+// Reads a booking id back from a scanned or typed reference: "STL-00012", "stl 12" or "12".
+export function parseTicketCode(text) {
+  const match = /^\s*(?:STL[-\s]?)?0*(\d{1,9})\s*$/i.exec(text ?? '')
+  return match ? Number(match[1]) : null
+}

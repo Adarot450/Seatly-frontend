@@ -67,3 +67,11 @@ export function formatEventDateLong(iso) {
   const date = new Date(iso)
   return `${longDayFormatter.format(date)} · ${timeFormatter.format(date)}`
 }
+
+export function formatEventDay(iso) {
+  return longDayFormatter.format(new Date(iso))
+}
+
+export function formatEventTime(iso) {
+  return timeFormatter.format(new Date(iso))
+}
