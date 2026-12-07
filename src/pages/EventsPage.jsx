@@ -6,7 +6,7 @@ import Button from '../components/ui/Button.jsx'
 import StatusPanel from '../components/ui/StatusPanel.jsx'
 import { useEvents } from '../hooks/useEvents.js'
 import { normalizeCategory } from '../lib/categories.js'
-import { getDateRangeOptions, normalizeDateRange } from '../lib/dateRanges.js'
+import { CUSTOM_RANGE, getDateRangeOptions, normalizeDateParam, normalizeDateRange, resolveDateRange } from '../lib/dateRanges.js'
 import { parsePage, toEventsSearchParams } from '../lib/eventsUrl.js'
 
 const PAGE_SIZE = 6
@@ -18,9 +18,13 @@ function EventsPage() {
 
   const search = searchParams.get('q') ?? ''
   const category = normalizeCategory(searchParams.get('category'))
-  const dateRange = normalizeDateRange(searchParams.get('date') ?? '', dateRangeOptions)
+  const rawFrom = normalizeDateParam(searchParams.get('from'))
+  const rawTo = normalizeDateParam(searchParams.get('to'))
+  const dateRange = normalizeDateRange(searchParams.get('date') ?? '', dateRangeOptions, rawFrom, rawTo)
+  const from = dateRange === CUSTOM_RANGE ? rawFrom : ''
+  const to = dateRange === CUSTOM_RANGE ? rawTo : ''
   const page = parsePage(searchParams.get('page'))
-  const { startDate, endDate } = dateRangeOptions.find((option) => option.value === dateRange)
+  const { startDate, endDate } = resolveDateRange(dateRange, dateRangeOptions, from, to)
 
   const { data, error, isLoading, retry } = useEvents({
     search: search || undefined,
@@ -38,7 +42,7 @@ function EventsPage() {
   const clearFilters = () => setSearchParams({})
 
   const handlePageChange = (nextPage) => {
-    setSearchParams(toEventsSearchParams({ search, category, dateRange, page: nextPage }))
+    setSearchParams(toEventsSearchParams({ search, category, dateRange, from, to, page: nextPage }))
     resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
@@ -73,10 +77,12 @@ function EventsPage() {
         </div>
 
         <EventsFilterBar
-          key={`${search}|${category}|${dateRange}`}
+          key={`${search}|${category}|${dateRange}|${from}|${to}`}
           search={search}
           category={category}
           dateRange={dateRange}
+          from={from}
+          to={to}
           dateRangeOptions={dateRangeOptions}
           onApply={handleApply}
         />

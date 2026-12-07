@@ -38,6 +38,38 @@ export function getDateRangeOptions(now = new Date()) {
   ]
 }
 
-export function normalizeDateRange(value, options) {
+export const CUSTOM_RANGE = 'custom'
+
+export const CUSTOM_RANGE_OPTION = { value: CUSTOM_RANGE, label: 'Custom range…' }
+
+const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/
+
+// A yyyy-mm-dd value that is a real calendar date, or ''.
+export function normalizeDateParam(value) {
+  if (!value || !DATE_PATTERN.test(value)) return ''
+  return toUtcParam(parseDateParam(value)) === value ? value : ''
+}
+
+// Why a custom range can't be used, or null when it's fine.
+export function customRangeError(from, to) {
+  if (!from && !to) return 'Choose a start date, an end date, or both.'
+  if (from && to && from > to) return 'The start date must be on or before the end date.'
+  return null
+}
+
+// A custom range needs valid dates from the URL; anything else falls back to the default preset.
+export function normalizeDateRange(value, options, from = '', to = '') {
+  if (value === CUSTOM_RANGE) return customRangeError(from, to) ? '' : CUSTOM_RANGE
   return options.some((option) => option.value === value) ? value : ''
+}
+
+// The API dates for the chosen range. The catalog only lists upcoming events, so a custom
+// range never starts before today.
+export function resolveDateRange(dateRange, options, from = '', to = '') {
+  if (dateRange !== CUSTOM_RANGE) {
+    const { startDate, endDate } = options.find((option) => option.value === dateRange) ?? options[0]
+    return { startDate, endDate }
+  }
+  const today = options[0].startDate
+  return { startDate: from && from > today ? from : today, endDate: to || undefined }
 }

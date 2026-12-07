@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import concertPhoto from '../../assets/concert-shkoon-cairo.jpg'
 import { categories } from '../../lib/categories.js'
 import Icon from '../ui/Icon.jsx'
@@ -10,6 +11,11 @@ const highlights = [
 ]
 
 function HomeHero({ onSearch, featuredEvent, isFeaturedLoading }) {
+  // A broken image link falls back to the stock concert photo instead of an empty hero.
+  const [failedImage, setFailedImage] = useState(null)
+  const eventImage = featuredEvent?.imageUrl
+  const background = eventImage && eventImage !== failedImage ? eventImage : concertPhoto
+
   const handleSubmit = (event) => {
     event.preventDefault()
     const form = new FormData(event.currentTarget)
@@ -18,11 +24,20 @@ function HomeHero({ onSearch, featuredEvent, isFeaturedLoading }) {
 
   return (
     <section className="relative isolate overflow-hidden bg-night text-blush">
-      <img src={concertPhoto} alt="" className="absolute inset-0 -z-10 size-full object-cover object-center" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-night/95 via-night/80 to-night/45" aria-hidden="true" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-night/80 via-transparent to-night/30" aria-hidden="true" />
+      <img
+        key={background}
+        src={background}
+        alt=""
+        onError={() => setFailedImage(eventImage)}
+        className="absolute inset-0 -z-10 size-full object-cover object-center"
+      />
+      <div
+        className="absolute inset-0 -z-10 bg-gradient-to-b from-night/75 via-night/85 to-night lg:bg-gradient-to-r lg:from-night/95 lg:via-night/75 lg:to-night/20"
+        aria-hidden="true"
+      />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-night/70 via-transparent to-night/40" aria-hidden="true" />
 
-      <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-end gap-8 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:py-[72px]">
+      <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-end gap-8 px-4 py-12 sm:px-6 lg:min-h-[580px] lg:grid-cols-12 lg:py-[72px]">
         <div className="flex flex-col gap-6 lg:col-span-7">
           <div className="flex flex-col gap-4">
             <span className="inline-flex items-center gap-2 self-start rounded-full bg-vermilion px-3 py-1 text-xs leading-4 font-semibold tracking-wider text-white uppercase">
@@ -87,7 +102,7 @@ function HomeHero({ onSearch, featuredEvent, isFeaturedLoading }) {
           </ul>
         </div>
 
-        <div className="lg:col-span-5">
+        <div className="lg:col-span-5 lg:w-full lg:max-w-md lg:justify-self-end">
           <FeaturedEventCard event={featuredEvent} isLoading={isFeaturedLoading} />
         </div>
       </div>

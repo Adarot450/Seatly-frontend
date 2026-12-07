@@ -1,5 +1,10 @@
 import { createBrowserRouter } from 'react-router'
-import { GuestOnly, RequireAuth } from '../components/auth/RouteGuards.jsx'
+import AdminLayout from '../components/admin/AdminLayout.jsx'
+import { GuestOnly, RequireAdmin, RequireAuth } from '../components/auth/RouteGuards.jsx'
+import AdminBookingsPage from '../pages/admin/AdminBookingsPage.jsx'
+import AdminDashboardPage from '../pages/admin/AdminDashboardPage.jsx'
+import AdminEventFormPage from '../pages/admin/AdminEventFormPage.jsx'
+import AdminEventsPage from '../pages/admin/AdminEventsPage.jsx'
 import BookingConfirmationPage from '../pages/BookingConfirmationPage.jsx'
 import CategoriesPage from '../pages/CategoriesPage.jsx'
 import RootLayout from '../components/layout/RootLayout.jsx'
@@ -20,6 +25,22 @@ export const router = createBrowserRouter([
     children: [
       { path: '/login', element: <LoginPage /> },
       { path: '/register', element: <RegisterPage /> },
+    ],
+  },
+  {
+    path: '/admin',
+    element: <RequireAdmin />,
+    children: [
+      {
+        element: <AdminLayout />,
+        children: [
+          { index: true, element: <AdminDashboardPage /> },
+          { path: 'events', element: <AdminEventsPage /> },
+          { path: 'events/new', element: <AdminEventFormPage /> },
+          { path: 'events/:eventId/edit', element: <AdminEventFormPage /> },
+          { path: 'bookings', element: <AdminBookingsPage /> },
+        ],
+      },
     ],
   },
   {
