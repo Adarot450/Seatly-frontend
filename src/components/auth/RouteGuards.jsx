@@ -17,6 +17,13 @@ export function RequireAuth() {
   return <Outlet />
 }
 
+// Admins manage every booking from the admin area, so client-only pages send them there.
+export function RedirectAdmin({ to, children }) {
+  const { user } = useAuth()
+  if (user?.role === 'Admin') return <Navigate to={to} replace />
+  return children
+}
+
 export function RequireAdmin() {
   const { isAuthenticated, user } = useAuth()
   const location = useLocation()

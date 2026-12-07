@@ -1,3 +1,8 @@
+// Access errors come back the same on every attempt, so they get an explanation instead of a retry.
+export function isAccessError(error) {
+  return error.status === 401 || error.status === 403
+}
+
 const byEventDate = (a, b) => new Date(a.eventDate) - new Date(b.eventDate)
 
 // Upcoming/Past depends on the event date, which the API can't filter by, so we split on the client.
