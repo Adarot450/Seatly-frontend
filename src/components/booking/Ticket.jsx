@@ -117,24 +117,26 @@ function Ticket({ booking, state, holderName, ref }) {
           <p className="text-xs leading-4 text-muted">
             Admit {count} · {formatEventDay(booking.eventDate)}
           </p>
-          <QrCode
-            value={ticketPayload(booking.bookingId)}
-            label={`Entry QR code for ticket ${code}`}
-            className={`size-56 md:size-44 print:size-44 ${isValid ? '' : 'opacity-25'}`}
-          />
+          <div className="relative">
+            <QrCode
+              value={ticketPayload(booking.bookingId)}
+              label={`Entry QR code for ticket ${code}`}
+              className={`size-56 md:size-44 print:size-44 ${isValid ? '' : 'opacity-25'}`}
+            />
+            {!isValid && (
+              <p
+                aria-hidden="true"
+                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-12 rounded-md border-4 border-error bg-white/70 px-3 font-headline text-4xl font-bold tracking-[0.12em] text-error uppercase"
+              >
+                {STAMP[state]}
+              </p>
+            )}
+          </div>
           <p className="font-mono text-sm leading-5 font-semibold tracking-[0.08em]">{code}</p>
           <p className={`text-sm leading-5 ${isValid ? 'font-semibold text-nile-teal' : 'text-muted'}`}>{STUB_NOTE[state]}</p>
         </div>
       </div>
 
-      {!isValid && (
-        <p
-          aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-12 rounded-lg border-4 border-error px-6 py-1 font-headline text-5xl font-bold tracking-[0.12em] text-error/80 uppercase"
-        >
-          {STAMP[state]}
-        </p>
-      )}
     </article>
   )
 }
