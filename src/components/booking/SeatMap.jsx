@@ -6,9 +6,9 @@ import Icon from '../ui/Icon.jsx'
 import SeatMapCanvas from './SeatMapCanvas.jsx'
 
 const ZOOM_LEVELS = [
-  { label: '100%', widthClass: 'min-w-[600px]' },
-  { label: '130%', widthClass: 'min-w-[780px]' },
-  { label: '170%', widthClass: 'min-w-[1020px]' },
+  { label: '100%', widthClass: 'w-full min-w-[600px]' },
+  { label: '130%', widthClass: 'w-[130%] min-w-[780px]' },
+  { label: '170%', widthClass: 'w-[170%] min-w-[1020px]' },
 ]
 
 const legendSwatch = {
