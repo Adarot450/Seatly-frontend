@@ -30,8 +30,8 @@ function RangePicker({ value, onChange }) {
 function describe(series, range) {
   const total = series.reduce((sum, point) => sum + point.revenue, 0)
   const best = series.reduce((top, point) => (point.revenue > top.revenue ? point : top), series[0])
-  const period = range.days ? `the last ${range.days} days` : 'all time'
-  return `${formatPrice(total)} from confirmed bookings in ${period}. Best day: ${formatDayKey(best.day)} (${formatPrice(best.revenue)}).`
+  const period = range.days ? `in the last ${range.days} days` : 'to date'
+  return `${formatPrice(total)} from confirmed bookings ${period}. Best day: ${formatDayKey(best.day)} (${formatPrice(best.revenue)}).`
 }
 
 function RevenueChart({ bookings, isLoading, error, onRetry, className }) {
