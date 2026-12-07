@@ -1,5 +1,5 @@
 import { formatPrice } from '../../lib/format.js'
-import { bookingCode } from '../../lib/seats.js'
+import { bookingCode, ticketPayload } from '../../lib/seats.js'
 import QrCode from '../ui/QrCode.jsx'
 import { SeatChips } from './ReviewDetails.jsx'
 
@@ -28,9 +28,9 @@ function BookingTicketPanel({ booking }) {
 
         <div className="relative mx-auto rounded-xl border border-outline-variant p-3">
           <QrCode
-            value={String(booking.bookingId)}
+            value={ticketPayload(booking.bookingId)}
             label={`QR ticket for booking ${bookingCode(booking.bookingId)}`}
-            className={`size-48 text-espresso ${isCancelled ? 'opacity-20' : ''}`}
+            className={`size-48 ${isCancelled ? 'opacity-20' : ''}`}
           />
           {isCancelled && (
             <span className="absolute inset-0 flex items-center justify-center text-sm font-bold tracking-[0.08em] text-error uppercase">
