@@ -43,6 +43,11 @@ function SeatSelectionPage() {
     updateSelection([...selectedIds, seat.seatId])
   }
 
+  const clearSelection = () => {
+    setNotice(null)
+    updateSelection([])
+  }
+
   const goToReview = () => {
     navigate(bookingSeatsUrl(eventId, [...selectedIds], 'review'))
   }
@@ -93,6 +98,8 @@ function SeatSelectionPage() {
           seats={seats}
           selectedIds={selectedIds}
           onToggle={toggleSeat}
+          onClear={clearSelection}
+          price={event.ticketPrice}
           eyebrow="Adaptive booking · Reserved seating"
           title={event.location}
           screenLabel={event.category === 'Cinema' ? 'Screen' : 'Stage'}
