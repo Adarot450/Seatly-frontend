@@ -1,5 +1,4 @@
 import { useId, useState } from 'react'
-import { seatLabel } from '../../lib/seats.js'
 
 const seatFill = {
   available: 'fill-muted stroke-outline-variant/40 group-hover/seat:fill-blush group-hover/seat:stroke-white group-focus-visible/seat:fill-blush group-focus-visible/seat:stroke-white',
