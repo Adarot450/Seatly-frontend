@@ -8,14 +8,14 @@ function pluralSeats(count) {
   return `${count} ${count === 1 ? 'Seat' : 'Seats'}`
 }
 
-function BookingSummary({ event, selectedSeats, notice, onRemoveSeat, onReview }) {
+function BookingSummary({ event, selectedSeats, onRemoveSeat, onClear, onReview }) {
   const count = selectedSeats.length
   const total = count * event.ticketPrice
 
   return (
     <aside
       aria-label="Reservation summary"
-      className="flex flex-col gap-4 rounded-xl border border-outline-variant bg-white p-6 lg:sticky lg:top-[96px]"
+      className="hidden flex-col gap-4 rounded-xl border border-outline-variant bg-white p-6 lg:sticky lg:top-[96px] lg:flex"
     >
       <div className="flex gap-4 border-b border-outline-variant pb-4">
         <EventImage src={event.imageUrl} alt={event.title} className="size-16 shrink-0 rounded-lg" />
@@ -33,12 +33,20 @@ function BookingSummary({ event, selectedSeats, notice, onRemoveSeat, onReview }
       <div className="flex flex-col gap-3 border-b border-outline-variant pb-4">
         <div className="flex items-center justify-between gap-2">
           <h3 className="font-sans text-sm leading-5 font-semibold">Selected Seats</h3>
-          <span aria-live="polite" className="text-xs leading-4 font-semibold text-vermilion tabular-nums">
-            {pluralSeats(count)}
-          </span>
+          {count > 0 && (
+            <button
+              type="button"
+              onClick={onClear}
+              className="rounded-md px-2 py-1 text-xs leading-4 font-semibold text-vermilion transition-colors hover:bg-surface-container focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none"
+            >
+              Clear all
+            </button>
+          )}
         </div>
         {count === 0 ? (
-          <p className="text-xs leading-4 text-muted">Pick up to {MAX_SEATS_PER_BOOKING} seats on the map.</p>
+          <p className="text-sm leading-5 text-muted">
+            Choose up to {MAX_SEATS_PER_BOOKING} seats. Click a seat on the plan to select it.
+          </p>
         ) : (
           <ul className="flex flex-wrap gap-2">
             {selectedSeats.map((seat) => (
@@ -56,17 +64,12 @@ function BookingSummary({ event, selectedSeats, notice, onRemoveSeat, onReview }
             ))}
           </ul>
         )}
-        {notice && (
-          <p role="status" className="text-xs leading-4 font-medium text-on-warning-container">
-            {notice}
-          </p>
-        )}
       </div>
 
       <dl className="flex flex-col gap-2">
         <div className="flex items-center justify-between gap-2 text-xs leading-4 text-muted">
           <dt>
-            {count} × Standard Seat ({formatPrice(event.ticketPrice)})
+            {count} × {formatPrice(event.ticketPrice)}
           </dt>
           <dd className="font-mono font-semibold text-espresso tabular-nums">{formatPrice(total)}</dd>
         </div>
@@ -77,7 +80,7 @@ function BookingSummary({ event, selectedSeats, notice, onRemoveSeat, onReview }
       </dl>
 
       <Button variant="primary" className="w-full" disabled={count === 0} onClick={onReview}>
-        {count === 0 ? 'Select seats to continue' : `Review ${pluralSeats(count)} · ${formatPrice(total)}`}
+        {count === 0 ? 'Review seats' : `Review ${pluralSeats(count).toLowerCase()}`}
       </Button>
 
       <p className="text-center text-[11px] leading-4 text-muted">

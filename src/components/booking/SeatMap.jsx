@@ -1,156 +1,173 @@
-import { useCallback, useState } from 'react'
-import { groupSeatsByRow, seatLabel } from '../../lib/seats.js'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { formatPrice } from '../../lib/format.js'
+import { MAX_SEATS_PER_BOOKING, getSeatState } from '../../lib/seats.js'
+import { buildSeatLayout, findBestBlock } from '../../lib/seatLayout.js'
 import Icon from '../ui/Icon.jsx'
+import SeatMapCanvas, { Chair } from './SeatMapCanvas.jsx'
 
-const MIN_ZOOM = 0.7
-const MAX_ZOOM = 1.3
-const ZOOM_STEP = 0.15
+// Below these widths the plan scrolls sideways instead of shrinking seats past a comfortable tap size.
+const MIN_WIDTHS = [
+  [480, 'min-w-[480px]'],
+  [600, 'min-w-[600px]'],
+  [760, 'min-w-[760px]'],
+  [900, 'min-w-[900px]'],
+]
 
-const seatBase =
-  'flex size-9 shrink-0 items-center justify-center rounded-md border font-mono text-xs leading-4 tabular-nums transition-colors duration-[120ms] focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:ring-offset-1 focus-visible:outline-none'
-
-const seatStyles = {
-  available: 'border-outline-variant bg-white text-espresso hover:border-vermilion hover:text-vermilion',
-  selected: 'border-vermilion bg-vermilion font-semibold text-white hover:bg-brand-red',
-  booked: 'cursor-not-allowed border-transparent bg-blush text-vermilion/50',
+function minWidthClass(layoutWidth) {
+  const match = MIN_WIDTHS.find(([width]) => width >= layoutWidth * 0.9)
+  return (match ?? MIN_WIDTHS[MIN_WIDTHS.length - 1])[1]
 }
 
-function getSeatState(seat, selectedIds) {
-  if (seat.isBooked) return 'booked'
-  return selectedIds.has(seat.seatId) ? 'selected' : 'available'
+function pluralSeats(count) {
+  return `${count} ${count === 1 ? 'seat' : 'seats'}`
 }
 
-function Seat({ seat, state, onToggle, className = '' }) {
-  const label = seatLabel(seat)
-
+function LegendItem({ state, label }) {
   return (
-    <button
-      type="button"
-      disabled={state === 'booked'}
-      aria-pressed={state === 'booked' ? undefined : state === 'selected'}
-      aria-label={`Row ${seat.rowLabel}, seat ${seat.seatNumber}, ${state}`}
-      onClick={() => onToggle(seat)}
-      className={`${seatBase} ${seatStyles[state]} ${className}`}
-    >
-      {state === 'booked' ? <Icon name="close" className="text-[16px]" /> : label}
-    </button>
+    <li className="flex items-center gap-2">
+      <svg viewBox="-16 -16 32 32" aria-hidden="true" className="size-6">
+        <Chair size={26} state={state} />
+      </svg>
+      {label}
+    </li>
   )
 }
 
-function SeatLegend() {
-  const items = [
-    { state: 'available', label: 'Available', content: 'A1' },
-    { state: 'selected', label: 'Selected', content: <Icon name="check" className="text-[14px]" /> },
-    { state: 'booked', label: 'Booked', content: <Icon name="close" className="text-[14px]" /> },
-  ]
+function QuickPick({ onPick }) {
+  const [count, setCount] = useState(2)
+  const stepClass =
+    'flex size-9 items-center justify-center rounded-md text-espresso transition-colors hover:bg-surface-container focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none disabled:opacity-40'
   return (
-    <ul aria-label="Seat legend" className="flex flex-wrap items-center gap-6 border-b border-outline-variant pb-4">
-      {items.map(({ state, label, content }) => (
-        <li key={state} className="flex items-center gap-2 text-xs leading-4 font-semibold tracking-[0.02em]">
-          <span aria-hidden="true" className={`${seatBase} size-7 text-[10px] ${seatStyles[state]} cursor-default`}>
-            {content}
-          </span>
-          {label}
-        </li>
-      ))}
-    </ul>
-  )
-}
-
-function ZoomControls({ zoom, onZoomChange }) {
-  const buttonClass =
-    'flex size-8 items-center justify-center rounded-md text-muted transition-colors hover:bg-surface-container hover:text-espresso focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none disabled:opacity-40'
-  const step = (direction) =>
-    onZoomChange(Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, +(zoom + direction * ZOOM_STEP).toFixed(2))))
-
-  return (
-    <div role="group" aria-label="Seat map zoom" className="flex items-center gap-1 rounded-lg border border-outline-variant bg-surface-container-low p-1">
-      <button type="button" aria-label="Zoom out" className={buttonClass} disabled={zoom <= MIN_ZOOM} onClick={() => step(-1)}>
-        <Icon name="zoom_out" className="text-[18px]" />
-      </button>
-      <span aria-live="polite" className="w-12 text-center font-mono text-xs text-muted tabular-nums">
-        {Math.round(zoom * 100)}%
-      </span>
-      <button type="button" aria-label="Zoom in" className={buttonClass} disabled={zoom >= MAX_ZOOM} onClick={() => step(1)}>
-        <Icon name="zoom_in" className="text-[18px]" />
-      </button>
+    <div className="flex items-center gap-2">
+      <div role="group" aria-label="Number of seats for best available" className="flex items-center rounded-lg border border-outline-variant">
+        <button type="button" aria-label="Fewer seats" className={stepClass} disabled={count <= 1} onClick={() => setCount(count - 1)}>
+          <Icon name="remove" className="text-[18px]" />
+        </button>
+        <span aria-live="polite" className="w-6 text-center text-sm font-semibold tabular-nums">
+          {count}
+        </span>
+        <button
+          type="button"
+          aria-label="More seats"
+          className={stepClass}
+          disabled={count >= MAX_SEATS_PER_BOOKING}
+          onClick={() => setCount(count + 1)}
+        >
+          <Icon name="add" className="text-[18px]" />
+        </button>
+      </div>
       <button
         type="button"
-        onClick={() => onZoomChange(1)}
-        className="rounded-md px-2 py-1.5 text-xs font-semibold text-vermilion transition-colors hover:bg-surface-container focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none"
+        onClick={() => onPick(count)}
+        className="min-h-9 rounded-lg bg-espresso px-3 text-sm font-semibold text-white transition-colors hover:bg-vermilion focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:ring-offset-2 focus-visible:outline-none"
       >
-        Reset
+        Find best {count === 1 ? 'seat' : 'seats'}
       </button>
     </div>
   )
 }
 
-function SeatRow({ row, aisleAfter, selectedIds, onToggle }) {
-  const rowLabel = <span aria-hidden="true" className="w-6 shrink-0 text-center font-mono text-xs text-muted">{row.label}</span>
-  return (
-    <div role="group" aria-label={`Row ${row.label}`} className="flex items-center gap-2">
-      {rowLabel}
-      {row.seats.map((seat, index) => (
-        <Seat
-          key={seat.seatId}
-          seat={seat}
-          state={getSeatState(seat, selectedIds)}
-          onToggle={onToggle}
-          className={index === aisleAfter ? 'ml-6' : ''}
-        />
-      ))}
-      {rowLabel}
-    </div>
-  )
+function describeSeat(placed, selectedIds, price) {
+  const { seat } = placed
+  const name = `Row ${seat.rowLabel}, seat ${seat.seatNumber}`
+  const state = getSeatState(seat, selectedIds)
+  if (state === 'booked') return `${name} is already booked.`
+  if (state === 'selected') return `${name} is in your selection. Click to remove it.`
+  return `${name} is free, ${formatPrice(price)}.`
 }
 
-function SeatMap({ seats, selectedIds, onToggle, eyebrow, title, screenLabel }) {
-  const [zoom, setZoom] = useState(1)
-  const rows = groupSeatsByRow(seats)
-  const longestRow = Math.max(0, ...rows.map((row) => row.seats.length))
-  const aisleAfter = longestRow >= 6 ? Math.ceil(longestRow / 2) : -1
-  const centerOnMount = useCallback((node) => {
+function SeatMap({ seats, category, location, selectedIds, onToggle, onPickBest, notice, price }) {
+  const scrollRef = useRef(null)
+  const [hovered, setHovered] = useState(null)
+  const [announcement, setAnnouncement] = useState('')
+  const layout = useMemo(() => buildSeatLayout(seats, category), [seats, category])
+  const freeCount = seats.filter((seat) => !seat.isBooked).length
+  const selectedCount = selectedIds.size
+
+  useEffect(() => {
+    const node = scrollRef.current
     if (node) node.scrollLeft = (node.scrollWidth - node.clientWidth) / 2
-  }, [])
+  }, [layout])
+
+  const announceTotal = (count) => `${pluralSeats(count)} selected, ${formatPrice(count * price)}.`
+
+  const handleToggle = (seat) => {
+    const wasSelected = selectedIds.has(seat.seatId)
+    if (!wasSelected && selectedCount >= MAX_SEATS_PER_BOOKING) {
+      onToggle(seat)
+      return
+    }
+    const next = selectedCount + (wasSelected ? -1 : 1)
+    setAnnouncement(`Row ${seat.rowLabel} seat ${seat.seatNumber} ${wasSelected ? 'removed' : 'selected'}. ${announceTotal(next)}`)
+    onToggle(seat)
+  }
+
+  const handlePick = (count) => {
+    const ids = findBestBlock(layout, count)
+    if (ids) setAnnouncement(`Best ${pluralSeats(count)} selected. ${announceTotal(count)}`)
+    onPickBest(ids, count)
+  }
 
   return (
-    <section aria-labelledby="seat-map-title" className="flex min-w-0 flex-col gap-6 rounded-xl border border-outline-variant bg-white p-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
+    <section aria-labelledby="seat-map-title" className="flex min-w-0 flex-col gap-5 rounded-xl border border-outline-variant bg-white p-4 sm:p-6">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <span className="text-[11px] leading-[14px] font-semibold tracking-[0.03em] text-vermilion uppercase">{eyebrow}</span>
           <h2 id="seat-map-title" className="font-sans text-2xl leading-[30px] font-bold tracking-[-0.01em]">
-            {title}
+            Choose your seats
           </h2>
+          <p className="text-sm leading-5 text-muted">
+            {location}. {formatPrice(price)} per seat, up to {MAX_SEATS_PER_BOOKING} seats per booking.
+          </p>
         </div>
-        <ZoomControls zoom={zoom} onZoomChange={setZoom} />
+        <QuickPick onPick={handlePick} />
       </div>
 
-      <SeatLegend />
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-sm text-espresso">
+        <ul aria-label="Seat legend" className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <LegendItem state="available" label="Available" />
+          <LegendItem state="selected" label="Your seats" />
+          <LegendItem state="booked" label="Booked" />
+        </ul>
+        <p className="text-muted tabular-nums">{freeCount} of {seats.length} seats left</p>
+      </div>
 
-      <div ref={centerOnMount} className="overflow-x-auto pb-2">
-        <div style={{ zoom }} className="mx-auto flex w-max flex-col items-center gap-3 px-2">
-          <div className="mb-4 flex w-full flex-col items-center gap-2">
-            <div aria-hidden="true" className="h-1.5 w-4/5 rounded-full bg-espresso" />
-            <span className="text-[11px] leading-[14px] font-semibold tracking-[0.08em] text-muted uppercase">{screenLabel}</span>
-          </div>
-          {rows.map((row) => (
-            <SeatRow key={row.label} row={row} aisleAfter={aisleAfter} selectedIds={selectedIds} onToggle={onToggle} />
-          ))}
+      {notice && (
+        <p role="alert" className="flex items-start gap-2 rounded-lg bg-warning-container px-3 py-2 text-sm leading-5 text-on-warning-container">
+          <Icon name="info" className="mt-0.5 text-[18px]" />
+          {notice}
+        </p>
+      )}
+
+      <div ref={scrollRef} className="-mx-4 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
+        <div className={`mx-auto max-w-[900px] ${minWidthClass(layout.width)}`}>
+          <SeatMapCanvas
+            layout={layout}
+            selectedIds={selectedIds}
+            onToggle={handleToggle}
+            onHover={setHovered}
+            label="Seat plan. Use the arrow keys to move between seats and Enter to select."
+          />
         </div>
       </div>
+
+      <p aria-hidden="true" className="hidden min-h-5 text-sm text-muted [@media(hover:hover)]:block">
+        {hovered ? describeSeat(hovered, selectedIds, price) : 'Point at a seat to see its row and number, or use the arrow keys.'}
+      </p>
+      <p className="text-sm text-muted [@media(hover:hover)]:hidden">Tap a seat to select it. Swipe sideways to see every seat.</p>
+
+      <p aria-live="polite" className="sr-only">
+        {announcement}
+      </p>
     </section>
   )
 }
 
 export function SeatMapSkeleton() {
   return (
-    <div aria-hidden="true" className="flex animate-pulse flex-col gap-6 rounded-xl border border-outline-variant bg-white p-6">
-      <div className="h-3 w-40 rounded bg-surface-container" />
-      <div className="h-7 w-72 rounded bg-surface-container" />
-      <div className="mx-auto mt-6 h-1.5 w-3/4 rounded-full bg-surface-container" />
-      {Array.from({ length: 6 }, (_, i) => (
-        <div key={i} className="mx-auto h-9 w-full max-w-md rounded bg-surface-container" />
-      ))}
+    <div aria-hidden="true" className="flex animate-pulse flex-col gap-4 rounded-xl border border-outline-variant bg-white p-6">
+      <div className="h-7 w-56 rounded bg-surface-container" />
+      <div className="h-4 w-80 rounded bg-surface-container" />
+      <div className="h-96 rounded-xl bg-surface-container-low" />
     </div>
   )
 }

@@ -26,6 +26,19 @@
   --font-headline: "Afacad Flux", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --animate-seat-settle: seat-settle 520ms ease-out;
+
+  @keyframes seat-settle {
+    0% {
+      opacity: 0.9;
+      scale: 0.85;
+    }
+    100% {
+      opacity: 0;
+      scale: 1.6;
+    }
+  }
 }
 
 @layer base {
