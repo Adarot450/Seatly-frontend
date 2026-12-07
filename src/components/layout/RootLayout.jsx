@@ -20,7 +20,7 @@ function SiteHeader() {
   const { isAuthenticated, user, logout } = useAuth()
   const location = useLocation()
   const isAdmin = user?.role === 'Admin'
-  const links = isAuthenticated ? [...navLinks, ...accountLinks, ...(isAdmin ? adminLinks : [])] : navLinks
+  const links = isAuthenticated ? [...navLinks, ...(isAdmin ? adminLinks : accountLinks)] : navLinks
 
   return (
     <header className="sticky top-0 z-30 border-b border-outline-variant bg-white">
@@ -61,8 +61,8 @@ function SiteHeader() {
                 <Avatar name={user.fullName} />
                 <span className="hidden max-w-[160px] truncate sm:inline">{user.fullName}</span>
               </NavLink>
-              <Button size="sm" to="/bookings" aria-label="My Bookings" className="md:hidden">
-                <Icon name="confirmation_number" className="text-[18px]" />
+              <Button size="sm" to={isAdmin ? '/admin' : '/bookings'} aria-label={isAdmin ? 'Admin' : 'My Bookings'} className="md:hidden">
+                <Icon name={isAdmin ? 'dashboard' : 'confirmation_number'} className="text-[18px]" />
               </Button>
               <Button size="sm" onClick={logout}>
                 Sign Out

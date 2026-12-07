@@ -5,7 +5,7 @@ import Button from '../components/ui/Button.jsx'
 import Icon from '../components/ui/Icon.jsx'
 import { useAuth } from '../hooks/useAuth.js'
 import { useMyBookings } from '../hooks/useMyBookings.js'
-import { groupBookings } from '../lib/bookings.js'
+import { groupBookings, isAccessError } from '../lib/bookings.js'
 import { formatEventDate, formatMonthYear, formatPrice } from '../lib/format.js'
 import { bookingCode, formatSeatList } from '../lib/seats.js'
 
@@ -23,7 +23,7 @@ function StatTile({ value, label }) {
   )
 }
 
-function IdentityCard({ user, stats, onSignOut }) {
+function IdentityCard({ user, stats, isAdmin, onSignOut }) {
   return (
     <section aria-labelledby="profile-name" className={`${card} flex flex-col items-center gap-4 p-8 text-center`}>
       <Avatar name={user.fullName} size="lg" className="border-2 border-outline-variant" />
@@ -35,15 +35,23 @@ function IdentityCard({ user, stats, onSignOut }) {
         {user.createdAt && <p className="text-sm text-muted">Member since {formatMonthYear(user.createdAt)}</p>}
       </div>
 
-      <div className="grid w-full grid-cols-2 gap-2 border-t border-outline-variant pt-4" aria-busy={!stats}>
-        <StatTile value={stats?.upcoming} label="Upcoming Events" />
-        <StatTile value={stats?.seatsReserved} label="Seats Reserved" />
-      </div>
-
-      <Button variant="primary" to="/bookings" className="w-full">
-        <Icon name="confirmation_number" className="text-[18px]" />
-        View My Bookings
-      </Button>
+      {isAdmin ? (
+        <Button variant="primary" to="/admin" className="w-full">
+          <Icon name="dashboard" className="text-[18px]" />
+          Open Admin Portal
+        </Button>
+      ) : (
+        <>
+          <div className="grid w-full grid-cols-2 gap-2 border-t border-outline-variant pt-4" aria-busy={!stats}>
+            <StatTile value={stats?.upcoming} label="Upcoming Events" />
+            <StatTile value={stats?.seatsReserved} label="Seats Reserved" />
+          </div>
+          <Button variant="primary" to="/bookings" className="w-full">
+            <Icon name="confirmation_number" className="text-[18px]" />
+            View My Bookings
+          </Button>
+        </>
+      )}
       <Button variant="danger" onClick={onSignOut} className="-mt-2 w-full">
         <Icon name="logout" className="text-[18px]" />
         Sign Out
@@ -87,11 +95,17 @@ function UpcomingReservation({ booking, error, isLoading, onRetry }) {
   if (error) {
     content = (
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-error-container px-4 py-3 text-sm text-on-error-container">
-        <span>We couldn't load your reservations. {error.message}</span>
-        <Button size="sm" onClick={onRetry}>
-          <Icon name="refresh" className="text-[18px]" />
-          Try again
-        </Button>
+        {isAccessError(error) ? (
+          <span>Your account can't view bookings here.</span>
+        ) : (
+          <>
+            <span>We couldn't load your reservations. {error.message}</span>
+            <Button size="sm" onClick={onRetry}>
+              <Icon name="refresh" className="text-[18px]" />
+              Try again
+            </Button>
+          </>
+        )}
       </div>
     )
   } else if (isLoading) {
@@ -155,8 +169,24 @@ function UpcomingReservation({ booking, error, isLoading, onRetry }) {
   )
 }
 
+function AdminBookingsShortcut() {
+  return (
+    <section aria-labelledby="admin-bookings-title" className={`${card} flex flex-col gap-3 p-8`}>
+      <h2 id="admin-bookings-title" className="text-xl leading-7 font-bold">
+        Reservations
+      </h2>
+      <p className="text-sm text-muted">Administrators don't hold tickets. Every customer reservation is listed in the admin area.</p>
+      <Button size="sm" to="/admin/bookings" className="self-start">
+        <Icon name="receipt_long" className="text-[18px]" />
+        Manage bookings
+      </Button>
+    </section>
+  )
+}
+
 function ProfilePage() {
   const { user, logout } = useAuth()
+  const isAdmin = user.role === 'Admin'
   const { bookings, error, isLoading, reload } = useMyBookings()
   const [now] = useState(() => Date.now())
 
@@ -169,11 +199,15 @@ function ProfilePage() {
   return (
     <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-start gap-8 px-4 py-8 sm:px-6 lg:grid-cols-12 lg:py-12">
       <aside className="flex flex-col gap-6 lg:col-span-4">
-        <IdentityCard user={user} stats={stats} onSignOut={logout} />
+        <IdentityCard user={user} stats={stats} isAdmin={isAdmin} onSignOut={logout} />
       </aside>
       <div className="flex flex-col gap-6 lg:col-span-8">
         <PersonalInfo user={user} />
-        <UpcomingReservation booking={upcoming[0]} error={error} isLoading={isLoading} onRetry={reload} />
+        {isAdmin ? (
+          <AdminBookingsShortcut />
+        ) : (
+          <UpcomingReservation booking={upcoming[0]} error={error} isLoading={isLoading} onRetry={reload} />
+        )}
       </div>
     </div>
   )

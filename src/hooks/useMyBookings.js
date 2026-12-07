@@ -16,12 +16,15 @@ async function fetchAllMyBookings({ token, signal }) {
 }
 
 export function useMyBookings() {
-  const { token, expireSession } = useAuth()
+  const { token, user, expireSession } = useAuth()
+  // The client bookings endpoint rejects admins, who manage bookings from the admin area instead.
+  const isAdmin = user?.role === 'Admin'
   const [attempt, setAttempt] = useState(0)
   const requestKey = JSON.stringify([token, attempt])
   const [result, setResult] = useState({ key: null, bookings: null, error: null })
 
   useEffect(() => {
+    if (isAdmin) return undefined
     const controller = new AbortController()
     fetchAllMyBookings({ token, signal: controller.signal })
       .then((bookings) => setResult({ key: requestKey, bookings, error: null }))
@@ -31,7 +34,7 @@ export function useMyBookings() {
         setResult({ key: requestKey, bookings: null, error })
       })
     return () => controller.abort()
-  }, [token, requestKey, expireSession])
+  }, [token, requestKey, isAdmin, expireSession])
 
   const reload = useCallback(() => setAttempt((n) => n + 1), [])
 
@@ -42,6 +45,8 @@ export function useMyBookings() {
       bookings: current.bookings?.map((booking) => (booking.bookingId === updated.bookingId ? updated : booking)) ?? null,
     }))
   }, [])
+
+  if (isAdmin) return { bookings: null, error: null, isLoading: false, reload, replaceBooking }
 
   const isLoading = result.key !== requestKey
   return {

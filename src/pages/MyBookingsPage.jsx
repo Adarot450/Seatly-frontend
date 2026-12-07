@@ -6,7 +6,7 @@ import Button from '../components/ui/Button.jsx'
 import Icon from '../components/ui/Icon.jsx'
 import StatusPanel from '../components/ui/StatusPanel.jsx'
 import { useMyBookings } from '../hooks/useMyBookings.js'
-import { groupBookings } from '../lib/bookings.js'
+import { groupBookings, isAccessError } from '../lib/bookings.js'
 import { bookingCode } from '../lib/seats.js'
 
 const TABS = [
@@ -114,11 +114,17 @@ function MyBookingsPage() {
   if (error) {
     content = (
       <StatusPanel icon="error" title="We couldn't load your bookings">
-        <p className="text-sm text-muted">{error.message}</p>
-        <Button onClick={reload}>
-          <Icon name="refresh" className="text-[18px]" />
-          Try again
-        </Button>
+        {isAccessError(error) ? (
+          <p className="text-sm text-muted">Your account can't view bookings here.</p>
+        ) : (
+          <>
+            <p className="text-sm text-muted">{error.message}</p>
+            <Button onClick={reload}>
+              <Icon name="refresh" className="text-[18px]" />
+              Try again
+            </Button>
+          </>
+        )}
       </StatusPanel>
     )
   } else if (isLoading) {
