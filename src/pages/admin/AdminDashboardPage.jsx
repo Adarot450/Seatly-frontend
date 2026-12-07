@@ -1,7 +1,8 @@
 import AdminPageHeader from '../../components/admin/AdminPageHeader.jsx'
-import EventBreakdownTable, { EventBreakdownSkeleton } from '../../components/admin/EventBreakdownTable.jsx'
+import EventBreakdownTable from '../../components/admin/EventBreakdownTable.jsx'
 import OccupancyBar from '../../components/admin/OccupancyBar.jsx'
-import StatCard, { StatCardSkeleton } from '../../components/admin/StatCard.jsx'
+import { DashboardSkeleton } from '../../components/admin/DashboardSkeleton.jsx'
+import StatCard from '../../components/admin/StatCard.jsx'
 import Button from '../../components/ui/Button.jsx'
 import Icon from '../../components/ui/Icon.jsx'
 import StatusPanel from '../../components/ui/StatusPanel.jsx'
@@ -9,56 +10,48 @@ import { useAdminStats } from '../../hooks/useAdminStats.js'
 import { formatPrice, formatRate } from '../../lib/format.js'
 
 const numberFormatter = new Intl.NumberFormat('en-EG')
+const count = (value) => numberFormatter.format(Math.round(value))
+const plural = (n, word) => `${count(n)} ${word}${n === 1 ? '' : 's'}`
 
-function buildCards(stats) {
-  return [
-    { icon: 'payments', label: 'Total Revenue', value: formatPrice(stats.totalRevenue), hint: 'From confirmed bookings' },
-    {
-      icon: 'confirmation_number',
-      label: 'Tickets Sold',
-      value: numberFormatter.format(stats.ticketsSold),
-      hint: `${numberFormatter.format(stats.confirmedBookings)} confirmed ${stats.confirmedBookings === 1 ? 'booking' : 'bookings'}`,
-    },
-    {
-      icon: 'event_busy',
-      label: 'Cancelled Bookings',
-      value: numberFormatter.format(stats.cancelledBookings),
-      hint: 'Seats released back to sale',
-    },
-    {
-      icon: 'event',
-      label: 'Active Events',
-      value: `${numberFormatter.format(stats.activeEvents)} / ${numberFormatter.format(stats.totalEvents)}`,
-      hint: `${numberFormatter.format(stats.totalEvents - stats.activeEvents)} inactive`,
-    },
-    { icon: 'group', label: 'Clients', value: numberFormatter.format(stats.totalClients), hint: 'Registered customer accounts' },
-  ]
-}
-
-function OccupancyCard({ rate }) {
+function KeyFigures({ stats }) {
   return (
-    <div className="flex flex-col gap-3 rounded-xl border border-outline-variant bg-white p-5">
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-semibold tracking-[0.08em] text-muted uppercase">Overall Occupancy</span>
-        <Icon name="event_seat" className="text-[20px] text-vermilion" />
-      </div>
-      <span className="font-headline text-3xl leading-9 font-bold text-espresso tabular-nums">{formatRate(rate)}</span>
-      <OccupancyBar rate={rate} label="Overall occupancy" />
-      <span className="text-xs text-muted">Booked seats across all events</span>
-    </div>
-  )
-}
-
-function DashboardSkeleton() {
-  return (
-    <div className="flex flex-col gap-8">
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {Array.from({ length: 6 }, (_, index) => (
-          <StatCardSkeleton key={index} />
-        ))}
-      </div>
-      <EventBreakdownSkeleton />
-    </div>
+    <section aria-label="Key figures" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <StatCard
+        icon="payments"
+        label="Total Revenue"
+        value={stats.totalRevenue}
+        format={(value) => formatPrice(Math.round(value))}
+        hint={`From ${plural(stats.confirmedBookings, 'confirmed booking')}`}
+        className="sm:col-span-2"
+        valueClass="text-4xl leading-[48px] lg:text-5xl lg:leading-[56px]"
+      />
+      <StatCard icon="confirmation_number" label="Tickets Sold" value={stats.ticketsSold} format={count} hint="Seats in confirmed bookings" />
+      <StatCard icon="group" label="Clients" value={stats.totalClients} format={count} hint="Registered customer accounts" />
+      <StatCard
+        icon="event"
+        label="Active Events"
+        value={stats.activeEvents}
+        format={(value) => `${count(value)} / ${count(stats.totalEvents)}`}
+        hint={`${count(stats.totalEvents - stats.activeEvents)} inactive`}
+      />
+      <StatCard
+        icon="event_busy"
+        label="Cancelled Bookings"
+        value={stats.cancelledBookings}
+        format={count}
+        hint="Seats released back to sale"
+      />
+      <StatCard
+        icon="event_seat"
+        label="Overall Occupancy"
+        value={stats.overallOccupancyRate}
+        format={formatRate}
+        hint="Booked seats across all events"
+        className="sm:col-span-2"
+      >
+        <OccupancyBar rate={stats.overallOccupancyRate} label="Overall occupancy" />
+      </StatCard>
+    </section>
   )
 }
 
@@ -81,12 +74,7 @@ function AdminDashboardPage() {
   } else {
     content = (
       <div className="flex flex-col gap-8">
-        <section aria-label="Key figures" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {buildCards(stats).map((card) => (
-            <StatCard key={card.label} {...card} />
-          ))}
-          <OccupancyCard rate={stats.overallOccupancyRate} />
-        </section>
+        <KeyFigures stats={stats} />
 
         <section aria-labelledby="breakdown-heading" className="flex flex-col gap-4">
           <div className="flex flex-wrap items-end justify-between gap-2">
