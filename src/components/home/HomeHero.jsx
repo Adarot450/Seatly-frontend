@@ -43,7 +43,7 @@ function HomeHero({ onSearch, events, isLoading }) {
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-night to-transparent" />
       <div aria-hidden="true" className="absolute -top-40 right-0 -z-10 size-[36rem] rounded-full bg-vermilion/40 blur-3xl motion-safe:animate-glow" />
 
-      <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-14 px-4 pt-32 pb-14 sm:px-6 lg:min-h-[720px] lg:grid-cols-2 lg:pt-32 lg:pb-20">
+      <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-14 px-4 py-14 sm:px-6 lg:min-h-[680px] lg:grid-cols-2 lg:py-20">
         <div className="flex flex-col gap-7">
           <motion.p {...rise(0)} className="flex items-center gap-3 text-xs font-bold tracking-[0.2em] uppercase">
             <span aria-hidden="true" className="h-0.5 w-8 bg-brand-red" />

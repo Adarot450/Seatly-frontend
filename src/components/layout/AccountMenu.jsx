@@ -1,8 +1,6 @@
-import { useSyncExternalStore } from 'react'
 import * as Menu from '@radix-ui/react-dropdown-menu'
 import { Link, useLocation } from 'react-router'
 import { useAuth } from '../../hooks/useAuth.js'
-import { currentTheme, setTheme, subscribeToTheme } from '../../lib/theme.js'
 import Avatar from '../ui/Avatar.jsx'
 import Icon from '../ui/Icon.jsx'
 
@@ -22,19 +20,18 @@ function LinkItem({ to, icon, state, className = '', children }) {
   )
 }
 
-// Signed in, the avatar opens the account menu. Guests only get a menu on small screens, where the nav is hidden.
+// Signed in, the avatar opens the account menu. Guests only get a menu on phones, where the nav is hidden.
 function AccountMenu({ navLinks }) {
   const { isAuthenticated, user, logout } = useAuth()
   const location = useLocation()
   const isAdmin = user?.role === 'Admin'
-  const isDark = useSyncExternalStore(subscribeToTheme, currentTheme) === 'dark'
   const from = { from: location.pathname + location.search }
 
   return (
     <Menu.Root modal={false}>
       <Menu.Trigger
         aria-label={isAuthenticated ? 'Account menu' : 'Menu'}
-        className={`group inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border border-outline-variant text-sm font-semibold transition-colors hover:border-vermilion focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none data-[state=open]:border-vermilion ${isAuthenticated ? 'p-0.5 sm:pr-2' : 'size-10 justify-center lg:hidden'}`}
+        className={`group inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border border-outline-variant text-sm font-semibold transition-colors hover:border-vermilion focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none data-[state=open]:border-vermilion ${isAuthenticated ? 'p-0.5 sm:pr-2' : 'size-10 justify-center md:hidden'}`}
       >
         {isAuthenticated ? (
           <>
@@ -73,7 +70,7 @@ function AccountMenu({ navLinks }) {
               </LinkItem>
             </>
           )}
-          <div className="lg:hidden">
+          <div className="md:hidden">
             {isAuthenticated && <Menu.Separator className={separator} />}
             {navLinks.map(({ label, to, icon }) => (
               <LinkItem key={to} to={to} icon={icon}>
@@ -81,15 +78,17 @@ function AccountMenu({ navLinks }) {
               </LinkItem>
             ))}
           </div>
-          <LinkItem to="/help" icon="verified_user">
-            Help
-          </LinkItem>
-          {/* The header has no room for the theme button on phones. */}
-          <Menu.Item onSelect={() => setTheme(isDark ? 'light' : 'dark')} className={`${item} sm:hidden`}>
-            <Icon name={isDark ? 'light_mode' : 'dark_mode'} className="text-[18px]" />
-            {isDark ? 'Light theme' : 'Dark theme'}
-          </Menu.Item>
-          <Menu.Separator className={`${separator} ${isAuthenticated ? '' : 'lg:hidden'}`} />
+          {/* Tablets show the main links in the bar but not these two. */}
+          <div className="max-md:hidden lg:hidden">
+            {navLinks
+              .filter((link) => link.wide)
+              .map(({ label, to, icon }) => (
+                <LinkItem key={to} to={to} icon={icon}>
+                  {label}
+                </LinkItem>
+              ))}
+          </div>
+          <Menu.Separator className={`${separator} ${isAuthenticated ? '' : 'md:hidden'}`} />
           {isAuthenticated ? (
             <Menu.Item onSelect={logout} className={item}>
               <Icon name="logout" className="text-[18px]" />
