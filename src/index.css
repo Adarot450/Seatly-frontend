@@ -94,6 +94,13 @@
  * to a coral so it still reads as the one accent. Every utility reads these variables, so the
  * whole site switches with the data-theme attribute on <html>.
  */
+/* Theme switch: turn off the default cross-fade so the circular reveal in lib/theme.js is all that shows. */
+[data-theme-switching]::view-transition-old(root),
+[data-theme-switching]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
 @layer base {
   [data-theme='dark'] {
     color-scheme: dark;
