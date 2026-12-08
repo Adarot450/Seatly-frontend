@@ -101,10 +101,12 @@ function SiteFooter() {
 }
 
 function RootLayout() {
+  const { pathname } = useLocation()
   return (
     <div className="flex min-h-screen flex-col">
       <SiteHeader />
-      <main className="flex-1">
+      {/* Keyed by path, so each new page rises in; filter and seat changes in the query string don't replay it. */}
+      <main key={pathname} className="flex-1 motion-safe:animate-page-enter">
         <Outlet />
       </main>
       <SiteFooter />

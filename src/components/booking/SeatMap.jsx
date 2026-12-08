@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { formatPrice } from '../../lib/format.js'
-import { MAX_SEATS_PER_BOOKING, getSeatState } from '../../lib/seats.js'
+import { MAX_SEATS_PER_BOOKING, getSeatState, isSeatTaken } from '../../lib/seats.js'
 import { buildSeatLayout, findBestBlock } from '../../lib/seatLayout.js'
 import Icon from '../ui/Icon.jsx'
 import SeatMapCanvas, { Chair } from './SeatMapCanvas.jsx'
@@ -67,21 +67,22 @@ function QuickPick({ onPick }) {
   )
 }
 
-function describeSeat(placed, selectedIds, price) {
+function describeSeat(placed, selectedIds, heldIds, price) {
   const { seat } = placed
   const name = `Row ${seat.rowLabel}, seat ${seat.seatNumber}`
-  const state = getSeatState(seat, selectedIds)
+  const state = getSeatState(seat, selectedIds, heldIds)
   if (state === 'booked') return `${name} is already booked.`
+  if (state === 'held') return `${name} is being held by another shopper. It frees up if they don't book in time.`
   if (state === 'selected') return `${name} is in your selection. Click to remove it.`
   return `${name} is free, ${formatPrice(price)}.`
 }
 
-function SeatMap({ seats, category, location, selectedIds, onToggle, onPickBest, notice, price }) {
+function SeatMap({ seats, category, location, selectedIds, heldIds, onToggle, onPickBest, notice, price }) {
   const scrollRef = useRef(null)
   const [hovered, setHovered] = useState(null)
   const [announcement, setAnnouncement] = useState('')
   const layout = useMemo(() => buildSeatLayout(seats, category), [seats, category])
-  const freeCount = seats.filter((seat) => !seat.isBooked).length
+  const freeCount = seats.filter((seat) => !isSeatTaken(seat, heldIds)).length
   const selectedCount = selectedIds.size
 
   useEffect(() => {
@@ -103,7 +104,7 @@ function SeatMap({ seats, category, location, selectedIds, onToggle, onPickBest,
   }
 
   const handlePick = (count) => {
-    const ids = findBestBlock(layout, count)
+    const ids = findBestBlock(layout, count, (seat) => isSeatTaken(seat, heldIds))
     if (ids) setAnnouncement(`Best ${pluralSeats(count)} selected. ${announceTotal(count)}`)
     onPickBest(ids, count)
   }
@@ -126,6 +127,7 @@ function SeatMap({ seats, category, location, selectedIds, onToggle, onPickBest,
         <ul aria-label="Seat legend" className="flex flex-wrap items-center gap-x-5 gap-y-2">
           <LegendItem state="available" label="Available" />
           <LegendItem state="selected" label="Your seats" />
+          <LegendItem state="held" label="Held by others" />
           <LegendItem state="booked" label="Booked" />
         </ul>
         <p className="text-muted tabular-nums">{freeCount} of {seats.length} seats left</p>
@@ -143,6 +145,7 @@ function SeatMap({ seats, category, location, selectedIds, onToggle, onPickBest,
           <SeatMapCanvas
             layout={layout}
             selectedIds={selectedIds}
+            heldIds={heldIds}
             onToggle={handleToggle}
             onHover={setHovered}
             label="Seat plan. Use the arrow keys to move between seats and Enter to select."
@@ -151,7 +154,7 @@ function SeatMap({ seats, category, location, selectedIds, onToggle, onPickBest,
       </div>
 
       <p aria-hidden="true" className="hidden min-h-5 text-sm text-muted [@media(hover:hover)]:block">
-        {hovered ? describeSeat(hovered, selectedIds, price) : 'Point at a seat to see its row and number, or use the arrow keys.'}
+        {hovered ? describeSeat(hovered, selectedIds, heldIds, price) : 'Point at a seat to see its row and number, or use the arrow keys.'}
       </p>
       <p className="text-sm text-muted [@media(hover:hover)]:hidden">Tap a seat to select it. Swipe sideways to see every seat.</p>
 
@@ -164,7 +167,7 @@ function SeatMap({ seats, category, location, selectedIds, onToggle, onPickBest,
 
 export function SeatMapSkeleton() {
   return (
-    <div aria-hidden="true" className="flex animate-pulse flex-col gap-4 rounded-xl border border-outline-variant bg-surface p-6">
+    <div aria-hidden="true" className="flex skeleton flex-col gap-4 rounded-xl border border-outline-variant bg-surface p-6">
       <div className="h-7 w-56 rounded bg-surface-container" />
       <div className="h-4 w-80 rounded bg-surface-container" />
       <div className="h-96 rounded-xl bg-surface-container-low" />

@@ -1,5 +1,5 @@
 import { formatEventDay, formatEventTime, formatPrice } from '../../lib/format.js'
-import { bookingCode, ticketPayload } from '../../lib/seats.js'
+import { bookingCode, formatSeatList, ticketPayload } from '../../lib/seats.js'
 import Icon from '../ui/Icon.jsx'
 import QrCode from '../ui/QrCode.jsx'
 
@@ -27,7 +27,53 @@ function Field({ label, children, className = '' }) {
   )
 }
 
-function Ticket({ booking, state, holderName, ref }) {
+const faceShadow = 'drop-shadow-[0_12px_28px_rgba(38,24,22,0.14)]'
+
+// The reverse side: what to do on the day, in the event's colours.
+function TicketBack({ booking, code, theme, hidden }) {
+  const count = booking.seats.length
+  return (
+    <div
+      inert={hidden}
+      aria-hidden={hidden}
+      className={`flex rotate-y-180 flex-col overflow-hidden rounded-2xl bg-surface backface-hidden [grid-area:1/1] print:hidden ${faceShadow}`}
+    >
+      <div className={`flex items-center justify-between gap-3 px-6 py-4 text-white sm:px-8 ${theme.band}`}>
+        <span className="font-headline text-xl font-bold">Seatly</span>
+        <span className="font-mono text-sm font-semibold tracking-[0.08em]">{code}</span>
+      </div>
+      <div className="grid flex-1 content-center gap-8 px-6 py-8 sm:px-8 md:grid-cols-[minmax(0,1fr)_220px]">
+        <div className="flex flex-col gap-4">
+          <h3 className="text-2xl leading-8 font-bold">Before you go</h3>
+          <ol className="flex flex-col gap-3 text-sm leading-5">
+            {[
+              `Arrive at ${booking.eventLocation} about 30 minutes before ${formatEventTime(booking.eventDate)}.`,
+              `Show the QR code on the front at the gate. One scan admits all ${count} ${count === 1 ? 'guest' : 'guests'}.`,
+              `Your ${count === 1 ? 'seat is' : 'seats are'} ${formatSeatList(booking.seats)}. Ushers will point you to the row.`,
+              'Plans changed? Cancel from My Bookings before the event starts and the seats go back on sale.',
+            ].map((step, index) => (
+              <li key={index} className="flex gap-3">
+                <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-surface-container font-mono text-xs font-semibold text-vermilion">
+                  {index + 1}
+                </span>
+                <span className="pt-0.5">{step}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="flex flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-outline-variant p-6 text-center">
+          <Icon name={theme.icon} className="text-[44px] text-vermilion" />
+          <p className="text-sm leading-5 font-semibold">{booking.eventCategory}</p>
+          <p className="text-xs leading-4 text-muted">Egypt Event Ticketing &amp; Admission</p>
+        </div>
+      </div>
+      <div aria-hidden="true" className="ticket-barcode mx-6 mb-6 h-5 text-espresso/25 sm:mx-8" />
+    </div>
+  )
+}
+
+// `ref` points at the front face, so downloads always capture the front whichever side is showing.
+function Ticket({ booking, state, holderName, flipped = false, ref }) {
   const code = bookingCode(booking.bookingId)
   const count = booking.seats.length
   const theme = CATEGORY_THEME[booking.eventCategory] ?? DEFAULT_THEME
@@ -35,12 +81,13 @@ function Ticket({ booking, state, holderName, ref }) {
   const titleId = `ticket-${booking.bookingId}-title`
 
   return (
-    <article
-      ref={ref}
-      aria-labelledby={titleId}
-      className="ticket-print theme-paper group relative w-full text-espresso drop-shadow-[0_12px_28px_rgba(38,24,22,0.14)]"
-    >
-      <div className="flex flex-col md:flex-row print:flex-row">
+    <article aria-labelledby={titleId} className="ticket-print theme-paper group relative w-full text-espresso perspective-[2400px]">
+      <div
+        className={`grid transition-transform duration-700 ease-[cubic-bezier(0.3,0.7,0.2,1)] transform-3d motion-reduce:transition-none print:transform-none ${
+          flipped ? 'rotate-y-180' : ''
+        }`}
+      >
+      <div ref={ref} inert={flipped} className={`flex flex-col backface-hidden [grid-area:1/1] md:flex-row print:flex-row ${faceShadow}`}>
         <div className={`ticket-body flex min-w-0 flex-1 flex-col overflow-hidden rounded-t-2xl bg-surface md:rounded-l-2xl md:rounded-tr-none print:rounded-l-2xl ${isValid ? '' : 'grayscale'}`}>
           <div className={`relative flex h-24 items-end justify-between gap-3 px-6 pb-3 text-white sm:px-8 ${theme.band}`}>
             {booking.eventImageUrl && (
@@ -136,14 +183,15 @@ function Ticket({ booking, state, holderName, ref }) {
           <p className={`text-sm leading-5 ${isValid ? 'font-semibold text-nile-teal' : 'text-muted'}`}>{STUB_NOTE[state]}</p>
         </div>
       </div>
-
+      <TicketBack booking={booking} code={code} theme={theme} hidden={!flipped} />
+      </div>
     </article>
   )
 }
 
 export function TicketSkeleton() {
   return (
-    <div aria-hidden="true" className="flex animate-pulse flex-col overflow-hidden rounded-2xl bg-surface md:flex-row">
+    <div aria-hidden="true" className="flex skeleton flex-col overflow-hidden rounded-2xl bg-surface md:flex-row">
       <div className="flex flex-1 flex-col gap-4">
         <div className="h-24 bg-surface-container" />
         <div className="flex flex-col gap-3 p-8">

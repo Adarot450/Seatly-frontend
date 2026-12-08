@@ -58,7 +58,7 @@ function EventCard({ event }) {
 
 export function EventCardSkeleton() {
   return (
-    <div aria-hidden="true" className="flex h-full animate-pulse flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface">
+    <div aria-hidden="true" className="flex h-full skeleton flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface">
       <div className="h-48 w-full bg-surface-container" />
       <div className="flex flex-col gap-3 p-6">
         <div className="h-5 w-3/4 rounded bg-surface-container" />

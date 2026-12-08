@@ -76,7 +76,7 @@ function EventTicketPanel({ event, hasStarted }) {
 
 export function EventTicketPanelSkeleton() {
   return (
-    <div aria-hidden="true" className="flex animate-pulse flex-col gap-4 rounded-xl border border-outline-variant bg-surface p-6">
+    <div aria-hidden="true" className="flex skeleton flex-col gap-4 rounded-xl border border-outline-variant bg-surface p-6">
       <div className="h-3 w-1/4 rounded bg-surface-container" />
       <div className="h-7 w-1/2 rounded bg-surface-container" />
       <div className="h-10 rounded bg-surface-container" />
