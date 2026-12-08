@@ -34,7 +34,7 @@ function StatsRow({ events }) {
 
   return (
     <section aria-label="Seatly right now" className="border-b border-outline-variant bg-surface">
-      <div className="mx-auto grid max-w-[1280px] grid-cols-2 gap-y-6 px-4 py-10 sm:px-6 lg:grid-cols-4 lg:divide-x lg:divide-outline-variant">
+      <div className="mx-auto grid max-w-[1280px] grid-cols-2 gap-y-6 px-4 py-6 sm:px-6 lg:grid-cols-4 lg:divide-x lg:divide-outline-variant">
         {stats.map(([label, value], i) => (
           <Stat key={label} label={label} value={value} delay={i * 0.08} />
         ))}

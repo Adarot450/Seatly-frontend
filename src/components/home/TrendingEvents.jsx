@@ -1,4 +1,5 @@
-import { trendingEvents } from '../../lib/homeEvents.js'
+import { toDateParam } from '../../lib/format.js'
+import { trendingEvents, weekendDays } from '../../lib/homeEvents.js'
 import Reveal from '../motion/Reveal.jsx'
 import Tilt from '../motion/Tilt.jsx'
 import Button from '../ui/Button.jsx'
@@ -8,10 +9,14 @@ import EventCard, { EventCardSkeleton } from './EventCard.jsx'
 
 const CARD_COUNT = 6
 
-const grid = 'grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3'
+// Phones show three, so the page doesn't turn into one long column of cards.
+const grid = 'grid grid-cols-1 gap-6 max-md:[&>*:nth-child(n+4)]:hidden md:grid-cols-2 lg:grid-cols-3'
 
 function TrendingEvents({ events, error, isLoading, onRetry }) {
-  const trending = trendingEvents(events, CARD_COUNT)
+  // This weekend's events have their own strip just above, so they aren't repeated here.
+  const weekend = new Set(weekendDays().map((day) => day.key))
+  const later = events.filter((event) => !weekend.has(toDateParam(new Date(event.eventDate))))
+  const trending = trendingEvents(later, CARD_COUNT)
 
   let content
   if (error) {

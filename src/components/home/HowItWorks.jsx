@@ -1,5 +1,6 @@
 import { motion } from 'motion/react'
 import Reveal from '../motion/Reveal.jsx'
+import Button from '../ui/Button.jsx'
 import Icon from '../ui/Icon.jsx'
 
 const steps = [
@@ -37,6 +38,10 @@ function HowItWorks() {
             </Reveal>
           ))}
         </ol>
+        <Button to="/events" variant="primary" className="mt-12">
+          Browse events
+          <Icon name="arrow_forward" className="text-[18px]" />
+        </Button>
       </div>
     </section>
   )

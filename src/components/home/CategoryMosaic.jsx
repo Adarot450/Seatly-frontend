@@ -37,13 +37,13 @@ function CategoryMosaic({ events }) {
     .sort((a, b) => b.count - a.count)
 
   return (
-    <section id="category-list" ref={section} aria-labelledby="categories-heading" className="mx-auto max-w-[1280px] px-4 py-16 sm:px-6 lg:py-24">
+    <section id="category-list" ref={section} aria-labelledby="categories-heading" className="mx-auto max-w-[1280px] px-4 py-12 sm:px-6 lg:py-16">
       <Reveal>
         <h2 id="categories-heading" className="mb-8 text-4xl leading-none font-extrabold tracking-[-0.02em] lg:text-6xl">
           Pick your scene
         </h2>
       </Reveal>
-      <ul className="grid auto-rows-[9.5rem] grid-cols-2 gap-4 lg:auto-rows-[12rem] lg:grid-cols-4">
+      <ul className="grid auto-rows-[8rem] grid-cols-2 gap-4 lg:auto-rows-[9.5rem] lg:grid-cols-4">
         {tiles.map(({ value, icon, count, image }, i) => (
           <Reveal as="li" key={value} delay={(i % 4) * 0.07} className={spans[i]}>
             <Link
