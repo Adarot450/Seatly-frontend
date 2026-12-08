@@ -95,7 +95,7 @@ function BookingSummary({ event, selectedSeats, holdExpiresAt, onRemoveSeat, onC
 
 export function BookingSummarySkeleton() {
   return (
-    <div aria-hidden="true" className="flex animate-pulse flex-col gap-4 rounded-xl border border-outline-variant bg-surface p-6">
+    <div aria-hidden="true" className="flex skeleton flex-col gap-4 rounded-xl border border-outline-variant bg-surface p-6">
       <div className="flex gap-4">
         <div className="size-16 rounded-lg bg-surface-container" />
         <div className="flex flex-1 flex-col gap-2">

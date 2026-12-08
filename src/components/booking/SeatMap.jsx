@@ -167,7 +167,7 @@ function SeatMap({ seats, category, location, selectedIds, heldIds, onToggle, on
 
 export function SeatMapSkeleton() {
   return (
-    <div aria-hidden="true" className="flex animate-pulse flex-col gap-4 rounded-xl border border-outline-variant bg-surface p-6">
+    <div aria-hidden="true" className="flex skeleton flex-col gap-4 rounded-xl border border-outline-variant bg-surface p-6">
       <div className="h-7 w-56 rounded bg-surface-container" />
       <div className="h-4 w-80 rounded bg-surface-container" />
       <div className="h-96 rounded-xl bg-surface-container-low" />
