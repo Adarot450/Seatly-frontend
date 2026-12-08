@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { MotionConfig, motion, useMotionValueEvent, useScroll } from 'motion/react'
 import { Link, Outlet, ScrollRestoration, useLocation } from 'react-router'
 import { useAuth } from '../../hooks/useAuth.js'
+import { glideTo } from '../../lib/glideTo.js'
 import CommandMenu from '../search/CommandMenu.jsx'
 import Button from '../ui/Button.jsx'
 import Logo from '../ui/Logo.jsx'
@@ -44,7 +45,8 @@ function SiteHeader() {
           <Logo className={`transition-[height] duration-300 ${compact ? 'h-7' : 'h-8 sm:h-9'}`} />
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
+        {/* layoutRoot: measure the underline inside the nav, so page scrolling can't drag it up or down. */}
+        <motion.nav layoutRoot aria-label="Main" className="hidden items-center gap-8 md:flex">
           {navLinks.map(({ label, to, wide }) => {
             const isActive = isCurrent(to, location)
             return (
@@ -52,6 +54,9 @@ function SiteHeader() {
                 key={label}
                 to={to}
                 aria-current={isActive ? 'page' : undefined}
+                // Within the home page, glide between its parts instead of jumping.
+                preventScrollReset={location.pathname === '/' && (to === '/' || to === '/#categories')}
+                onClick={to === '/' && location.pathname === '/' ? () => glideTo(0) : undefined}
                 className={`${wide ? 'max-lg:hidden ' : ''}relative py-1.5 text-sm font-semibold tracking-[0.01em] transition-colors duration-[120ms] ${
                   isActive
                     ? 'text-vermilion'
@@ -59,11 +64,11 @@ function SiteHeader() {
                 }`}
               >
                 {label}
-                {isActive && <motion.span layoutId="nav-underline" className="absolute inset-x-0 bottom-0 h-0.5 bg-vermilion" />}
+                {isActive && <motion.span layoutId="nav-underline" transition={{ type: 'spring', stiffness: 380, damping: 32 }} className="absolute inset-x-0 bottom-0 h-0.5 bg-vermilion" />}
               </Link>
             )
           })}
-        </nav>
+        </motion.nav>
 
         <div className="flex shrink-0 items-center gap-1.5 justify-self-end sm:gap-2">
           <CommandMenu />

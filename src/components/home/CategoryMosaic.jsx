@@ -1,24 +1,33 @@
 import { useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router'
 import { categories, categoryPath } from '../../lib/categories.js'
+import { glideTo } from '../../lib/glideTo.js'
 import Reveal from '../motion/Reveal.jsx'
 import Icon from '../ui/Icon.jsx'
 
 // Bento layout: one hero tile, one wide tile, the rest single.
 const spans = ['col-span-2 row-span-2', '', '', 'col-span-2', '', '', '', '']
 
+const HEADER_HEIGHT = 56
+
 // Busiest categories take the big tiles; each shows a real photo from one of its events.
 function CategoryMosaic({ events }) {
   const section = useRef(null)
   const { hash, key } = useLocation()
-  const ready = events.length > 0
-
-  // The navbar links here. Sections above grow once events arrive, so scroll again when they do.
+  // The navbar links here with #categories. The element's id differs on purpose, so the router
+  // doesn't jump to it instantly and this can glide there instead.
   useEffect(() => {
     if (hash !== '#categories') return
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    section.current.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' })
-  }, [ready, hash, key])
+    let stop
+    // A short pause lets a freshly opened page settle before measuring.
+    const timer = setTimeout(() => {
+      stop = glideTo(section.current.getBoundingClientRect().top + window.scrollY - HEADER_HEIGHT)
+    }, 250)
+    return () => {
+      clearTimeout(timer)
+      stop?.()
+    }
+  }, [hash, key])
 
   const tiles = categories
     .map((category) => {
@@ -28,7 +37,7 @@ function CategoryMosaic({ events }) {
     .sort((a, b) => b.count - a.count)
 
   return (
-    <section id="categories" ref={section} aria-labelledby="categories-heading" className="scroll-mt-14 mx-auto max-w-[1280px] px-4 py-16 sm:px-6 lg:py-24">
+    <section id="category-list" ref={section} aria-labelledby="categories-heading" className="mx-auto max-w-[1280px] px-4 py-16 sm:px-6 lg:py-24">
       <Reveal>
         <h2 id="categories-heading" className="mb-8 text-4xl leading-none font-extrabold tracking-[-0.02em] lg:text-6xl">
           Pick your scene
