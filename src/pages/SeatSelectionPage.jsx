@@ -1,27 +1,28 @@
 import { useEffect, useRef, useState } from 'react'
-import { useNavigate, useParams, useSearchParams } from 'react-router'
+import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router'
 import BookingHeader from '../components/booking/BookingHeader.jsx'
 import { BookingClosed, BookingPageShell, EventLoadError, bookingGridClass } from '../components/booking/BookingPageStates.jsx'
 import BookingSummary, { BookingSummarySkeleton } from '../components/booking/BookingSummary.jsx'
 import MobileCheckoutBar from '../components/booking/MobileCheckoutBar.jsx'
 import SeatMap, { SeatMapSkeleton } from '../components/booking/SeatMap.jsx'
 import { useEventSeating } from '../hooks/useEventSeating.js'
+import { useHoldSeats, useSeatHold } from '../hooks/useSeatHold.js'
 import { formatEventDate } from '../lib/format.js'
-import { MAX_SEATS_PER_BOOKING, bookingSeatsUrl, hasEventStarted, parseSeatIds, serializeSeatIds } from '../lib/seats.js'
+import { MAX_SEATS_PER_BOOKING, bookingSeatsUrl, hasEventStarted, isSeatTaken, parseSeatIds, serializeSeatIds } from '../lib/seats.js'
+
+const HOLD_EXPIRED_NOTICE = 'Your 5-minute hold ran out, so those seats were released. Pick seats again to start a new hold.'
 
 function SeatSelectionPage() {
   const { eventId } = useParams()
   const [searchParams, setSearchParams] = useSearchParams()
   const navigate = useNavigate()
+  const location = useLocation()
   const { event, seats, error, isLoading, reload } = useEventSeating(eventId)
-  const [notice, setNotice] = useState(null)
+  const [notice, setNotice] = useState(() => (location.state?.holdExpired ? HOLD_EXPIRED_NOTICE : null))
   const [now] = useState(() => Date.now())
 
   const backTo = `/events/${eventId}`
   const requestedIds = parseSeatIds(searchParams.get('seats'))
-  // Seats booked by someone else since the selection was made drop out automatically.
-  const selectedSeats = (seats ?? []).filter((seat) => !seat.isBooked && requestedIds.includes(seat.seatId))
-  const selectedIds = new Set(selectedSeats.map((seat) => seat.seatId))
 
   // Clicks that land before the URL re-renders build on the newest pending selection, so none are lost.
   const pendingIds = useRef(null)
@@ -37,6 +38,15 @@ function SeatSelectionPage() {
     else next.delete('seats')
     setSearchParams(next, { replace: true })
   }
+
+  const { heldByOthers, expiresAt } = useSeatHold(eventId, () => {
+    setNotice(HOLD_EXPIRED_NOTICE)
+    updateSelection(() => [])
+  })
+  // Seats booked or held by someone else since the selection was made drop out automatically.
+  const selectedSeats = (seats ?? []).filter((seat) => !isSeatTaken(seat, heldByOthers) && requestedIds.includes(seat.seatId))
+  const selectedIds = new Set(selectedSeats.map((seat) => seat.seatId))
+  useHoldSeats(eventId, seats ? [...selectedIds] : null)
 
   const toggleSeat = (seat) => {
     if (selectedIds.has(seat.seatId)) {
@@ -117,14 +127,22 @@ function SeatSelectionPage() {
           category={event.category}
           location={event.location}
           selectedIds={selectedIds}
+          heldIds={heldByOthers}
           onToggle={toggleSeat}
           onPickBest={pickBestSeats}
           notice={notice}
           price={event.ticketPrice}
         />
-        <BookingSummary event={event} selectedSeats={selectedSeats} onRemoveSeat={toggleSeat} onClear={clearSelection} onReview={goToReview} />
+        <BookingSummary
+          event={event}
+          selectedSeats={selectedSeats}
+          holdExpiresAt={expiresAt}
+          onRemoveSeat={toggleSeat}
+          onClear={clearSelection}
+          onReview={goToReview}
+        />
       </div>
-      <MobileCheckoutBar selectedSeats={selectedSeats} price={event.ticketPrice} onReview={goToReview} />
+      <MobileCheckoutBar selectedSeats={selectedSeats} price={event.ticketPrice} holdExpiresAt={expiresAt} onReview={goToReview} />
     </BookingPageShell>
   )
 }

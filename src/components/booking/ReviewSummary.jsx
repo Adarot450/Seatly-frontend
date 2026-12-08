@@ -1,8 +1,9 @@
 import { formatPrice } from '../../lib/format.js'
 import Button from '../ui/Button.jsx'
 import Icon from '../ui/Icon.jsx'
+import HoldCountdown from './HoldCountdown.jsx'
 
-function ReviewSummary({ ticketPrice, seatCount, isSubmitting, error, onConfirm }) {
+function ReviewSummary({ ticketPrice, seatCount, holdExpiresAt, isSubmitting, error, onConfirm }) {
   const total = seatCount * ticketPrice
 
   return (
@@ -11,6 +12,8 @@ function ReviewSummary({ ticketPrice, seatCount, isSubmitting, error, onConfirm 
       className="flex flex-col gap-4 rounded-xl border border-outline-variant bg-white p-6 lg:sticky lg:top-[96px]"
     >
       <h2 className="font-sans text-lg leading-[26px] font-semibold">Reservation Summary</h2>
+
+      <HoldCountdown expiresAt={holdExpiresAt} />
 
       <dl className="flex flex-col gap-2 border-y border-outline-variant py-4">
         <div className="flex items-center justify-between gap-2 text-xs leading-4 text-muted">

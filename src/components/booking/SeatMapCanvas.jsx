@@ -1,5 +1,5 @@
 import { memo, useCallback, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { getSeatState } from '../../lib/seats.js'
+import { getSeatState, isSeatTaken } from '../../lib/seats.js'
 
 const chairTone = {
   available: {
@@ -12,6 +12,11 @@ const chairTone = {
     frame: 'fill-espresso',
     cushion: 'fill-vermilion stroke-vermilion',
     text: 'fill-white',
+  },
+  held: {
+    frame: 'fill-on-warning-container/45',
+    cushion: 'fill-warning-container stroke-on-warning-container/40',
+    text: 'fill-on-warning-container',
   },
   booked: {
     frame: 'fill-outline-variant/70',
@@ -62,6 +67,12 @@ export function Chair({ size, state, number, rotation = 0 }) {
           className="fill-none stroke-white"
         />
       )}
+      {state === 'held' && (
+        <g strokeWidth={s * 0.05} strokeLinecap="round" className="fill-none stroke-on-warning-container">
+          <circle cy={glyphY} r={s * 0.17} />
+          <path d={`M 0 ${glyphY - s * 0.1} V ${glyphY} l ${s * 0.07} ${s * 0.05}`} />
+        </g>
+      )}
       {state === 'booked' && (
         <path
           d={`M ${-s * 0.13} ${glyphY - s * 0.13} l ${s * 0.26} ${s * 0.26} m 0 ${-s * 0.26} l ${-s * 0.26} ${s * 0.26}`}
@@ -77,9 +88,9 @@ export function Chair({ size, state, number, rotation = 0 }) {
 // Memoised so a hover or a single selection only re-renders the seats whose state changed.
 const Seat = memo(function Seat({ placed, layout, state, isActive, onToggle, onHover, onKeyDown, onFocusSeat, registerRef }) {
   const { seat, x, y, rotation } = placed
-  const interactive = state !== 'booked'
+  const interactive = state === 'available' || state === 'selected'
   const s = layout.seatSize
-  const statusText = { available: 'available', selected: 'selected', booked: 'already booked' }[state]
+  const statusText = { available: 'available', selected: 'selected', held: 'held by another shopper', booked: 'already booked' }[state]
 
   return (
     <g
@@ -179,14 +190,14 @@ function nearestSeat(row, x) {
   return row.seats.reduce((best, placed) => (Math.abs(placed.x - x) < Math.abs(best.x - x) ? placed : best))
 }
 
-function defaultFocusSeat(layout) {
+function defaultFocusSeat(layout, heldIds) {
   const row = layout.rows[layout.idealRow] ?? layout.rows[0]
   if (!row) return null
-  const free = row.seats.filter((placed) => !placed.seat.isBooked)
+  const free = row.seats.filter((placed) => !isSeatTaken(placed.seat, heldIds))
   return nearestSeat({ seats: free.length > 0 ? free : row.seats }, 0)
 }
 
-function SeatMapCanvas({ layout, selectedIds, onToggle, onHover, label }) {
+function SeatMapCanvas({ layout, selectedIds, heldIds, onToggle, onHover, label }) {
   const beamId = useId()
   const seatRefs = useRef(new Map())
   const [focusId, setFocusId] = useState(null)
@@ -197,12 +208,12 @@ function SeatMapCanvas({ layout, selectedIds, onToggle, onHover, label }) {
     return map
   }, [layout])
 
-  const activeId = positions.has(focusId) ? focusId : defaultFocusSeat(layout)?.seat.seatId
+  const activeId = positions.has(focusId) ? focusId : defaultFocusSeat(layout, heldIds)?.seat.seatId
 
   // Seats get stable callbacks that read the latest props, so memoised seats stay untouched between renders.
-  const latest = useRef({ layout, positions, onToggle, onHover })
+  const latest = useRef({ layout, positions, heldIds, onToggle, onHover })
   useLayoutEffect(() => {
-    latest.current = { layout, positions, onToggle, onHover }
+    latest.current = { layout, positions, heldIds, onToggle, onHover }
   })
 
   const registerRef = useCallback((seatId, node) => {
@@ -220,7 +231,7 @@ function SeatMapCanvas({ layout, selectedIds, onToggle, onHover, label }) {
 
   // Roving focus: one tab stop for the whole map, arrows move between seats.
   const handleKeyDown = useCallback((event, placed) => {
-    const { layout, positions, onToggle } = latest.current
+    const { layout, positions, heldIds, onToggle } = latest.current
     const { rowIndex, index } = positions.get(placed.seat.seatId)
     const row = layout.rows[rowIndex]
     let target = null
@@ -246,7 +257,7 @@ function SeatMapCanvas({ layout, selectedIds, onToggle, onHover, label }) {
       case 'Enter':
       case ' ':
         event.preventDefault()
-        if (!placed.seat.isBooked) onToggle(placed.seat)
+        if (!isSeatTaken(placed.seat, heldIds)) onToggle(placed.seat)
         return
       case 'Escape':
         event.currentTarget.blur()
@@ -294,7 +305,7 @@ function SeatMapCanvas({ layout, selectedIds, onToggle, onHover, label }) {
               key={placed.seat.seatId}
               placed={placed}
               layout={layout}
-              state={getSeatState(placed.seat, selectedIds)}
+              state={getSeatState(placed.seat, selectedIds, heldIds)}
               isActive={placed.seat.seatId === activeId}
               onToggle={toggle}
               onHover={hover}

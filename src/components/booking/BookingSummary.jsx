@@ -3,12 +3,13 @@ import { MAX_SEATS_PER_BOOKING, seatLabel } from '../../lib/seats.js'
 import EventImage from '../home/EventImage.jsx'
 import Button from '../ui/Button.jsx'
 import Icon from '../ui/Icon.jsx'
+import HoldCountdown from './HoldCountdown.jsx'
 
 function pluralSeats(count) {
   return `${count} ${count === 1 ? 'Seat' : 'Seats'}`
 }
 
-function BookingSummary({ event, selectedSeats, onRemoveSeat, onClear, onReview }) {
+function BookingSummary({ event, selectedSeats, holdExpiresAt, onRemoveSeat, onClear, onReview }) {
   const count = selectedSeats.length
   const total = count * event.ticketPrice
 
@@ -65,6 +66,8 @@ function BookingSummary({ event, selectedSeats, onRemoveSeat, onClear, onReview 
           </ul>
         )}
       </div>
+
+      {count > 0 && <HoldCountdown expiresAt={holdExpiresAt} />}
 
       <dl className="flex flex-col gap-2">
         <div className="flex items-center justify-between gap-2 text-xs leading-4 text-muted">
