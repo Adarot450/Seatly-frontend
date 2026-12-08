@@ -45,7 +45,9 @@ function SiteHeader() {
               end={end}
               className={({ isActive }) =>
                 `${wide ? 'max-lg:hidden ' : ''}relative py-1.5 text-sm font-semibold tracking-[0.01em] transition-colors duration-[120ms] ${
-                  isActive ? 'text-vermilion' : 'text-muted hover:text-espresso'
+                  isActive
+                    ? 'text-vermilion'
+                    : 'text-muted after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-outline-variant hover:text-espresso hover:after:scale-x-100 motion-safe:after:transition-transform'
                 }`
               }
             >
@@ -61,7 +63,7 @@ function SiteHeader() {
 
         <div className="flex shrink-0 items-center gap-1.5 justify-self-end sm:gap-2">
           <CommandMenu />
-          <ThemeToggle />
+          <ThemeToggle className="rounded-lg!" />
           {!isAuthenticated && (
             <>
               <Button size="sm" to="/login" state={{ from: location.pathname + location.search }}>

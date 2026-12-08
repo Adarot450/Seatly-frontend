@@ -109,10 +109,11 @@ function CommandMenu() {
         type="button"
         aria-label="Quick search (Ctrl K)"
         onClick={() => setOpen(true)}
-        className="inline-flex size-10 items-center justify-center gap-2 rounded-full border border-outline-variant text-muted transition-colors hover:border-vermilion hover:text-espresso focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none lg:w-auto lg:px-3"
+        className="inline-flex size-10 items-center justify-center gap-2 rounded-lg border border-outline-variant text-muted transition-colors hover:border-vermilion hover:text-espresso focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none lg:w-auto lg:px-3"
       >
         <Icon name="search" className="text-[20px]" />
-        <kbd className="hidden text-xs whitespace-nowrap lg:inline">Ctrl K</kbd>
+        <span className="hidden text-sm font-semibold lg:inline">Search</span>
+        <kbd className="hidden rounded border border-outline-variant px-1.5 text-[11px] whitespace-nowrap lg:inline">Ctrl K</kbd>
       </button>
       {open && <Palette onClose={() => setOpen(false)} />}
     </>
