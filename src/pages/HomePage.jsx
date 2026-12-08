@@ -17,9 +17,9 @@ function HomePage() {
     <>
       <HomeHero onSearch={(filters) => navigate(buildEventsUrl(filters))} events={upcoming} isLoading={isLoading} />
       <StatsRow events={upcoming} />
+      <CategoryMosaic events={upcoming} />
       <WeekendStrip events={upcoming} />
       <TrendingEvents events={upcoming} error={error} isLoading={isLoading} onRetry={retry} />
-      <CategoryMosaic events={upcoming} />
       <HowItWorks />
     </>
   )

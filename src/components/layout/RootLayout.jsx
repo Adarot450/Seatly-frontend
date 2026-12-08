@@ -12,8 +12,8 @@ import SiteFooter from './SiteFooter.jsx'
 // Discovery only; account pages live in the avatar menu. `wide` links join the bar on large screens.
 const navLinks = [
   { label: 'Discover', to: '/', end: true, icon: 'search' },
-  { label: 'Events', to: '/events', icon: 'event' },
   { label: 'Categories', to: '/#categories', icon: 'festival' },
+  { label: 'Events', to: '/events', icon: 'event' },
   { label: 'About', to: '/about', icon: 'info', wide: true },
   { label: 'Help', to: '/help', icon: 'verified_user', wide: true },
 ]
