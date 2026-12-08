@@ -43,14 +43,7 @@
   }
 
   /* `backwards` so no transform lingers after the entrance: it would trap fixed and sticky children. */
-  --animate-float: float 5s ease-in-out infinite;
   --animate-glow: glow 9s ease-in-out infinite;
-
-  @keyframes float {
-    50% {
-      translate: 0 -10px;
-    }
-  }
 
   @keyframes glow {
     50% {

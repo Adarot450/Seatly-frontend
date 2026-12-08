@@ -1,4 +1,4 @@
-import { motion, useMotionValue, useReducedMotion, useScroll, useTransform } from 'motion/react'
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { Link } from 'react-router'
 import concertPhoto from '../../assets/concert-shkoon-cairo.jpg'
 import Icon from '../ui/Icon.jsx'
@@ -20,17 +20,8 @@ const rise = (delay) => ({
 
 function HomeHero({ onSearch, events, isLoading }) {
   const reduced = useReducedMotion()
-  const pointerX = useMotionValue(0)
-  const pointerY = useMotionValue(0)
   const { scrollY } = useScroll()
   const photoY = useTransform(scrollY, [0, 700], [0, reduced ? 0 : 140])
-
-  const move = (event) => {
-    if (reduced || event.pointerType !== 'mouse') return
-    const box = event.currentTarget.getBoundingClientRect()
-    pointerX.set((event.clientX - box.left) / box.width - 0.5)
-    pointerY.set((event.clientY - box.top) / box.height - 0.5)
-  }
 
   const handleSubmit = (event) => {
     event.preventDefault()
@@ -38,7 +29,7 @@ function HomeHero({ onSearch, events, isLoading }) {
   }
 
   return (
-    <section onPointerMove={move} className="theme-fixed relative isolate overflow-hidden bg-night text-blush">
+    <section className="theme-fixed relative isolate overflow-hidden bg-night text-blush">
       <motion.img
         src={concertPhoto}
         alt=""
@@ -115,7 +106,7 @@ function HomeHero({ onSearch, events, isLoading }) {
           </motion.div>
         </div>
 
-        <HeroTickets events={events} isLoading={isLoading} pointerX={pointerX} pointerY={pointerY} />
+        <HeroTickets events={events} isLoading={isLoading} />
       </div>
     </section>
   )

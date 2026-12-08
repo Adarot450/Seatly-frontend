@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { AnimatePresence, motion, useSpring, useTransform } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
 import { Link } from 'react-router'
 import { formatDateStamp, formatEventTime, formatPrice } from '../../lib/format.js'
 import { isSellingFast } from '../../lib/homeEvents.js'
@@ -7,25 +7,30 @@ import EventImage from './EventImage.jsx'
 
 // Front ticket first. The third one is dropped on phones to keep the stack short.
 const slots = [
-  { className: 'top-24 left-0 z-30 sm:top-48', rotate: 1.5, depth: 34 },
-  { className: 'top-6 left-4 z-20 sm:top-24', rotate: -4, depth: 20 },
-  { className: 'top-0 left-8 z-10 max-sm:hidden', rotate: 5, depth: 8 },
+  { className: 'top-24 left-0 sm:top-48', z: 'z-30', rotate: 1 },
+  { className: 'top-6 left-4 sm:top-24', z: 'z-20', rotate: -2.5 },
+  { className: 'top-0 left-8 max-sm:hidden', z: 'z-10', rotate: 3 },
 ]
 
 const notch = 'absolute -left-2.5 size-5 rounded-full bg-night'
 
-function HeroTicket({ event, slot, index, pointerX, pointerY }) {
+// The outer box never moves, so the lifted ticket can't slip out from under the pointer and flicker.
+function HeroTicket({ event, slot, index }) {
   const stamp = formatDateStamp(event.eventDate)
-  const x = useTransform(pointerX, (v) => v * slot.depth)
-  const y = useTransform(pointerY, (v) => v * slot.depth)
+  const [active, setActive] = useState(false)
 
   return (
-    <motion.div style={{ x, y }} className={`absolute w-[calc(100%-2rem)] ${slot.className}`}>
+    <div
+      onPointerEnter={() => setActive(true)}
+      onPointerLeave={() => setActive(false)}
+      onFocus={() => setActive(true)}
+      onBlur={() => setActive(false)}
+      className={`absolute w-[calc(100%-2rem)] ${slot.className} ${active ? 'z-[35]' : slot.z}`}
+    >
       <motion.div
-        initial={{ opacity: 0, y: 90, rotate: 0 }}
-        animate={{ opacity: 1, y: 0, rotate: slot.rotate }}
-        whileHover={{ y: -14, rotate: 0 }}
-        transition={{ type: 'spring', stiffness: 140, damping: 16, delay: 0.25 + (2 - index) * 0.12 }}
+        initial={{ opacity: 0, y: 32 }}
+        animate={active ? { opacity: 1, y: -22, rotate: 0, scale: 1.04 } : { opacity: 1, y: 0, rotate: slot.rotate, scale: 1 }}
+        transition={{ type: 'spring', stiffness: 260, damping: 26, opacity: { delay: (2 - index) * 0.1 } }}
       >
         <Link
           to={`/events/${event.eventId}`}
@@ -56,7 +61,7 @@ function HeroTicket({ event, slot, index, pointerX, pointerY }) {
           </time>
         </Link>
       </motion.div>
-    </motion.div>
+    </div>
   )
 }
 
@@ -127,13 +132,7 @@ function NextUpCountdown({ event }) {
   )
 }
 
-// `pointerX`/`pointerY` run from -0.5 to 0.5 across the hero.
-function HeroTickets({ events, isLoading, pointerX, pointerY }) {
-  const smoothX = useSpring(pointerX, { stiffness: 90, damping: 20 })
-  const smoothY = useSpring(pointerY, { stiffness: 90, damping: 20 })
-  const rotateY = useTransform(smoothX, [-0.5, 0.5], [-9, 9])
-  const rotateX = useTransform(smoothY, [-0.5, 0.5], [7, -7])
-
+function HeroTickets({ events, isLoading }) {
   if (isLoading) return <div aria-hidden="true" className="h-96 rounded-2xl bg-white/10 motion-safe:animate-pulse sm:h-[480px]" />
   if (events.length === 0) return null
 
@@ -142,14 +141,14 @@ function HeroTickets({ events, isLoading, pointerX, pointerY }) {
 
   return (
     <div className="mx-auto w-full max-w-lg">
-      <motion.div style={{ rotateX, rotateY, transformPerspective: 1100 }} className="relative h-[19rem] sm:h-[25rem]">
+      <div className="relative h-[19rem] sm:h-[25rem]">
         {stack.map((event, i) => (
-          <HeroTicket key={event.eventId} event={event} slot={slots[i]} index={i} pointerX={smoothX} pointerY={smoothY} />
+          <HeroTicket key={event.eventId} event={event} slot={slots[i]} index={i} />
         ))}
-        <p className="absolute -top-3 right-0 z-40 rounded-full bg-vermilion px-4 py-2 text-xs font-bold text-on-accent shadow-xl motion-safe:animate-float">
+        <p className="absolute -top-3 right-0 z-40 rounded-full bg-vermilion px-4 py-2 text-xs font-bold text-on-accent shadow-xl">
           {hot ? `Selling fast: ${hot.title}` : `${events[0].availableSeats} seats left for the next show`}
         </p>
-      </motion.div>
+      </div>
       <NextUpCountdown event={events[0]} />
     </div>
   )
