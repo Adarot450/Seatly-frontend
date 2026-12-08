@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useLocation, useParams } from 'react-router'
 import ConfirmationHero from '../components/booking/ConfirmationHero.jsx'
 import Ticket, { TicketSkeleton } from '../components/booking/Ticket.jsx'
@@ -40,6 +40,14 @@ function BookingConfirmationPage() {
 
   const ticketRef = useRef(null)
   const [now] = useState(() => Date.now())
+  // A freshly booked ticket arrives face down and turns over, like one handed across the box office counter.
+  const isNew = Boolean(location.state?.booking)
+  const [flipped, setFlipped] = useState(isNew)
+  useEffect(() => {
+    if (!isNew) return undefined
+    const timer = setTimeout(() => setFlipped(false), 650)
+    return () => clearTimeout(timer)
+  }, [isNew])
 
   let content
   if (error) {
@@ -51,10 +59,16 @@ function BookingConfirmationPage() {
     const holderName = user?.role === 'Admin' ? null : user?.fullName
     content = (
       <>
-        <ConfirmationHero booking={booking} state={state} isNew={Boolean(location.state?.booking)} holderName={holderName} />
-        <Ticket ref={ticketRef} booking={booking} state={state} holderName={holderName} />
+        <ConfirmationHero booking={booking} state={state} isNew={isNew} holderName={holderName} />
+        <Ticket ref={ticketRef} booking={booking} state={state} holderName={holderName} flipped={flipped} />
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <TicketActions booking={booking} ticketRef={ticketRef} canAddToCalendar={state === 'valid'} />
+          <TicketActions
+            booking={booking}
+            ticketRef={ticketRef}
+            canAddToCalendar={state === 'valid'}
+            flipped={flipped}
+            onFlip={() => setFlipped((side) => !side)}
+          />
           <div className="flex flex-wrap gap-3">
             <Button to="/bookings">
               <Icon name="confirmation_number" className="text-[18px]" />
