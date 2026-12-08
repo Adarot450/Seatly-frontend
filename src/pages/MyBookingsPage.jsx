@@ -65,7 +65,7 @@ function BookingTabs({ activeTab, counts, onChange }) {
 
 function NoBookingsYet() {
   return (
-    <section className="flex flex-col items-center gap-4 rounded-xl border border-outline-variant bg-white px-6 py-16 text-center">
+    <section className="flex flex-col items-center gap-4 rounded-xl border border-outline-variant bg-surface px-6 py-16 text-center">
       <span className="flex size-16 items-center justify-center rounded-full bg-surface-container text-vermilion">
         <Icon name="confirmation_number" className="text-[32px]" />
       </span>

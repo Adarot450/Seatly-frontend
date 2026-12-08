@@ -3,7 +3,7 @@ import Icon from './Icon.jsx'
 const STYLES = {
   success: { icon: 'check_circle', classes: 'border-nile-teal/30 bg-secondary-container text-on-secondary-container' },
   error: { icon: 'error', classes: 'border-error/30 bg-error-container text-on-error-container' },
-  info: { icon: 'info', classes: 'border-outline-variant bg-white text-espresso' },
+  info: { icon: 'info', classes: 'border-outline-variant bg-surface text-espresso' },
 }
 
 function Toast({ toast, onDismiss }) {

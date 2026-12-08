@@ -9,7 +9,7 @@ const td = 'px-4 py-3 align-middle'
 
 function AdminBookingsTable({ bookings, onCancel }) {
   return (
-    <div className="relative overflow-x-auto rounded-xl border border-outline-variant bg-white">
+    <div className="relative overflow-x-auto rounded-xl border border-outline-variant bg-surface">
       <table className="w-full min-w-[1040px] text-sm">
         <caption className="sr-only">Bookings</caption>
         <thead className="border-b border-outline-variant bg-surface-container-low">

@@ -1,7 +1,7 @@
 import { useId, useState } from 'react'
 
 const inputClass =
-  'w-full min-h-11 rounded-lg border bg-white py-2.5 text-sm text-espresso placeholder:text-muted outline-none transition-colors focus:ring-2 read-only:cursor-not-allowed read-only:bg-surface-container-low read-only:text-muted'
+  'w-full min-h-11 rounded-lg border bg-surface py-2.5 text-sm text-espresso placeholder:text-muted outline-none transition-colors focus:ring-2 read-only:cursor-not-allowed read-only:bg-surface-container-low read-only:text-muted'
 const okClass = 'border-outline-variant focus:border-vermilion focus:ring-vermilion/20'
 const errorClass = 'border-error focus:border-error focus:ring-error/20'
 

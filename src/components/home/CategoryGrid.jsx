@@ -19,11 +19,11 @@ function CategoryGrid({ activeCategory = '', title = 'Browse by Category' }) {
                   aria-current={isActive ? 'page' : undefined}
                   className={`flex w-full flex-col items-center gap-2 rounded-xl border p-4 text-center transition-colors duration-[120ms] ease-out focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none ${
                     isActive
-                      ? 'border-vermilion bg-vermilion text-white'
-                      : 'border-outline-variant bg-white text-espresso hover:border-vermilion'
+                      ? 'border-vermilion bg-vermilion text-on-accent'
+                      : 'border-outline-variant bg-surface text-espresso hover:border-vermilion'
                   }`}
                 >
-                  <Icon name={icon} className={`text-[24px] ${isActive ? 'text-white' : 'text-vermilion'}`} />
+                  <Icon name={icon} className={`text-[24px] ${isActive ? 'text-on-accent' : 'text-vermilion'}`} />
                   <span className="text-xs leading-4 font-semibold tracking-[0.02em]">{value}</span>
                 </Link>
               </li>

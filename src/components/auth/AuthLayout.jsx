@@ -5,7 +5,7 @@ import seatlyLogoLight from '../../assets/seatly-logo-light.png'
 function AuthLayout({ headline, description, highlights, eyebrow, title, subtitle, children }) {
   return (
     <div className="grid min-h-screen grid-cols-1 lg:grid-cols-2">
-      <aside className="relative isolate flex min-h-80 flex-col justify-between overflow-hidden bg-night p-8 text-blush lg:min-h-screen lg:p-12">
+      <aside className="theme-fixed relative isolate flex min-h-80 flex-col justify-between overflow-hidden bg-night p-8 text-blush lg:min-h-screen lg:p-12">
         <img
           src={concertPhoto}
           alt=""

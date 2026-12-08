@@ -59,7 +59,7 @@ function QuickPick({ onPick }) {
       <button
         type="button"
         onClick={() => onPick(count)}
-        className="min-h-9 rounded-lg bg-espresso px-3 text-sm font-semibold text-white transition-colors hover:bg-vermilion focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:ring-offset-2 focus-visible:outline-none"
+        className="min-h-9 rounded-lg bg-espresso px-3 text-sm font-semibold text-alabaster transition-colors hover:bg-vermilion hover:text-on-accent focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:ring-offset-2 focus-visible:outline-none"
       >
         Find best {count === 1 ? 'seat' : 'seats'}
       </button>
@@ -109,7 +109,7 @@ function SeatMap({ seats, category, location, selectedIds, onToggle, onPickBest,
   }
 
   return (
-    <section aria-labelledby="seat-map-title" className="flex min-w-0 flex-col gap-5 rounded-xl border border-outline-variant bg-white p-4 sm:p-6">
+    <section aria-labelledby="seat-map-title" className="flex min-w-0 flex-col gap-5 rounded-xl border border-outline-variant bg-surface p-4 sm:p-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1">
           <h2 id="seat-map-title" className="font-sans text-2xl leading-[30px] font-bold tracking-[-0.01em]">
@@ -164,7 +164,7 @@ function SeatMap({ seats, category, location, selectedIds, onToggle, onPickBest,
 
 export function SeatMapSkeleton() {
   return (
-    <div aria-hidden="true" className="flex animate-pulse flex-col gap-4 rounded-xl border border-outline-variant bg-white p-6">
+    <div aria-hidden="true" className="flex animate-pulse flex-col gap-4 rounded-xl border border-outline-variant bg-surface p-6">
       <div className="h-7 w-56 rounded bg-surface-container" />
       <div className="h-4 w-80 rounded bg-surface-container" />
       <div className="h-96 rounded-xl bg-surface-container-low" />

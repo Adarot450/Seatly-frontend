@@ -23,7 +23,7 @@ function HomeHero({ onSearch, featuredEvent, isFeaturedLoading }) {
   }
 
   return (
-    <section className="relative isolate overflow-hidden bg-night text-blush">
+    <section className="theme-fixed relative isolate overflow-hidden bg-night text-blush">
       <img
         key={background}
         src={background}
@@ -40,7 +40,7 @@ function HomeHero({ onSearch, featuredEvent, isFeaturedLoading }) {
       <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-end gap-8 px-4 py-12 sm:px-6 lg:min-h-[580px] lg:grid-cols-12 lg:py-[72px]">
         <div className="flex flex-col gap-6 lg:col-span-7">
           <div className="flex flex-col gap-4">
-            <span className="inline-flex items-center gap-2 self-start rounded-full bg-vermilion px-3 py-1 text-xs leading-4 font-semibold tracking-wider text-white uppercase">
+            <span className="inline-flex items-center gap-2 self-start rounded-full bg-vermilion px-3 py-1 text-xs leading-4 font-semibold tracking-wider text-on-accent uppercase">
               <Icon name="confirmation_number" className="text-[16px]" />
               Egypt Live Events &amp; Box Office
             </span>
@@ -56,7 +56,7 @@ function HomeHero({ onSearch, featuredEvent, isFeaturedLoading }) {
           <form
             role="search"
             onSubmit={handleSubmit}
-            className="grid grid-cols-1 items-center gap-2 rounded-xl border border-outline-variant bg-white p-2 text-espresso shadow-lg md:grid-cols-12"
+            className="grid grid-cols-1 items-center gap-2 rounded-xl border border-outline-variant bg-surface p-2 text-espresso shadow-lg md:grid-cols-12"
           >
             <label className="relative flex items-center md:col-span-5">
               <span className="sr-only">Search events or venues</span>
@@ -86,7 +86,7 @@ function HomeHero({ onSearch, featuredEvent, isFeaturedLoading }) {
             </label>
             <button
               type="submit"
-              className="min-h-11 w-full rounded-lg bg-vermilion px-4 text-sm font-semibold tracking-[0.01em] whitespace-nowrap text-white transition-colors duration-[120ms] ease-out hover:bg-brand-red focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:ring-offset-2 focus-visible:outline-none md:col-span-3"
+              className="min-h-11 w-full rounded-lg bg-vermilion px-4 text-sm font-semibold tracking-[0.01em] whitespace-nowrap text-on-accent transition-colors duration-[120ms] ease-out hover:bg-brand-red focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:ring-offset-2 focus-visible:outline-none md:col-span-3"
             >
               Explore Events
             </button>

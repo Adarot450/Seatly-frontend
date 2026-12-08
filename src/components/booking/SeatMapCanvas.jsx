@@ -11,7 +11,7 @@ const chairTone = {
   selected: {
     frame: 'fill-espresso',
     cushion: 'fill-vermilion stroke-vermilion',
-    text: 'fill-white',
+    text: 'fill-on-accent',
   },
   booked: {
     frame: 'fill-outline-variant/70',
@@ -59,7 +59,7 @@ export function Chair({ size, state, number, rotation = 0 }) {
           strokeWidth={s * 0.09}
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="fill-none stroke-white"
+          className="fill-none stroke-on-accent"
         />
       )}
       {state === 'booked' && (
@@ -167,7 +167,7 @@ function Venue({ venue, beamId }) {
   return (
     <g aria-hidden="true">
       <path d={venue.path} className="fill-vermilion" />
-      <text y={venue.labelY} textAnchor="middle" dominantBaseline="central" className="fill-white font-sans text-[16px] font-semibold">
+      <text y={venue.labelY} textAnchor="middle" dominantBaseline="central" className="fill-on-accent font-sans text-[16px] font-semibold">
         {venue.label}
       </text>
     </g>

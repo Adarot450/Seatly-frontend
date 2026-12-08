@@ -1,9 +1,10 @@
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router'
-import seatlyLogo from '../../assets/seatly-logo-dark.png'
 import { useAuth } from '../../hooks/useAuth.js'
 import Avatar from '../ui/Avatar.jsx'
 import Button from '../ui/Button.jsx'
 import Icon from '../ui/Icon.jsx'
+import Logo from '../ui/Logo.jsx'
+import ThemeToggle from '../ui/ThemeToggle.jsx'
 
 const CURRENT_YEAR = new Date().getFullYear()
 
@@ -23,10 +24,10 @@ function SiteHeader() {
   const links = isAuthenticated ? [...navLinks, ...(isAdmin ? adminLinks : accountLinks)] : navLinks
 
   return (
-    <header className="sticky top-0 z-30 border-b border-outline-variant bg-white">
+    <header className="sticky top-0 z-30 border-b border-outline-variant bg-surface">
       <div className="mx-auto flex h-[72px] max-w-[1280px] items-center justify-between gap-6 px-4 sm:px-6 md:grid md:grid-cols-[1fr_auto_1fr]">
         <Link to="/" aria-label="Seatly home" className="shrink-0 justify-self-start rounded focus-visible:ring-2 focus-visible:ring-vermilion focus-visible:outline-none">
-          <img src={seatlyLogo} alt="Seatly" className="h-8 w-auto sm:h-9" />
+          <Logo className="h-8 sm:h-9" />
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
@@ -47,6 +48,7 @@ function SiteHeader() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2 justify-self-end">
+          <ThemeToggle />
           {isAuthenticated ? (
             <>
               <NavLink
@@ -86,10 +88,10 @@ function SiteHeader() {
 
 function SiteFooter() {
   return (
-    <footer className="border-t border-outline-variant bg-white py-8">
+    <footer className="border-t border-outline-variant bg-surface py-8">
       <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-4 px-4 sm:px-6">
         <div className="flex items-center gap-4">
-          <img src={seatlyLogo} alt="Seatly" className="h-8 w-auto" />
+          <Logo className="h-8" />
           <span className="text-xs tracking-[0.01em] text-muted">Egypt Event Ticketing &amp; Admission</span>
         </div>
         <p className="text-xs tracking-[0.01em] text-muted">© {CURRENT_YEAR} Seatly</p>

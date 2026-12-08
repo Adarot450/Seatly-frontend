@@ -28,7 +28,7 @@ function AdminEventsFilterBar({ filters, isFiltered, onApply, onClear }) {
       role="search"
       aria-label="Filter events"
       onSubmit={handleSubmit}
-      className="grid grid-cols-1 items-end gap-4 rounded-xl border border-outline-variant bg-white p-4 md:grid-cols-2 lg:grid-cols-12"
+      className="grid grid-cols-1 items-end gap-4 rounded-xl border border-outline-variant bg-surface p-4 md:grid-cols-2 lg:grid-cols-12"
     >
       <label className="flex flex-col gap-1 md:col-span-2 lg:col-span-4">
         <span className={labelText}>Search title or venue</span>

@@ -43,7 +43,7 @@ function ScanResult({ result }) {
         </div>
       </div>
       {booking && (
-        <dl className="grid grid-cols-1 gap-3 rounded-lg bg-white p-4 text-espresso sm:grid-cols-2">
+        <dl className="grid grid-cols-1 gap-3 rounded-lg bg-surface p-4 text-espresso sm:grid-cols-2">
           <div className="sm:col-span-2">
             <dt className="text-xs text-muted">Event</dt>
             <dd className="font-semibold">{booking.eventTitle}</dd>
@@ -111,7 +111,7 @@ function AdminScanPage() {
       <AdminPageHeader title="Scan tickets" description="Check a ticket at the door by scanning its QR code or typing its ticket number." />
 
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
-        <section aria-label="Scanner" className="flex flex-col gap-5 rounded-xl border border-outline-variant bg-white p-6">
+        <section aria-label="Scanner" className="flex flex-col gap-5 rounded-xl border border-outline-variant bg-surface p-6">
           {isCameraOn ? (
             <Scanner
               onScan={(codes) => codes[0] && checkTicket(codes[0].rawValue)}

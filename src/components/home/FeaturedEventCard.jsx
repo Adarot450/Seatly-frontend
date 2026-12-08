@@ -57,7 +57,7 @@ function FeaturedEventCard({ event, isLoading }) {
         </p>
         <Link
           to={`/events/${event.eventId}`}
-          className="inline-flex min-h-11 items-center gap-1 rounded-lg bg-vermilion px-5 text-sm font-semibold tracking-[0.01em] whitespace-nowrap text-white transition-colors duration-[120ms] ease-out hover:bg-brand-red focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-night focus-visible:outline-none"
+          className="inline-flex min-h-11 items-center gap-1 rounded-lg bg-vermilion px-5 text-sm font-semibold tracking-[0.01em] whitespace-nowrap text-on-accent transition-colors duration-[120ms] ease-out hover:bg-brand-red focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-night focus-visible:outline-none"
         >
           Book Seats
           <Icon name="arrow_forward" className="text-[18px]" />

@@ -31,7 +31,7 @@ function CategoryTicketsChart({ bookings, isLoading, error, onRetry, className }
           <CartesianGrid horizontal={false} stroke={CHART_COLORS.grid} />
           <XAxis type="number" allowDecimals={false} tick={AXIS_TICK} tickLine={false} axisLine={false} />
           <YAxis type="category" dataKey="category" tick={AXIS_TICK} tickLine={false} axisLine={false} width={92} />
-          <Tooltip cursor={{ fill: '#fff0ee' }} content={<ChartTooltip formatValue={tickets} />} />
+          <Tooltip cursor={{ fill: CHART_COLORS.cursor }} content={<ChartTooltip formatValue={tickets} />} />
           <Bar dataKey="tickets" fill={CHART_COLORS.second} radius={[0, 4, 4, 0]} barSize={18} animationDuration={700} {...animation}>
             <LabelList dataKey="tickets" position="right" fontSize={12} fill={CHART_COLORS.axis} />
           </Bar>

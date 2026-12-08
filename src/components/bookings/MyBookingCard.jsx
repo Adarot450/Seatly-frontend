@@ -21,7 +21,7 @@ function MyBookingCard({ booking, isPast, onCancel }) {
   return (
     <article
       aria-labelledby={titleId}
-      className="flex flex-col justify-between gap-6 rounded-xl border border-outline-variant bg-white p-6 md:flex-row md:items-center"
+      className="flex flex-col justify-between gap-6 rounded-xl border border-outline-variant bg-surface p-6 md:flex-row md:items-center"
     >
       <div className="flex min-w-0 items-center gap-4">
         <EventImage src={booking.eventImageUrl} alt={booking.eventTitle} className="h-24 w-20 shrink-0 rounded-lg" />
@@ -60,7 +60,7 @@ function MyBookingCard({ booking, isPast, onCancel }) {
 
 export function MyBookingCardSkeleton() {
   return (
-    <div aria-hidden="true" className="flex animate-pulse items-center gap-4 rounded-xl border border-outline-variant bg-white p-6">
+    <div aria-hidden="true" className="flex animate-pulse items-center gap-4 rounded-xl border border-outline-variant bg-surface p-6">
       <div className="h-24 w-20 shrink-0 rounded-lg bg-surface-container" />
       <div className="flex flex-1 flex-col gap-2">
         <div className="h-4 w-48 rounded bg-surface-container" />

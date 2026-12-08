@@ -39,7 +39,7 @@ function OccupancyChart({ events, overallRate, className }) {
           <XAxis type="number" tickFormatter={formatRate} tick={AXIS_TICK} tickLine={false} axisLine={false} />
           <YAxis type="category" dataKey="title" tickFormatter={(title) => shorten(title, isNarrow ? 14 : 26)} tick={AXIS_TICK} tickLine={false} axisLine={false} width={isNarrow ? 104 : 190} />
           <Tooltip
-            cursor={{ fill: '#fff0ee' }}
+            cursor={{ fill: CHART_COLORS.cursor }}
             content={
               <ChartTooltip
                 formatLabel={(title) => title}
