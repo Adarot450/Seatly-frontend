@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react'
 import { Link, Navigate, useParams, useSearchParams } from 'react-router'
 import concertPhoto from '../assets/concert-shkoon-cairo.jpg'
-import CategoryMosaic from '../components/home/CategoryMosaic.jsx'
 import EventResults from '../components/events/EventResults.jsx'
 import Reveal from '../components/motion/Reveal.jsx'
 import Button from '../components/ui/Button.jsx'
@@ -23,7 +22,7 @@ const idleChip = 'border-outline-variant bg-surface text-espresso hover:bg-surfa
 function CategoryChips({ current }) {
   return (
     <nav aria-label="Categories" className="-mx-4 flex gap-2 overflow-x-auto px-4 py-1 sm:mx-0 sm:flex-wrap sm:px-0">
-      <Link to="/categories" className={`${chip} ${idleChip}`}>
+      <Link to="/#categories" className={`${chip} ${idleChip}`}>
         All
       </Link>
       {categories.map(({ value, icon }) => (
@@ -104,20 +103,13 @@ function CategoryEvents({ category }) {
   )
 }
 
-function CategoryIndex() {
-  const [today] = useState(() => toDateParam(new Date()))
-  const { data } = useEvents({ startDate: today, pageNumber: 1, pageSize: 50 })
-  return <CategoryMosaic events={data?.items ?? []} title="What are you in the mood for?" heading="h1" />
-}
-
 function CategoriesPage() {
   const { category: slug } = useParams()
   const category = normalizeCategory(slug)
 
-  if (slug && !category) return <Navigate to="/categories" replace />
-  if (category) return <CategoryEvents key={category} category={category} />
-
-  return <CategoryIndex />
+  // The category list lives on the home page, so /categories and unknown names go there.
+  if (!category) return <Navigate to="/#categories" replace />
+  return <CategoryEvents key={category} category={category} />
 }
 
 export default CategoriesPage

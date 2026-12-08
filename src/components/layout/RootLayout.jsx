@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { MotionConfig, motion, useMotionValueEvent, useScroll } from 'motion/react'
-import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router'
+import { Link, Outlet, ScrollRestoration, useLocation } from 'react-router'
 import { useAuth } from '../../hooks/useAuth.js'
 import CommandMenu from '../search/CommandMenu.jsx'
 import Button from '../ui/Button.jsx'
@@ -13,10 +13,17 @@ import SiteFooter from './SiteFooter.jsx'
 const navLinks = [
   { label: 'Discover', to: '/', end: true, icon: 'search' },
   { label: 'Events', to: '/events', icon: 'event' },
-  { label: 'Categories', to: '/categories', icon: 'festival' },
+  { label: 'Categories', to: '/#categories', icon: 'festival' },
   { label: 'About', to: '/about', icon: 'info', wide: true },
   { label: 'Help', to: '/help', icon: 'verified_user', wide: true },
 ]
+
+// Categories is a section of the home page, so it and Discover are told apart by the hash.
+function isCurrent(to, { pathname, hash }) {
+  if (to === '/') return pathname === '/' && hash !== '#categories'
+  if (to === '/#categories') return pathname.startsWith('/categories') || (pathname === '/' && hash === '#categories')
+  return pathname.startsWith(to)
+}
 
 function SiteHeader() {
   const { isAuthenticated } = useAuth()
@@ -38,27 +45,24 @@ function SiteHeader() {
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
-          {navLinks.map(({ label, to, end, wide }) => (
-            <NavLink
-              key={label}
-              to={to}
-              end={end}
-              className={({ isActive }) =>
-                `${wide ? 'max-lg:hidden ' : ''}relative py-1.5 text-sm font-semibold tracking-[0.01em] transition-colors duration-[120ms] ${
+          {navLinks.map(({ label, to, wide }) => {
+            const isActive = isCurrent(to, location)
+            return (
+              <Link
+                key={label}
+                to={to}
+                aria-current={isActive ? 'page' : undefined}
+                className={`${wide ? 'max-lg:hidden ' : ''}relative py-1.5 text-sm font-semibold tracking-[0.01em] transition-colors duration-[120ms] ${
                   isActive
                     ? 'text-vermilion'
                     : 'text-muted after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-outline-variant hover:text-espresso hover:after:scale-x-100 motion-safe:after:transition-transform'
-                }`
-              }
-            >
-              {({ isActive }) => (
-                <>
-                  {label}
-                  {isActive && <motion.span layoutId="nav-underline" className="absolute inset-x-0 bottom-0 h-0.5 bg-vermilion" />}
-                </>
-              )}
-            </NavLink>
-          ))}
+                }`}
+              >
+                {label}
+                {isActive && <motion.span layoutId="nav-underline" className="absolute inset-x-0 bottom-0 h-0.5 bg-vermilion" />}
+              </Link>
+            )
+          })}
         </nav>
 
         <div className="flex shrink-0 items-center gap-1.5 justify-self-end sm:gap-2">

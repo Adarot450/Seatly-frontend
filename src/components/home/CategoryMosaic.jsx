@@ -1,4 +1,5 @@
-import { Link } from 'react-router'
+import { useEffect, useRef } from 'react'
+import { Link, useLocation } from 'react-router'
 import { categories, categoryPath } from '../../lib/categories.js'
 import Reveal from '../motion/Reveal.jsx'
 import Icon from '../ui/Icon.jsx'
@@ -7,7 +8,18 @@ import Icon from '../ui/Icon.jsx'
 const spans = ['col-span-2 row-span-2', '', '', 'col-span-2', '', '', '', '']
 
 // Busiest categories take the big tiles; each shows a real photo from one of its events.
-function CategoryMosaic({ events, title = 'Pick your scene', heading: Heading = 'h2' }) {
+function CategoryMosaic({ events }) {
+  const section = useRef(null)
+  const { hash, key } = useLocation()
+  const ready = events.length > 0
+
+  // The navbar links here. Sections above grow once events arrive, so scroll again when they do.
+  useEffect(() => {
+    if (hash !== '#categories') return
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    section.current.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' })
+  }, [ready, hash, key])
+
   const tiles = categories
     .map((category) => {
       const own = events.filter((e) => e.category === category.value)
@@ -16,11 +28,11 @@ function CategoryMosaic({ events, title = 'Pick your scene', heading: Heading = 
     .sort((a, b) => b.count - a.count)
 
   return (
-    <section aria-labelledby="categories-heading" className="mx-auto max-w-[1280px] px-4 py-16 sm:px-6 lg:py-24">
+    <section id="categories" ref={section} aria-labelledby="categories-heading" className="scroll-mt-14 mx-auto max-w-[1280px] px-4 py-16 sm:px-6 lg:py-24">
       <Reveal>
-        <Heading id="categories-heading" className="mb-8 text-4xl leading-none font-extrabold tracking-[-0.02em] lg:text-6xl">
-          {title}
-        </Heading>
+        <h2 id="categories-heading" className="mb-8 text-4xl leading-none font-extrabold tracking-[-0.02em] lg:text-6xl">
+          Pick your scene
+        </h2>
       </Reveal>
       <ul className="grid auto-rows-[9.5rem] grid-cols-2 gap-4 lg:auto-rows-[12rem] lg:grid-cols-4">
         {tiles.map(({ value, icon, count, image }, i) => (
