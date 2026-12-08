@@ -1,4 +1,6 @@
 import { trendingEvents } from '../../lib/homeEvents.js'
+import Reveal from '../motion/Reveal.jsx'
+import Tilt from '../motion/Tilt.jsx'
 import Button from '../ui/Button.jsx'
 import Icon from '../ui/Icon.jsx'
 import StatusPanel from '../ui/StatusPanel.jsx'
@@ -39,10 +41,12 @@ function TrendingEvents({ events, error, isLoading, onRetry }) {
   } else {
     content = (
       <ul className={grid}>
-        {trending.map((event) => (
-          <li key={event.eventId}>
-            <EventCard event={event} />
-          </li>
+        {trending.map((event, i) => (
+          <Reveal as="li" key={event.eventId} delay={(i % 3) * 0.1}>
+            <Tilt className="h-full rounded-xl shadow-black/20 transition-shadow duration-300 hover:shadow-2xl">
+              <EventCard event={event} />
+            </Tilt>
+          </Reveal>
         ))}
       </ul>
     )
@@ -50,9 +54,9 @@ function TrendingEvents({ events, error, isLoading, onRetry }) {
 
   return (
     <section aria-labelledby="trending-heading">
-      <div className="mx-auto max-w-[1280px] px-4 py-12 sm:px-6">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-          <h2 id="trending-heading" className="text-2xl leading-[30px] font-bold tracking-[-0.01em] lg:text-4xl lg:leading-[42px] lg:tracking-[-0.015em]">
+      <div className="mx-auto max-w-[1280px] px-4 py-16 sm:px-6 lg:py-24">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+          <h2 id="trending-heading" className="text-4xl leading-none font-extrabold tracking-[-0.02em] lg:text-6xl">
             Trending now
           </h2>
           <Button to="/events">

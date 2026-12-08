@@ -1,7 +1,9 @@
 import { useState } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
 import { Link } from 'react-router'
 import { formatDateStamp, formatEventTime, formatPrice, toDateParam } from '../../lib/format.js'
 import { weekendDays } from '../../lib/homeEvents.js'
+import EventImage from './EventImage.jsx'
 
 const FALLBACK_COUNT = 4
 
@@ -11,7 +13,7 @@ function WeekendTicket({ event }) {
   return (
     <Link
       to={`/events/${event.eventId}`}
-      className="flex h-full overflow-hidden rounded-xl border border-outline-variant bg-surface transition-colors duration-[120ms] ease-out hover:border-vermilion focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none"
+      className="flex h-full overflow-hidden rounded-xl border border-outline-variant bg-surface shadow-black/10 transition duration-300 ease-out hover:border-vermilion hover:shadow-xl motion-safe:hover:-translate-y-1.5 focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none"
     >
       <time
         dateTime={event.eventDate}
@@ -21,13 +23,14 @@ function WeekendTicket({ event }) {
         <span className="font-headline text-3xl leading-none font-bold text-espresso">{stamp.day}</span>
         {stamp.month}
       </time>
-      <div className="min-w-0 flex-1 p-3">
+      <div className="min-w-0 flex-1 p-4">
         <h3 className="line-clamp-2 font-sans text-base leading-5 font-semibold">{event.title}</h3>
         <p className="mt-1 truncate text-xs text-muted">{event.location}</p>
         <p className="text-xs">
           {formatEventTime(event.eventDate)} · from {formatPrice(event.ticketPrice)}
         </p>
       </div>
+      <EventImage src={event.imageUrl} alt="" className="w-24 shrink-0 max-lg:hidden" />
     </Link>
   )
 }
@@ -48,10 +51,10 @@ function WeekendStrip({ events }) {
 
   return (
     <section aria-labelledby="weekend-heading" className="border-b border-outline-variant bg-surface-container-low">
-      <div className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6">
+      <div className="mx-auto max-w-[1280px] px-4 py-14 sm:px-6">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 id="weekend-heading" className="text-[28px] leading-[34px] font-semibold tracking-[-0.01em]">
+            <h2 id="weekend-heading" className="text-4xl leading-none font-extrabold tracking-[-0.02em] lg:text-5xl">
               Happening this weekend
             </h2>
             <p className="text-sm text-muted">
@@ -76,12 +79,23 @@ function WeekendStrip({ events }) {
             })}
           </div>
         </div>
-        <ul className="-mx-4 flex snap-x scroll-px-4 gap-4 overflow-x-auto px-4 py-1 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4">
-          {shown.map((event) => (
-            <li key={event.eventId} className="w-72 shrink-0 snap-start sm:w-auto">
-              <WeekendTicket event={event} />
-            </li>
-          ))}
+        <ul className="-mx-4 flex snap-x scroll-px-4 gap-4 overflow-x-auto px-4 py-1 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-3">
+          <AnimatePresence mode="popLayout">
+            {shown.map((event, i) => (
+              <motion.li
+                key={event.eventId}
+                layout
+                initial={{ opacity: 0, x: 40 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                exit={{ opacity: 0, scale: 0.9 }}
+                transition={{ type: 'spring', stiffness: 140, damping: 20, delay: i * 0.07 }}
+                className="w-80 shrink-0 snap-start sm:w-auto"
+              >
+                <WeekendTicket event={event} />
+              </motion.li>
+            ))}
+          </AnimatePresence>
         </ul>
       </div>
     </section>

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { getEvent, getEvents } from '../api/events.js'
 import { toDateParam } from '../lib/format.js'
 
-const PAGE_SIZE = 24
+const PAGE_SIZE = 50
 
 // The list endpoint has no hall size, so each event's details supply totalSeats for the fill bars.
 async function loadUpcoming(signal) {

@@ -15,7 +15,13 @@ function EventCard({ event }) {
       className="group flex h-full flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface transition-colors duration-[120ms] ease-out hover:border-vermilion focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none"
     >
       <div className="relative">
-        <EventImage src={event.imageUrl} alt={event.title} className="h-48 w-full" />
+        <div className="h-48 overflow-hidden">
+          <EventImage
+            src={event.imageUrl}
+            alt={event.title}
+            className="size-full motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-110"
+          />
+        </div>
         {stamp && (
           <span aria-hidden="true" className="absolute top-3 right-3 flex rotate-3 flex-col items-center rounded-lg border border-outline-variant bg-surface px-3 py-1 shadow-lg">
             <span className="font-headline text-2xl leading-6 font-bold">{stamp.day}</span>
