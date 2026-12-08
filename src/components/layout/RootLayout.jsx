@@ -63,7 +63,7 @@ function SiteHeader() {
 
         <div className="flex shrink-0 items-center gap-1.5 justify-self-end sm:gap-2">
           <CommandMenu />
-          <ThemeToggle className="rounded-lg!" />
+          <ThemeToggle />
           {!isAuthenticated && (
             <>
               <Button size="sm" to="/login" state={{ from: location.pathname + location.search }}>

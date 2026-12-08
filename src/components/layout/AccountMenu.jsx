@@ -31,7 +31,7 @@ function AccountMenu({ navLinks }) {
     <Menu.Root modal={false}>
       <Menu.Trigger
         aria-label={isAuthenticated ? 'Account menu' : 'Menu'}
-        className={`group inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border border-outline-variant text-sm font-semibold transition-colors hover:border-vermilion focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none data-[state=open]:border-vermilion ${isAuthenticated ? 'p-0.5 sm:pr-2' : 'size-10 justify-center md:hidden'}`}
+        className={`group inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border border-outline-variant text-sm font-semibold bg-surface transition-colors hover:bg-surface-container-low focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none data-[state=open]:border-vermilion ${isAuthenticated ? 'p-0.5 sm:pr-2' : 'size-10 justify-center md:hidden'}`}
       >
         {isAuthenticated ? (
           <>

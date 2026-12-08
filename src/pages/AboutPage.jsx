@@ -1,6 +1,12 @@
 import { Link } from 'react-router'
-import InfoPage, { InfoSection } from '../components/layout/InfoPage.jsx'
+import concertPhoto from '../assets/concert-shkoon-cairo.jpg'
+import StatsRow from '../components/home/StatsRow.jsx'
+import { InfoSection } from '../components/layout/InfoPage.jsx'
+import Reveal from '../components/motion/Reveal.jsx'
+import Avatar from '../components/ui/Avatar.jsx'
+import Button from '../components/ui/Button.jsx'
 import Icon from '../components/ui/Icon.jsx'
+import { useHomeEvents } from '../hooks/useHomeEvents.js'
 
 const steps = [
   { icon: 'search', title: 'Choose a show', text: 'Browse or search what is coming up.', to: '/events' },
@@ -8,12 +14,11 @@ const steps = [
   { icon: 'qr_code_2', title: 'Scan and walk in', text: 'Your QR ticket waits in My Bookings.', to: '/bookings' },
 ]
 
-// Names as they appear in the project's commit history.
 const team = [
   ['Abdulrahman Sorour', 'Frontend'],
-  ['Adarot450', 'Frontend'],
+  ['Adam Ramy', 'Frontend'],
   ['Yassin Amr', 'Backend'],
-  ['nejar-mahmoud', 'Backend'],
+  ['Nejar Mahmoud', 'Backend'],
 ]
 
 const tech = [
@@ -21,17 +26,69 @@ const tech = [
   ['Backend', ['ASP.NET Core', 'Entity Framework Core', 'PostgreSQL', 'JWT sign-in', 'BCrypt']],
 ]
 
+const features = [
+  { icon: 'event_seat', title: 'The real hall plan', text: 'See every row and take the exact seats you want.' },
+  { icon: 'qr_code_2', title: 'QR tickets', text: 'Save, print or show your ticket straight from your phone.' },
+  { icon: 'replay', title: 'Easy cancelling', text: 'Plans change. Cancel any time before the event starts.' },
+  { icon: 'dashboard', title: 'Tools for organisers', text: 'Manage events, follow bookings and scan tickets at the door.' },
+]
+
 const card = 'rounded-xl border border-outline-variant bg-surface p-5'
 
 function AboutPage() {
+  const { events } = useHomeEvents()
+
   return (
-    <InfoPage eyebrow="About Seatly" title="Built so you get the exact seat" lead="A third-year web development project: event ticketing for Egypt, from the poster to the door.">
+    <>
+      <header className="theme-fixed relative isolate overflow-hidden bg-night text-blush">
+        <img src={concertPhoto} alt="" className="absolute inset-0 -z-20 size-full object-cover opacity-40" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-night via-night/80 to-transparent" />
+        <Reveal className="mx-auto max-w-4xl px-4 py-20 sm:px-6 lg:py-28">
+          <p className="flex items-center gap-3 text-xs font-bold tracking-[0.2em] uppercase">
+            <span aria-hidden="true" className="h-0.5 w-8 bg-brand-red" />
+            About Seatly
+          </p>
+          <h1 className="mt-4 max-w-2xl text-4xl leading-none font-extrabold tracking-[-0.02em] text-balance text-white lg:text-6xl">
+            Built so you get the exact seat
+          </h1>
+          <p className="mt-5 max-w-xl text-lg text-blush/85">
+            A third-year web development project: event ticketing for Egypt, from the poster to the door.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button to="/events" variant="primary">
+              Browse events
+              <Icon name="arrow_forward" className="text-[18px]" />
+            </Button>
+            <Button to="/help">How booking works</Button>
+          </div>
+        </Reveal>
+      </header>
+
+      <StatsRow events={events ?? []} />
+
+      <div className="mx-auto flex max-w-4xl flex-col gap-14 px-4 py-14 sm:px-6 lg:py-20">
       <InfoSection title="The story">
         <p className="text-muted">
           Buying a ticket should not mean hoping for a good spot. Seatly shows the real plan of the hall, lets you choose
           your seats and hands you a QR ticket that staff can scan at the entrance. Organisers get a dashboard to manage
           events and follow bookings.
         </p>
+      </InfoSection>
+
+      <InfoSection title="What you get">
+        <ul className="grid gap-4 sm:grid-cols-2">
+          {features.map(({ icon, title, text }) => (
+            <li key={title} className={`${card} flex gap-4`}>
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-surface-container text-vermilion">
+                <Icon name={icon} className="text-[22px]" />
+              </span>
+              <span>
+                <span className="block font-semibold">{title}</span>
+                <span className="block text-sm text-muted">{text}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
       </InfoSection>
 
       <InfoSection title="How it works">
@@ -54,9 +111,12 @@ function AboutPage() {
       <InfoSection title="The team">
         <ul className="grid gap-4 sm:grid-cols-2">
           {team.map(([name, role]) => (
-            <li key={name} className={card}>
-              <p className="font-semibold">{name}</p>
-              <p className="text-sm text-muted">{role}</p>
+            <li key={name} className={`${card} flex items-center gap-4`}>
+              <Avatar name={name} size="lg" className="size-14! text-xl!" />
+              <div>
+                <p className="font-semibold">{name}</p>
+                <p className="text-sm text-muted">{role}</p>
+              </div>
             </li>
           ))}
         </ul>
@@ -74,7 +134,8 @@ function AboutPage() {
           </div>
         ))}
       </InfoSection>
-    </InfoPage>
+      </div>
+    </>
   )
 }
 
