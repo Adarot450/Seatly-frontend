@@ -110,7 +110,7 @@ function UpcomingReservation({ booking, error, isLoading, onRetry }) {
     )
   } else if (isLoading) {
     content = (
-      <div aria-hidden="true" className="flex animate-pulse items-center gap-4 rounded-xl border border-outline-variant p-4">
+      <div aria-hidden="true" className="flex skeleton items-center gap-4 rounded-xl border border-outline-variant p-4">
         <div className="h-24 w-20 shrink-0 rounded-lg bg-surface-container" />
         <div className="flex flex-1 flex-col gap-2">
           <div className="h-3 w-20 rounded bg-surface-container" />

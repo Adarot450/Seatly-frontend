@@ -143,7 +143,7 @@ function Ticket({ booking, state, holderName, ref }) {
 
 export function TicketSkeleton() {
   return (
-    <div aria-hidden="true" className="flex animate-pulse flex-col overflow-hidden rounded-2xl bg-white md:flex-row">
+    <div aria-hidden="true" className="flex skeleton flex-col overflow-hidden rounded-2xl bg-white md:flex-row">
       <div className="flex flex-1 flex-col gap-4">
         <div className="h-24 bg-surface-container" />
         <div className="flex flex-col gap-3 p-8">

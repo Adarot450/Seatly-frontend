@@ -29,7 +29,7 @@ function DataTable({ caption, columns, rows }) {
 function ChartCard({ id, title, description, actions, isLoading, error, onRetry, empty, table, className = '', children }) {
   let body
   if (isLoading) {
-    body = <div aria-hidden="true" className="h-64 animate-pulse rounded-lg bg-surface-container-low" />
+    body = <div aria-hidden="true" className="h-64 skeleton rounded-lg bg-surface-container-low" />
   } else if (error) {
     body = (
       <div role="alert" className="flex flex-col items-start gap-3 rounded-lg bg-error-container p-4 text-sm text-on-error-container">

@@ -90,7 +90,7 @@ function EventDetails({ event }) {
 
 function EventDetailsSkeleton() {
   return (
-    <div aria-hidden="true" className="flex animate-pulse flex-col gap-8">
+    <div aria-hidden="true" className="flex skeleton flex-col gap-8">
       <div className="h-[240px] w-full rounded-xl bg-surface-container sm:h-[360px]" />
       <div className="flex flex-col gap-3">
         <div className="h-5 w-24 rounded-full bg-surface-container" />

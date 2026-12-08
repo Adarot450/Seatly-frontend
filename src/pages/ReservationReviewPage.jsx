@@ -67,7 +67,7 @@ function ReservationReviewPage() {
       <BookingPageShell header={<BookingHeader backTo={seatMapUrl} backLabel="Edit Seats" title="Reservation Review" currentStep={2} />}>
         <div className={bookingGridClass}>
           <ReviewDetailsSkeleton />
-          <div aria-hidden="true" className="h-72 animate-pulse rounded-xl border border-outline-variant bg-white" />
+          <div aria-hidden="true" className="h-72 skeleton rounded-xl border border-outline-variant bg-white" />
         </div>
       </BookingPageShell>
     )

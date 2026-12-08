@@ -12,7 +12,7 @@ import { toFormValues } from '../../schemas/event.js'
 
 function FormSkeleton() {
   return (
-    <div aria-hidden="true" className="grid animate-pulse gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+    <div aria-hidden="true" className="grid skeleton gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
       <div className="flex flex-col gap-6">
         {[0, 1].map((section) => (
           <div key={section} className="flex flex-col gap-4 rounded-xl border border-outline-variant bg-white p-6">

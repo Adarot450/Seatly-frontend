@@ -9,7 +9,7 @@ export function DashboardSkeleton() {
           <StatCardSkeleton key={index} className={index === 0 || index === 5 ? 'sm:col-span-2' : ''} />
         ))}
       </div>
-      <div aria-hidden="true" className="h-80 animate-pulse rounded-xl border border-outline-variant bg-white" />
+      <div aria-hidden="true" className="h-80 skeleton rounded-xl border border-outline-variant bg-white" />
       <EventBreakdownSkeleton />
     </div>
   )

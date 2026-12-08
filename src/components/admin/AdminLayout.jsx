@@ -1,4 +1,4 @@
-import { Link, NavLink, Outlet, ScrollRestoration } from 'react-router'
+import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router'
 import seatlyLogo from '../../assets/seatly-logo-dark.png'
 import { useAuth } from '../../hooks/useAuth.js'
 import Avatar from '../ui/Avatar.jsx'
@@ -82,11 +82,12 @@ function AdminSidebar() {
 }
 
 function AdminLayout() {
+  const { pathname } = useLocation()
   return (
     <div className="flex min-h-screen flex-col lg:flex-row">
       <AdminSidebar />
       <main className="min-w-0 flex-1 px-4 py-8 sm:px-6 lg:px-10">
-        <div className="mx-auto max-w-[1200px]">
+        <div key={pathname} className="mx-auto max-w-[1200px] motion-safe:animate-page-enter">
           <Outlet />
         </div>
       </main>

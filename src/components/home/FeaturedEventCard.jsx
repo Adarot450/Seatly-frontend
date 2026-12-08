@@ -9,7 +9,7 @@ const panel = 'rounded-2xl border border-white/15 bg-night/60 p-4 shadow-2xl bac
 function FeaturedEventCard({ event, isLoading }) {
   if (isLoading) {
     return (
-      <div aria-hidden="true" className={`${panel} flex animate-pulse flex-col gap-3`}>
+      <div aria-hidden="true" className={`${panel} flex skeleton flex-col gap-3`}>
         <div className="h-4 w-24 rounded-full bg-white/15" />
         <div className="h-6 w-3/4 rounded bg-white/15" />
         <div className="h-4 w-1/2 rounded bg-white/10" />

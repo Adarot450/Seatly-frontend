@@ -22,7 +22,7 @@ function StatCard({ icon, label, value, format, hint, children, className = '', 
 
 export function StatCardSkeleton({ className = '' }) {
   return (
-    <div aria-hidden="true" className={`flex animate-pulse flex-col gap-3 rounded-xl border border-outline-variant bg-white p-5 ${className}`}>
+    <div aria-hidden="true" className={`flex skeleton flex-col gap-3 rounded-xl border border-outline-variant bg-white p-5 ${className}`}>
       <div className="h-3 w-24 rounded bg-surface-container" />
       <div className="h-8 w-32 rounded bg-surface-container" />
       <div className="h-3 w-20 rounded bg-surface-container-low" />

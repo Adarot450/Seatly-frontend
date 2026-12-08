@@ -93,7 +93,7 @@ function AdminEventsTable({ events, pendingId, onDeactivate, onReactivate }) {
 
 export function AdminTableSkeleton() {
   return (
-    <div aria-hidden="true" className="flex animate-pulse flex-col gap-4 rounded-xl border border-outline-variant bg-white p-4">
+    <div aria-hidden="true" className="flex skeleton flex-col gap-4 rounded-xl border border-outline-variant bg-white p-4">
       {[0, 1, 2, 3].map((row) => (
         <div key={row} className="flex items-center gap-4">
           <div className="h-12 w-16 shrink-0 rounded-lg bg-surface-container" />
