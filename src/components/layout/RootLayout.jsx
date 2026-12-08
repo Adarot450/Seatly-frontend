@@ -3,35 +3,24 @@ import { MotionConfig, motion, useMotionValueEvent, useScroll } from 'motion/rea
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router'
 import { useAuth } from '../../hooks/useAuth.js'
 import CommandMenu from '../search/CommandMenu.jsx'
-import Avatar from '../ui/Avatar.jsx'
 import Button from '../ui/Button.jsx'
-import Icon from '../ui/Icon.jsx'
 import Logo from '../ui/Logo.jsx'
 import ThemeToggle from '../ui/ThemeToggle.jsx'
+import AccountMenu from './AccountMenu.jsx'
 import SiteFooter from './SiteFooter.jsx'
 
+// Discovery only; account pages live in the avatar menu. `wide` links join the bar on large screens.
 const navLinks = [
-  { label: 'Discover', to: '/', end: true },
-  { label: 'Categories', to: '/categories' },
+  { label: 'Discover', to: '/', end: true, icon: 'search' },
+  { label: 'Events', to: '/events', icon: 'event' },
+  { label: 'Categories', to: '/categories', icon: 'festival' },
+  { label: 'About', to: '/about', icon: 'info', wide: true },
+  { label: 'Help', to: '/help', icon: 'verified_user', wide: true },
 ]
-
-// Shown on wide screens only; phones and tablets reach them from the footer.
-const infoLinks = [
-  { label: 'About', to: '/about', wide: true },
-  { label: 'Help', to: '/help', wide: true },
-]
-
-const accountLinks = [{ label: 'My Bookings', to: '/bookings' }]
-
-const adminLinks = [{ label: 'Admin', to: '/admin' }]
 
 function SiteHeader() {
-  const { isAuthenticated, user, logout } = useAuth()
+  const { isAuthenticated } = useAuth()
   const location = useLocation()
-  const isAdmin = user?.role === 'Admin'
-  const own = isAuthenticated ? (isAdmin ? adminLinks : accountLinks) : []
-  const links = [...navLinks, ...own, ...infoLinks]
-
   // Two thresholds, so the height change itself can't flip it back and forth.
   const { scrollY } = useScroll()
   const [compact, setCompact] = useState(false)
@@ -49,7 +38,7 @@ function SiteHeader() {
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
-          {links.map(({ label, to, end, wide }) => (
+          {navLinks.map(({ label, to, end, wide }) => (
             <NavLink
               key={label}
               to={to}
@@ -73,29 +62,7 @@ function SiteHeader() {
         <div className="flex shrink-0 items-center gap-1.5 justify-self-end sm:gap-2">
           <CommandMenu />
           <ThemeToggle />
-          {isAuthenticated ? (
-            <>
-              <NavLink
-                to="/profile"
-                aria-label="My Profile"
-                className={({ isActive }) =>
-                  `inline-flex items-center gap-2 rounded-full border-2 p-0.5 text-sm font-semibold transition-colors duration-[120ms] focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none sm:pr-3 ${
-                    isActive ? 'border-vermilion text-vermilion' : 'border-outline-variant text-espresso hover:border-vermilion'
-                  }`
-                }
-              >
-                <Avatar name={user.fullName} />
-                <span className="hidden max-w-[160px] truncate sm:inline">{user.fullName}</span>
-              </NavLink>
-              <Button size="sm" to={isAdmin ? '/admin' : '/bookings'} aria-label={isAdmin ? 'Admin' : 'My Bookings'} className="md:hidden">
-                <Icon name={isAdmin ? 'dashboard' : 'confirmation_number'} className="text-[18px]" />
-              </Button>
-              {/* Phones sign out from the profile page; the header has no room for it. */}
-              <Button size="sm" onClick={logout} className="max-sm:hidden">
-                Sign Out
-              </Button>
-            </>
-          ) : (
+          {!isAuthenticated && (
             <>
               <Button size="sm" to="/login" state={{ from: location.pathname + location.search }}>
                 Sign In
@@ -105,6 +72,7 @@ function SiteHeader() {
               </Button>
             </>
           )}
+          <AccountMenu navLinks={navLinks} />
         </div>
       </div>
     </header>
