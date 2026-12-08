@@ -14,6 +14,8 @@ const explore = [
   ['Categories', '/categories'],
   ['My bookings', '/bookings'],
   ['My profile', '/profile'],
+  ['About', '/about'],
+  ['Help & FAQ', '/help'],
 ]
 
 // Demo only: there is no mailing list behind it, and the confirmation says so.
@@ -84,7 +86,15 @@ function SiteFooter() {
         </nav>
         <Newsletter />
       </div>
-      <p className="border-t border-outline-variant py-5 text-center text-xs text-muted">© {CURRENT_YEAR} Seatly</p>
+      <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-outline-variant px-4 py-5 text-xs text-muted">
+        <p>© {CURRENT_YEAR} Seatly</p>
+        <Link to="/terms" className="hover:text-vermilion">
+          Terms
+        </Link>
+        <Link to="/privacy" className="hover:text-vermilion">
+          Privacy
+        </Link>
+      </div>
     </footer>
   )
 }

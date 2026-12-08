@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router'
 import { BookingPageShell, EventLoadError, bookingGridClass } from '../components/booking/BookingPageStates.jsx'
+import EventAbout from '../components/events/EventAbout.jsx'
 import EventTicketPanel, { EventTicketPanelSkeleton } from '../components/events/EventTicketPanel.jsx'
 import EventImage from '../components/home/EventImage.jsx'
 import Icon from '../components/ui/Icon.jsx'
 import { useEvent } from '../hooks/useEvent.js'
 import { categories } from '../lib/categories.js'
-import { formatEventDateLong } from '../lib/format.js'
+import { formatEventDateLong, formatPrice } from '../lib/format.js'
 import { hasEventStarted } from '../lib/seats.js'
 
 function BackButton({ className = '' }) {
@@ -42,7 +43,6 @@ function Fact({ icon, label, children }) {
 
 function EventDetails({ event }) {
   const categoryIcon = categories.find((category) => category.value === event.category)?.icon ?? 'confirmation_number'
-  const description = event.description?.trim()
 
   return (
     <article className="flex min-w-0 flex-col gap-8">
@@ -74,16 +74,20 @@ function EventDetails({ event }) {
             {event.totalRows} rows × {event.seatsPerRow} seats
           </span>
         </Fact>
+        <Fact icon="payments" label="Price per seat">
+          {formatPrice(event.ticketPrice)}
+        </Fact>
+        <Fact icon="confirmation_number" label="Seats left">
+          <span className="tabular-nums">
+            {event.availableSeats} of {event.totalSeats}
+          </span>
+        </Fact>
+        <Fact icon={categoryIcon} label="Category">
+          {event.category}
+        </Fact>
       </dl>
 
-      <section aria-labelledby="about-event" className="flex flex-col gap-2">
-        <h2 id="about-event" className="text-xl leading-7 font-semibold">
-          About this event
-        </h2>
-        <p className="text-base leading-6 whitespace-pre-line text-muted">
-          {description || 'The organiser hasn’t added a description yet.'}
-        </p>
-      </section>
+      <EventAbout event={event} />
     </article>
   )
 }

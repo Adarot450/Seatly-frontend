@@ -15,6 +15,12 @@ const navLinks = [
   { label: 'Categories', to: '/categories' },
 ]
 
+// Shown on wide screens only; phones and tablets reach them from the footer.
+const infoLinks = [
+  { label: 'About', to: '/about', wide: true },
+  { label: 'Help', to: '/help', wide: true },
+]
+
 const accountLinks = [{ label: 'My Bookings', to: '/bookings' }]
 
 const adminLinks = [{ label: 'Admin', to: '/admin' }]
@@ -23,7 +29,8 @@ function SiteHeader() {
   const { isAuthenticated, user, logout } = useAuth()
   const location = useLocation()
   const isAdmin = user?.role === 'Admin'
-  const links = isAuthenticated ? [...navLinks, ...(isAdmin ? adminLinks : accountLinks)] : navLinks
+  const own = isAuthenticated ? (isAdmin ? adminLinks : accountLinks) : []
+  const links = [...navLinks, ...own, ...infoLinks]
 
   // Two thresholds, so the height change itself can't flip it back and forth.
   const { scrollY } = useScroll()
@@ -42,13 +49,13 @@ function SiteHeader() {
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
-          {links.map(({ label, to, end }) => (
+          {links.map(({ label, to, end, wide }) => (
             <NavLink
               key={label}
               to={to}
               end={end}
               className={({ isActive }) =>
-                `relative py-1.5 text-sm font-semibold tracking-[0.01em] transition-colors duration-[120ms] ${
+                `${wide ? 'max-lg:hidden ' : ''}relative py-1.5 text-sm font-semibold tracking-[0.01em] transition-colors duration-[120ms] ${
                   isActive ? 'text-vermilion' : 'text-muted hover:text-espresso'
                 }`
               }

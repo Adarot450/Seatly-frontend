@@ -6,6 +6,9 @@ import AdminDashboardRoute from '../pages/admin/AdminDashboardRoute.jsx'
 import AdminEventFormPage from '../pages/admin/AdminEventFormPage.jsx'
 import AdminEventsPage from '../pages/admin/AdminEventsPage.jsx'
 import AdminScanPage from '../pages/admin/AdminScanPage.jsx'
+import AboutPage from '../pages/AboutPage.jsx'
+import HelpPage from '../pages/HelpPage.jsx'
+import { PrivacyPage, TermsPage } from '../pages/LegalPages.jsx'
 import BookingConfirmationPage from '../pages/BookingConfirmationPage.jsx'
 import CategoriesPage from '../pages/CategoriesPage.jsx'
 import RootLayout from '../components/layout/RootLayout.jsx'
@@ -54,6 +57,10 @@ export const router = createBrowserRouter([
       { path: 'events/:eventId', element: <EventDetailsPage /> },
       { path: 'categories', element: <CategoriesPage /> },
       { path: 'categories/:category', element: <CategoriesPage /> },
+      { path: 'about', element: <AboutPage /> },
+      { path: 'help', element: <HelpPage /> },
+      { path: 'terms', element: <TermsPage /> },
+      { path: 'privacy', element: <PrivacyPage /> },
       {
         element: <RequireAuth />,
         children: [
