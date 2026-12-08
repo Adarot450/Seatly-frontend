@@ -25,6 +25,18 @@
   --color-surface: #ffffff;
   --color-on-accent: #ffffff;
 
+  /* Home page "box office": warm paper stock and one ink per category. */
+  --color-paper: #f6efe3;
+  --color-cat-cinema: #7a3f8f;
+  --color-cat-concerts: #c4301c;
+  --color-cat-sports: #1f7a5a;
+  --color-cat-theatre: #9c6314;
+  --color-cat-conferences: #2c5fa8;
+  --color-cat-festivals: #b83a6b;
+  --color-cat-workshops: #5a6b2a;
+  --color-cat-exhibitions: #3d4a5c;
+
+  --font-display: "Barlow Condensed", "Afacad Flux", ui-sans-serif, system-ui, sans-serif;
   --font-headline: "Afacad Flux", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -81,6 +93,15 @@
     --color-on-error-container: #ffb8ae;
     --color-warning-container: #3e2b12;
     --color-on-warning-container: #f2c98e;
+    --color-paper: #1b1311;
+    --color-cat-cinema: #b27ac4;
+    --color-cat-concerts: #f06a50;
+    --color-cat-sports: #45b98c;
+    --color-cat-theatre: #e0a144;
+    --color-cat-conferences: #73a0e0;
+    --color-cat-festivals: #e2749e;
+    --color-cat-workshops: #9fb25a;
+    --color-cat-exhibitions: #93a2ba;
   }
 
   /*
@@ -108,6 +129,15 @@
     --color-error: #ba1a1a;
     --color-error-container: #ffdad6;
     --color-on-error-container: #93000a;
+    --color-paper: #f6efe3;
+    --color-cat-cinema: #7a3f8f;
+    --color-cat-concerts: #c4301c;
+    --color-cat-sports: #1f7a5a;
+    --color-cat-theatre: #9c6314;
+    --color-cat-conferences: #2c5fa8;
+    --color-cat-festivals: #b83a6b;
+    --color-cat-workshops: #5a6b2a;
+    --color-cat-exhibitions: #3d4a5c;
   }
 
   body {
