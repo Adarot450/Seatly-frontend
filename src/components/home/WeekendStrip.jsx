@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { formatDateStamp, formatEventTime, formatPrice, toDateParam } from '../../lib/format.js'
 import { weekendDays } from '../../lib/homeEvents.js'
 import EventImage from './EventImage.jsx'
@@ -38,6 +38,14 @@ function WeekendTicket({ event }) {
 // Thu to Sun in Cairo; when nothing is on, the strip says so and shows what comes next instead.
 function WeekendStrip({ events }) {
   const [selectedDay, setSelectedDay] = useState(null)
+  const section = useRef(null)
+  const { hash, key } = useLocation()
+  const ready = events.length > 0
+
+  // The navbar's "This weekend" link may arrive before the events do, so scroll once the strip exists.
+  useEffect(() => {
+    if (ready && hash === '#weekend') section.current.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  }, [ready, hash, key])
   const days = weekendDays()
   const dayOf = (event) => toDateParam(new Date(event.eventDate))
   const weekend = events.filter((event) => days.some((day) => day.key === dayOf(event)))
@@ -50,7 +58,7 @@ function WeekendStrip({ events }) {
   if (events.length === 0) return null
 
   return (
-    <section aria-labelledby="weekend-heading" className="border-b border-outline-variant bg-surface-container-low">
+    <section id="weekend" ref={section} aria-labelledby="weekend-heading" className="scroll-mt-18 border-b border-outline-variant bg-surface-container-low">
       <div className="mx-auto max-w-[1280px] px-4 py-14 sm:px-6">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
