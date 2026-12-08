@@ -11,17 +11,16 @@ function HomeHero({ onSearch, events, isLoading }) {
   }
 
   return (
-    <section className="overflow-hidden bg-paper">
+    <section className="border-b border-outline-variant bg-surface-container-low">
       <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-10 px-4 py-10 sm:px-6 lg:grid-cols-2 lg:py-16">
         <div className="flex flex-col gap-6">
-          <p className="flex items-center gap-3 font-mono text-xs font-bold tracking-[0.2em] text-vermilion uppercase">
-            <span className="h-0.5 w-7 bg-vermilion" aria-hidden="true" />
+          <span className="self-start rounded-full bg-vermilion px-3 py-1 text-xs leading-4 font-semibold tracking-wider text-on-accent uppercase">
             Egypt Live Events &amp; Box Office
-          </p>
-          <h1 className="font-display text-[68px] leading-[0.88] font-extrabold uppercase sm:text-[104px] xl:text-[132px]">
-            Your seat <span className="block">is <span className="text-vermilion">waiting.</span></span>
+          </span>
+          <h1 className="text-[32px] leading-[38px] font-bold tracking-[-0.02em] text-balance lg:text-[56px] lg:leading-[62px] lg:tracking-[-0.025em]">
+            Your seat is <span className="text-vermilion">waiting.</span>
           </h1>
-          <p className="max-w-md text-lg text-pretty text-muted">
+          <p className="max-w-md text-base text-pretty text-muted">
             Cinema premieres, Cairo Opera House concerts, stadium derbies. Pick the exact seat on the plan, get a QR
             ticket in seconds, pay no service fees.
           </p>
@@ -34,12 +33,12 @@ function HomeHero({ onSearch, events, isLoading }) {
                 name="search"
                 maxLength={100}
                 placeholder="Search events or venues..."
-                className="min-h-12 w-full rounded-lg border border-espresso bg-surface px-4 text-sm placeholder:text-muted focus:ring-2 focus:ring-vermilion/40 focus:outline-none"
+                className="min-h-11 w-full rounded-lg border border-outline-variant bg-surface px-4 text-sm placeholder:text-muted focus:ring-2 focus:ring-vermilion/40 focus:outline-none"
               />
             </label>
             <button
               type="submit"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-vermilion px-6 font-semibold whitespace-nowrap text-on-accent transition-colors hover:bg-brand-red focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:ring-offset-2 focus-visible:outline-none"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-vermilion px-6 text-sm font-semibold whitespace-nowrap text-on-accent transition-colors hover:bg-brand-red focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:ring-offset-2 focus-visible:outline-none"
             >
               Find a show
               <Icon name="arrow_forward" className="text-[18px]" />
@@ -49,7 +48,7 @@ function HomeHero({ onSearch, events, isLoading }) {
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <ul className="flex flex-wrap gap-x-5 gap-y-2">
               {highlights.map((label) => (
-                <li key={label} className="flex items-center gap-1.5 font-mono text-xs font-bold tracking-widest uppercase">
+                <li key={label} className="flex items-center gap-1.5 text-sm text-muted">
                   <Icon name="check" className="text-[16px] text-vermilion" />
                   {label}
                 </li>

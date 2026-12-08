@@ -3,22 +3,6 @@ import { toDateParam } from './format.js'
 const DAY = 86_400_000
 const SELLING_FAST_SHARE = 0.7
 
-// Full class names so Tailwind can see them.
-const categoryInks = {
-  Cinema: { text: 'text-cat-cinema', bg: 'bg-cat-cinema' },
-  Concerts: { text: 'text-cat-concerts', bg: 'bg-cat-concerts' },
-  Sports: { text: 'text-cat-sports', bg: 'bg-cat-sports' },
-  Theatre: { text: 'text-cat-theatre', bg: 'bg-cat-theatre' },
-  Conferences: { text: 'text-cat-conferences', bg: 'bg-cat-conferences' },
-  Festivals: { text: 'text-cat-festivals', bg: 'bg-cat-festivals' },
-  Workshops: { text: 'text-cat-workshops', bg: 'bg-cat-workshops' },
-  Exhibitions: { text: 'text-cat-exhibitions', bg: 'bg-cat-exhibitions' },
-}
-
-export function categoryInk(category) {
-  return categoryInks[category] ?? { text: 'text-vermilion', bg: 'bg-vermilion' }
-}
-
 function bookedShare({ availableSeats, totalSeats }) {
   return totalSeats > 0 ? 1 - availableSeats / totalSeats : 0
 }

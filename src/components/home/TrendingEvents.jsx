@@ -2,8 +2,7 @@ import { trendingEvents } from '../../lib/homeEvents.js'
 import Button from '../ui/Button.jsx'
 import Icon from '../ui/Icon.jsx'
 import StatusPanel from '../ui/StatusPanel.jsx'
-import { EventCardSkeleton } from './EventCard.jsx'
-import TrendingCard from './TrendingCard.jsx'
+import EventCard, { EventCardSkeleton } from './EventCard.jsx'
 
 const CARD_COUNT = 6
 
@@ -42,7 +41,7 @@ function TrendingEvents({ events, error, isLoading, onRetry }) {
       <ul className={grid}>
         {trending.map((event) => (
           <li key={event.eventId}>
-            <TrendingCard event={event} />
+            <EventCard event={event} />
           </li>
         ))}
       </ul>
@@ -50,10 +49,10 @@ function TrendingEvents({ events, error, isLoading, onRetry }) {
   }
 
   return (
-    <section aria-labelledby="trending-heading" className="bg-paper">
+    <section aria-labelledby="trending-heading">
       <div className="mx-auto max-w-[1280px] px-4 py-12 sm:px-6">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-          <h2 id="trending-heading" className="font-display text-4xl leading-none font-extrabold uppercase lg:text-5xl">
+          <h2 id="trending-heading" className="text-2xl leading-[30px] font-bold tracking-[-0.01em] lg:text-4xl lg:leading-[42px] lg:tracking-[-0.015em]">
             Trending now
           </h2>
           <Button to="/events">

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { formatDateStamp, formatEventTime, formatPrice, toDateParam } from '../../lib/format.js'
-import { categoryInk, weekendDays } from '../../lib/homeEvents.js'
+import { weekendDays } from '../../lib/homeEvents.js'
 
 const FALLBACK_COUNT = 4
 
@@ -11,18 +11,18 @@ function WeekendTicket({ event }) {
   return (
     <Link
       to={`/events/${event.eventId}`}
-      className="theme-paper flex h-full overflow-hidden rounded-lg border border-espresso bg-alabaster text-espresso focus-visible:ring-4 focus-visible:ring-vermilion/50 focus-visible:outline-none motion-safe:transition-[translate] motion-safe:duration-200 motion-safe:hover:-translate-y-1"
+      className="flex h-full overflow-hidden rounded-xl border border-outline-variant bg-surface transition-colors duration-[120ms] ease-out hover:border-vermilion focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none"
     >
       <time
         dateTime={event.eventDate}
-        className={`flex w-20 shrink-0 flex-col items-center justify-center border-r-2 border-dashed border-espresso py-3 font-mono text-xs font-bold tracking-widest uppercase ${categoryInk(event.category).text}`}
+        className="flex w-20 shrink-0 flex-col items-center justify-center border-r border-dashed border-outline-variant py-3 text-xs font-semibold tracking-wider text-muted uppercase"
       >
         {stamp.weekday}
-        <span className="font-display text-4xl leading-none font-extrabold text-espresso">{stamp.day}</span>
+        <span className="font-headline text-3xl leading-none font-bold text-espresso">{stamp.day}</span>
         {stamp.month}
       </time>
       <div className="min-w-0 flex-1 p-3">
-        <h3 className="line-clamp-2 font-display text-xl leading-none font-extrabold uppercase">{event.title}</h3>
+        <h3 className="line-clamp-2 font-sans text-base leading-5 font-semibold">{event.title}</h3>
         <p className="mt-1 truncate text-xs text-muted">{event.location}</p>
         <p className="text-xs">
           {formatEventTime(event.eventDate)} · from {formatPrice(event.ticketPrice)}
@@ -47,17 +47,16 @@ function WeekendStrip({ events }) {
   if (events.length === 0) return null
 
   return (
-    <section aria-labelledby="weekend-heading" className="bg-espresso text-alabaster">
-      <div className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 lg:py-14">
+    <section aria-labelledby="weekend-heading" className="border-b border-outline-variant bg-surface-container-low">
+      <div className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="mb-3 flex items-center gap-3 font-mono text-xs font-bold tracking-[0.2em] uppercase">
-              <span className="h-0.5 w-7 bg-vermilion" aria-hidden="true" />
-              {weekend.length > 0 ? 'Plans for the days ahead' : 'Quiet weekend, next on the calendar'}
-            </p>
-            <h2 id="weekend-heading" className="font-display text-4xl leading-none font-extrabold uppercase lg:text-5xl">
+            <h2 id="weekend-heading" className="text-[28px] leading-[34px] font-semibold tracking-[-0.01em]">
               Happening this weekend
             </h2>
+            <p className="text-sm text-muted">
+              {weekend.length > 0 ? 'Plans for the days ahead' : 'Quiet weekend, next on the calendar'}
+            </p>
           </div>
           <div role="group" aria-label="Filter by day" className="flex gap-2">
             {days.map((day) => {
@@ -69,7 +68,7 @@ function WeekendStrip({ events }) {
                   aria-pressed={isSelected}
                   disabled={day.isPast || !weekend.some((event) => dayOf(event) === day.key)}
                   onClick={() => setSelectedDay(isSelected ? null : day.key)}
-                  className={`min-h-10 rounded-full border border-alabaster px-4 font-mono text-xs font-bold tracking-widest uppercase focus-visible:ring-4 focus-visible:ring-vermilion/50 focus-visible:outline-none disabled:opacity-40 ${isSelected ? 'bg-alabaster text-espresso' : ''}`}
+                  className={`min-h-10 rounded-full border px-4 text-sm font-semibold focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none disabled:opacity-40 ${isSelected ? 'border-vermilion bg-vermilion text-on-accent' : 'border-outline-variant bg-surface'}`}
                 >
                   {day.label}
                 </button>
