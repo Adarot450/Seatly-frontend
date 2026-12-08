@@ -74,15 +74,14 @@ function EventAbout({ event }) {
           Venue
         </h2>
         <div className="overflow-hidden rounded-xl border border-outline-variant bg-surface">
-          {/* A drawn street grid, not a real map: the link below opens the real one. */}
-          <div
-            aria-hidden="true"
-            className="flex h-36 items-center justify-center bg-surface-container-low bg-[linear-gradient(var(--color-outline-variant)_1px,transparent_1px),linear-gradient(90deg,var(--color-outline-variant)_1px,transparent_1px)] bg-size-[28px_28px]"
-          >
-            <span className="flex size-12 items-center justify-center rounded-full bg-vermilion text-on-accent shadow-lg">
-              <Icon name="location_on" className="text-[26px]" />
-            </span>
-          </div>
+          {/* Google's keyless embed: it searches for the venue name, so no API key or coordinates are needed. */}
+          <iframe
+            title={`Map of ${event.location}`}
+            src={`https://www.google.com/maps?q=${encodeURIComponent(event.location)}&output=embed`}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="block h-64 w-full border-0 bg-surface-container-low"
+          />
           <div className="flex flex-wrap items-center justify-between gap-3 p-5">
             <p className="text-sm font-semibold">{event.location}</p>
             <a href={mapUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-sm font-semibold text-vermilion hover:text-brand-red">

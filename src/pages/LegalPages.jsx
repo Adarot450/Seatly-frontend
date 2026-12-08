@@ -11,7 +11,7 @@ const terms = [
 const privacy = [
   ['What we store', 'Your full name, email address, a hashed password and your bookings.'],
   ['In your browser', 'Your sign-in session, your light or dark theme and short-lived seat holds are kept in browser storage. There are no advertising or tracking cookies.'],
-  ['Outside services', 'Fonts load from Google Fonts and some event photos from Wikimedia, so those services receive your browser’s request.'],
+  ['Outside services', 'Fonts load from Google Fonts, venue maps from Google Maps and some event photos from Wikimedia or YouTube, so those services receive your browser’s request.'],
   ['Your choices', 'Signing out removes the session from your browser. Ask the project team if you want your account removed.'],
   ['Please note', 'Because this is a demo, avoid using a password you rely on anywhere else.'],
 ]
