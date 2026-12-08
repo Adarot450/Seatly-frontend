@@ -62,7 +62,7 @@ function EventDetails({ event }) {
         </h1>
       </header>
 
-      <dl className="grid grid-cols-1 gap-4 rounded-xl border border-outline-variant bg-white p-6 sm:grid-cols-3">
+      <dl className="grid grid-cols-1 gap-4 rounded-xl border border-outline-variant bg-surface p-6 sm:grid-cols-3">
         <Fact icon="calendar_month" label="Date & time">
           <time dateTime={event.eventDate}>{formatEventDateLong(event.eventDate)}</time>
         </Fact>

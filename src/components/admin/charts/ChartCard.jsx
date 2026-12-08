@@ -56,7 +56,7 @@ function ChartCard({ id, title, description, actions, isLoading, error, onRetry,
   }
 
   return (
-    <section aria-labelledby={id} aria-busy={isLoading} className={`flex min-w-0 flex-col gap-4 rounded-xl border border-outline-variant bg-white p-5 sm:p-6 ${className}`}>
+    <section aria-labelledby={id} aria-busy={isLoading} className={`flex min-w-0 flex-col gap-4 rounded-xl border border-outline-variant bg-surface p-5 sm:p-6 ${className}`}>
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex min-w-0 flex-col gap-1">
           <h2 id={id} className="text-xl leading-7 font-bold">

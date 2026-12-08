@@ -84,7 +84,7 @@ function CategorySelect({ error, ...props }) {
 
 function Section({ title, description, children }) {
   return (
-    <section className="flex flex-col gap-4 rounded-xl border border-outline-variant bg-white p-5 sm:p-6">
+    <section className="flex flex-col gap-4 rounded-xl border border-outline-variant bg-surface p-5 sm:p-6">
       <div>
         <h2 className="text-lg font-bold">{title}</h2>
         {description && <p className="text-sm text-muted">{description}</p>}
@@ -214,7 +214,7 @@ function EventForm({ initialValues, layoutLocked = false, submitLabel, pendingLa
 
       <aside className="flex flex-col gap-3 lg:sticky lg:top-8 lg:self-start">
         <span className={labelText}>Preview</span>
-        <div className="overflow-hidden rounded-xl border border-outline-variant bg-white">
+        <div className="overflow-hidden rounded-xl border border-outline-variant bg-surface">
           <EventImage key={previewUrl} src={previewUrl} alt={title || 'New event'} className="aspect-[4/3] w-full" />
           <div className="flex flex-col gap-1 p-4">
             <p className="truncate font-semibold">{title || 'Event title'}</p>

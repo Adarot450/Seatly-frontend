@@ -7,7 +7,7 @@ import HoldCountdown from './HoldCountdown.jsx'
 function MobileCheckoutBar({ selectedSeats, price, holdExpiresAt, onReview }) {
   const count = selectedSeats.length
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-outline-variant bg-white px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-outline-variant bg-surface px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
       <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-4">
         <div className="flex min-w-0 flex-col">
           <p className="truncate text-sm leading-5 text-muted">

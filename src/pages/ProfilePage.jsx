@@ -11,7 +11,7 @@ import { bookingCode, formatSeatList } from '../lib/seats.js'
 
 const ROLE_LABELS = { Client: 'Customer', Admin: 'Administrator' }
 
-const card = 'rounded-xl border border-outline-variant bg-white'
+const card = 'rounded-xl border border-outline-variant bg-surface'
 const eyebrow = 'text-[11px] leading-[14px] font-semibold tracking-[0.03em] uppercase'
 
 function StatTile({ value, label }) {

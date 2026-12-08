@@ -38,10 +38,10 @@ function Ticket({ booking, state, holderName, ref }) {
     <article
       ref={ref}
       aria-labelledby={titleId}
-      className="ticket-print group relative w-full drop-shadow-[0_12px_28px_rgba(38,24,22,0.14)]"
+      className="ticket-print theme-paper group relative w-full text-espresso drop-shadow-[0_12px_28px_rgba(38,24,22,0.14)]"
     >
       <div className="flex flex-col md:flex-row print:flex-row">
-        <div className={`ticket-body flex min-w-0 flex-1 flex-col overflow-hidden rounded-t-2xl bg-white md:rounded-l-2xl md:rounded-tr-none print:rounded-l-2xl ${isValid ? '' : 'grayscale'}`}>
+        <div className={`ticket-body flex min-w-0 flex-1 flex-col overflow-hidden rounded-t-2xl bg-surface md:rounded-l-2xl md:rounded-tr-none print:rounded-l-2xl ${isValid ? '' : 'grayscale'}`}>
           <div className={`relative flex h-24 items-end justify-between gap-3 px-6 pb-3 text-white sm:px-8 ${theme.band}`}>
             {booking.eventImageUrl && (
               <img src={booking.eventImageUrl} alt="" className="absolute inset-0 size-full object-cover opacity-30 mix-blend-luminosity" />
@@ -110,7 +110,7 @@ function Ticket({ booking, state, holderName, ref }) {
         </div>
 
         <div
-          className={`ticket-stub flex shrink-0 flex-col items-center justify-center gap-3 rounded-b-2xl border-t-2 border-dashed border-outline-variant bg-white px-6 py-6 text-center md:w-60 md:rounded-l-none md:rounded-r-2xl md:border-t-0 md:border-l-2 print:w-60 print:rounded-r-2xl print:border-t-0 print:border-l-2 ${
+          className={`ticket-stub flex shrink-0 flex-col items-center justify-center gap-3 rounded-b-2xl border-t-2 border-dashed border-outline-variant bg-surface px-6 py-6 text-center md:w-60 md:rounded-l-none md:rounded-r-2xl md:border-t-0 md:border-l-2 print:w-60 print:rounded-r-2xl print:border-t-0 print:border-l-2 ${
             isValid ? 'transition-transform duration-300 ease-out md:origin-top-left motion-safe:md:group-hover:rotate-2' : ''
           }`}
         >
@@ -143,7 +143,7 @@ function Ticket({ booking, state, holderName, ref }) {
 
 export function TicketSkeleton() {
   return (
-    <div aria-hidden="true" className="flex animate-pulse flex-col overflow-hidden rounded-2xl bg-white md:flex-row">
+    <div aria-hidden="true" className="flex animate-pulse flex-col overflow-hidden rounded-2xl bg-surface md:flex-row">
       <div className="flex flex-1 flex-col gap-4">
         <div className="h-24 bg-surface-container" />
         <div className="flex flex-col gap-3 p-8">

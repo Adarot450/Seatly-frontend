@@ -17,7 +17,7 @@ function EventTicketPanel({ event, hasStarted }) {
   return (
     <aside
       aria-label="Tickets"
-      className="flex flex-col gap-4 rounded-xl border border-outline-variant bg-white p-6 lg:sticky lg:top-[96px]"
+      className="flex flex-col gap-4 rounded-xl border border-outline-variant bg-surface p-6 lg:sticky lg:top-[96px]"
     >
       <div className="flex items-start justify-between gap-2">
         <div className="flex flex-col gap-0.5">
@@ -76,7 +76,7 @@ function EventTicketPanel({ event, hasStarted }) {
 
 export function EventTicketPanelSkeleton() {
   return (
-    <div aria-hidden="true" className="flex animate-pulse flex-col gap-4 rounded-xl border border-outline-variant bg-white p-6">
+    <div aria-hidden="true" className="flex animate-pulse flex-col gap-4 rounded-xl border border-outline-variant bg-surface p-6">
       <div className="h-3 w-1/4 rounded bg-surface-container" />
       <div className="h-7 w-1/2 rounded bg-surface-container" />
       <div className="h-10 rounded bg-surface-container" />

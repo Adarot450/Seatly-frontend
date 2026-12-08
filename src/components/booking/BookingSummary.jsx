@@ -16,7 +16,7 @@ function BookingSummary({ event, selectedSeats, holdExpiresAt, onRemoveSeat, onC
   return (
     <aside
       aria-label="Reservation summary"
-      className="hidden flex-col gap-4 rounded-xl border border-outline-variant bg-white p-6 lg:sticky lg:top-[96px] lg:flex"
+      className="hidden flex-col gap-4 rounded-xl border border-outline-variant bg-surface p-6 lg:sticky lg:top-[96px] lg:flex"
     >
       <div className="flex gap-4 border-b border-outline-variant pb-4">
         <EventImage src={event.imageUrl} alt={event.title} className="size-16 shrink-0 rounded-lg" />
@@ -95,7 +95,7 @@ function BookingSummary({ event, selectedSeats, holdExpiresAt, onRemoveSeat, onC
 
 export function BookingSummarySkeleton() {
   return (
-    <div aria-hidden="true" className="flex animate-pulse flex-col gap-4 rounded-xl border border-outline-variant bg-white p-6">
+    <div aria-hidden="true" className="flex animate-pulse flex-col gap-4 rounded-xl border border-outline-variant bg-surface p-6">
       <div className="flex gap-4">
         <div className="size-16 rounded-lg bg-surface-container" />
         <div className="flex flex-1 flex-col gap-2">

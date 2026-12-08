@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 
 export function AuthCard({ children, footerText, footerLinkText, footerLinkTo, footerLinkState }) {
   return (
-    <section className="flex flex-col gap-6 rounded-xl border border-outline-variant bg-white p-8">
+    <section className="flex flex-col gap-6 rounded-xl border border-outline-variant bg-surface p-8">
       {children}
       <div className="border-t border-outline-variant pt-4 text-center">
         <p className="text-sm text-muted">
@@ -30,7 +30,7 @@ export function SubmitButton({ isSubmitting, children, submittingText }) {
     <button
       type="submit"
       disabled={isSubmitting}
-      className="mt-2 min-h-12 w-full rounded-lg bg-vermilion text-sm font-semibold tracking-[0.01em] text-white transition-colors duration-[120ms] ease-out hover:bg-brand-red focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-70"
+      className="mt-2 min-h-12 w-full rounded-lg bg-vermilion text-sm font-semibold tracking-[0.01em] text-on-accent transition-colors duration-[120ms] ease-out hover:bg-brand-red focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-70"
     >
       {isSubmitting ? submittingText : children}
     </button>

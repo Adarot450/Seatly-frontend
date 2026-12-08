@@ -2,7 +2,7 @@ import { formatEventDate } from '../../lib/format.js'
 import { seatLabel } from '../../lib/seats.js'
 import EventImage from '../home/EventImage.jsx'
 
-const cardClass = 'flex flex-col gap-4 rounded-xl border border-outline-variant bg-white p-6'
+const cardClass = 'flex flex-col gap-4 rounded-xl border border-outline-variant bg-surface p-6'
 const eyebrowClass = 'text-[11px] leading-[14px] font-semibold tracking-[0.03em] text-vermilion uppercase'
 
 export function SeatChips({ seats, tone = 'default' }) {
@@ -66,7 +66,7 @@ function ReviewDetails({ event, seats, user }) {
 export function ReviewDetailsSkeleton() {
   return (
     <div aria-hidden="true" className="flex animate-pulse flex-col gap-6">
-      <div className="flex gap-4 rounded-xl border border-outline-variant bg-white p-6">
+      <div className="flex gap-4 rounded-xl border border-outline-variant bg-surface p-6">
         <div className="h-28 w-40 rounded-lg bg-surface-container" />
         <div className="flex flex-1 flex-col gap-2">
           <div className="h-3 w-1/3 rounded bg-surface-container" />
@@ -74,7 +74,7 @@ export function ReviewDetailsSkeleton() {
           <div className="h-3 w-1/2 rounded bg-surface-container" />
         </div>
       </div>
-      <div className="h-32 rounded-xl border border-outline-variant bg-white" />
+      <div className="h-32 rounded-xl border border-outline-variant bg-surface" />
     </div>
   )
 }

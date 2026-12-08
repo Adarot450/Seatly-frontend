@@ -6,7 +6,7 @@ function SeatConflictPanel({ message, unavailableSeats, seatMapUrl }) {
   return (
     <section
       aria-labelledby="seat-conflict-title"
-      className="mx-auto flex max-w-2xl flex-col gap-6 rounded-xl border border-outline-variant bg-white p-6 sm:p-8"
+      className="mx-auto flex max-w-2xl flex-col gap-6 rounded-xl border border-outline-variant bg-surface p-6 sm:p-8"
     >
       <div className="flex items-start gap-4">
         <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-error-container text-on-error-container">

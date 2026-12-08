@@ -31,7 +31,7 @@ function ConfirmDialog({ title, description, cancelLabel, confirmLabel, pendingL
       aria-labelledby="confirm-title"
       aria-describedby="confirm-description"
       onCancel={handleCancelEvent}
-      className="m-auto w-[calc(100%-2rem)] max-w-lg rounded-xl border border-outline-variant bg-white p-0 text-espresso shadow-2xl backdrop:bg-night/60"
+      className="m-auto w-[calc(100%-2rem)] max-w-lg rounded-xl border border-outline-variant bg-surface p-0 text-espresso shadow-2xl backdrop:bg-night/60"
     >
       <div className="flex flex-col gap-6 p-6 sm:p-8">
         <div className="flex items-start gap-4">

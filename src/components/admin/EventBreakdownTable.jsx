@@ -8,7 +8,7 @@ const td = 'px-4 py-4 align-middle'
 
 function EventBreakdownTable({ events }) {
   return (
-    <div className="relative overflow-x-auto rounded-xl border border-outline-variant bg-white">
+    <div className="relative overflow-x-auto rounded-xl border border-outline-variant bg-surface">
       <table className="w-full min-w-[760px] text-sm">
         <caption className="sr-only">Sales and occupancy per event</caption>
         <thead className="border-b border-outline-variant bg-surface-container-low">
@@ -56,7 +56,7 @@ function EventBreakdownTable({ events }) {
 
 export function EventBreakdownSkeleton() {
   return (
-    <div aria-hidden="true" className="flex animate-pulse flex-col gap-4 rounded-xl border border-outline-variant bg-white p-6">
+    <div aria-hidden="true" className="flex animate-pulse flex-col gap-4 rounded-xl border border-outline-variant bg-surface p-6">
       {[0, 1, 2].map((row) => (
         <div key={row} className="flex items-center gap-6">
           <div className="h-4 flex-1 rounded bg-surface-container" />

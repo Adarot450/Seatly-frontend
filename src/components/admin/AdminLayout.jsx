@@ -1,8 +1,9 @@
 import { Link, NavLink, Outlet, ScrollRestoration } from 'react-router'
-import seatlyLogo from '../../assets/seatly-logo-dark.png'
 import { useAuth } from '../../hooks/useAuth.js'
 import Avatar from '../ui/Avatar.jsx'
 import Icon from '../ui/Icon.jsx'
+import Logo from '../ui/Logo.jsx'
+import ThemeToggle from '../ui/ThemeToggle.jsx'
 
 const adminLinks = [
   { label: 'Dashboard', to: '/admin', icon: 'dashboard', end: true },
@@ -23,7 +24,7 @@ function AdminNav() {
           end={end}
           className={({ isActive }) =>
             `inline-flex shrink-0 items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-semibold tracking-[0.01em] transition-colors duration-[120ms] ${focusRing} ${
-              isActive ? 'bg-vermilion text-white' : 'text-muted hover:bg-surface-container-low hover:text-espresso'
+              isActive ? 'bg-vermilion text-on-accent' : 'text-muted hover:bg-surface-container-low hover:text-espresso'
             }`
           }
         >
@@ -39,12 +40,15 @@ function AdminSidebar() {
   const { user, logout } = useAuth()
 
   return (
-    <aside className="flex shrink-0 flex-col gap-4 border-b border-outline-variant bg-white p-4 lg:sticky lg:top-0 lg:h-screen lg:w-64 lg:justify-between lg:border-r lg:border-b-0 lg:p-6">
+    <aside className="flex shrink-0 flex-col gap-4 border-b border-outline-variant bg-surface p-4 lg:sticky lg:top-0 lg:h-screen lg:w-64 lg:justify-between lg:border-r lg:border-b-0 lg:p-6">
       <div className="flex flex-col gap-4 lg:gap-8">
-        <Link to="/admin" aria-label="Seatly admin home" className={`flex flex-col gap-1 self-start rounded ${focusRing}`}>
-          <img src={seatlyLogo} alt="Seatly" className="h-8 w-auto" />
-          <span className="text-xs font-semibold tracking-[0.08em] text-vermilion uppercase">Admin Portal</span>
-        </Link>
+        <div className="flex items-start justify-between gap-3">
+          <Link to="/admin" aria-label="Seatly admin home" className={`flex flex-col gap-1 self-start rounded ${focusRing}`}>
+            <Logo className="h-8" />
+            <span className="text-xs font-semibold tracking-[0.08em] text-vermilion uppercase">Admin Portal</span>
+          </Link>
+          <ThemeToggle />
+        </div>
         <AdminNav />
       </div>
 

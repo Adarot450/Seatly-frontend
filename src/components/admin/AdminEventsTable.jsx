@@ -9,7 +9,7 @@ const td = 'px-4 py-3 align-middle'
 
 function AdminEventsTable({ events, pendingId, onDeactivate, onReactivate }) {
   return (
-    <div className="relative overflow-x-auto rounded-xl border border-outline-variant bg-white">
+    <div className="relative overflow-x-auto rounded-xl border border-outline-variant bg-surface">
       <table className="w-full min-w-[960px] text-sm">
         <caption className="sr-only">Events</caption>
         <thead className="border-b border-outline-variant bg-surface-container-low">
@@ -93,7 +93,7 @@ function AdminEventsTable({ events, pendingId, onDeactivate, onReactivate }) {
 
 export function AdminTableSkeleton() {
   return (
-    <div aria-hidden="true" className="flex animate-pulse flex-col gap-4 rounded-xl border border-outline-variant bg-white p-4">
+    <div aria-hidden="true" className="flex animate-pulse flex-col gap-4 rounded-xl border border-outline-variant bg-surface p-4">
       {[0, 1, 2, 3].map((row) => (
         <div key={row} className="flex items-center gap-4">
           <div className="h-12 w-16 shrink-0 rounded-lg bg-surface-container" />

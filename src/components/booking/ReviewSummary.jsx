@@ -9,7 +9,7 @@ function ReviewSummary({ ticketPrice, seatCount, holdExpiresAt, isSubmitting, er
   return (
     <aside
       aria-label="Reservation summary"
-      className="flex flex-col gap-4 rounded-xl border border-outline-variant bg-white p-6 lg:sticky lg:top-[96px]"
+      className="flex flex-col gap-4 rounded-xl border border-outline-variant bg-surface p-6 lg:sticky lg:top-[96px]"
     >
       <h2 className="font-sans text-lg leading-[26px] font-semibold">Reservation Summary</h2>
 

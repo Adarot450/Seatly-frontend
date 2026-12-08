@@ -17,7 +17,7 @@ function RangePicker({ value, onChange }) {
           aria-pressed={range.id === value}
           onClick={() => onChange(range.id)}
           className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors duration-[120ms] focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none ${
-            range.id === value ? 'bg-espresso text-white' : 'text-muted hover:text-espresso'
+            range.id === value ? 'bg-espresso text-alabaster' : 'text-muted hover:text-espresso'
           }`}
         >
           {range.label}
@@ -75,7 +75,7 @@ function RevenueChart({ bookings, isLoading, error, onRetry, className }) {
             strokeWidth={2}
             fill={CHART_COLORS.lead}
             fillOpacity={0.08}
-            activeDot={{ r: 4, fill: CHART_COLORS.lead, stroke: '#fff', strokeWidth: 2 }}
+            activeDot={{ r: 4, fill: CHART_COLORS.lead, stroke: CHART_COLORS.surface, strokeWidth: 2 }}
             animationDuration={700}
             {...animation}
           />
