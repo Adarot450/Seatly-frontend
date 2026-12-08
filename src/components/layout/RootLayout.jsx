@@ -63,7 +63,7 @@ function SiteHeader() {
           ))}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-2 justify-self-end">
+        <div className="flex shrink-0 items-center gap-1.5 justify-self-end sm:gap-2">
           <CommandMenu />
           <ThemeToggle />
           {isAuthenticated ? (
@@ -83,9 +83,9 @@ function SiteHeader() {
               <Button size="sm" to={isAdmin ? '/admin' : '/bookings'} aria-label={isAdmin ? 'Admin' : 'My Bookings'} className="md:hidden">
                 <Icon name={isAdmin ? 'dashboard' : 'confirmation_number'} className="text-[18px]" />
               </Button>
-              <Button size="sm" onClick={logout} aria-label="Sign Out">
-                <Icon name="logout" className="text-[18px] sm:hidden" />
-                <span className="max-sm:hidden">Sign Out</span>
+              {/* Phones sign out from the profile page; the header has no room for it. */}
+              <Button size="sm" onClick={logout} className="max-sm:hidden">
+                Sign Out
               </Button>
             </>
           ) : (
