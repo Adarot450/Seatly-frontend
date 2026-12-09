@@ -60,7 +60,7 @@ function MyBookingCard({ booking, isPast, onCancel }) {
 
 export function MyBookingCardSkeleton() {
   return (
-    <div aria-hidden="true" className="flex animate-pulse items-center gap-4 rounded-xl border border-outline-variant bg-surface p-6">
+    <div aria-hidden="true" className="flex skeleton items-center gap-4 rounded-xl border border-outline-variant bg-surface p-6">
       <div className="h-24 w-20 shrink-0 rounded-lg bg-surface-container" />
       <div className="flex flex-1 flex-col gap-2">
         <div className="h-4 w-48 rounded bg-surface-container" />

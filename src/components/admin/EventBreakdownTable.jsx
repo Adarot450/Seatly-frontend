@@ -56,7 +56,7 @@ function EventBreakdownTable({ events }) {
 
 export function EventBreakdownSkeleton() {
   return (
-    <div aria-hidden="true" className="flex animate-pulse flex-col gap-4 rounded-xl border border-outline-variant bg-surface p-6">
+    <div aria-hidden="true" className="flex skeleton flex-col gap-4 rounded-xl border border-outline-variant bg-surface p-6">
       {[0, 1, 2].map((row) => (
         <div key={row} className="flex items-center gap-6">
           <div className="h-4 flex-1 rounded bg-surface-container" />

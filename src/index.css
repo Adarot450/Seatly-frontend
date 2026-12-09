@@ -41,6 +41,50 @@
       scale: 1.6;
     }
   }
+
+  /* `backwards` so no transform lingers after the entrance: it would trap fixed and sticky children. */
+  --animate-page-enter: page-enter 320ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+
+  @keyframes page-enter {
+    from {
+      opacity: 0;
+      translate: 0 10px;
+    }
+  }
+}
+
+/*
+ * Skeleton placeholders: a soft light band sweeps across the block shapes, like a stage light
+ * passing over empty seats. Reduced motion keeps the shapes still.
+ */
+@utility skeleton {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    translate: -100% 0;
+    background: linear-gradient(100deg, #0000 20%, color-mix(in oklab, var(--color-surface) 75%, #0000) 50%, #0000 80%);
+    animation: skeleton-sweep 1.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::after {
+      animation: none;
+      display: none;
+    }
+  }
+}
+
+@keyframes skeleton-sweep {
+  to {
+    translate: 100% 0;
+  }
 }
 
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));

@@ -65,7 +65,7 @@ function ReviewDetails({ event, seats, user }) {
 
 export function ReviewDetailsSkeleton() {
   return (
-    <div aria-hidden="true" className="flex animate-pulse flex-col gap-6">
+    <div aria-hidden="true" className="flex skeleton flex-col gap-6">
       <div className="flex gap-4 rounded-xl border border-outline-variant bg-surface p-6">
         <div className="h-28 w-40 rounded-lg bg-surface-container" />
         <div className="flex flex-1 flex-col gap-2">
