@@ -75,7 +75,7 @@ function SiteHeader() {
           <ThemeToggle />
           {!isAuthenticated && (
             <>
-              <Button size="sm" to="/login" state={{ from: location.pathname + location.search }}>
+              <Button size="sm" className="bg-transparent! hover:bg-surface-container-low!" to="/login" state={{ from: location.pathname + location.search }}>
                 Sign In
               </Button>
               <Button size="sm" variant="primary" className="max-sm:hidden" to="/register" state={{ from: location.pathname + location.search }}>
