@@ -1,110 +1,114 @@
-import { useState } from 'react'
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
+import { Link } from 'react-router'
 import concertPhoto from '../../assets/concert-shkoon-cairo.jpg'
-import { categories } from '../../lib/categories.js'
 import Icon from '../ui/Icon.jsx'
-import FeaturedEventCard from './FeaturedEventCard.jsx'
+import HeroTickets, { NextTicket } from './HeroTickets.jsx'
 
 const highlights = [
-  { icon: 'event_seat', label: 'Interactive Seat Maps' },
-  { icon: 'qr_code_2', label: 'Individual QR Tickets' },
-  { icon: 'verified_user', label: 'Zero Service Fees' },
+  { icon: 'event_seat', label: 'Exact seats' },
+  { icon: 'qr_code_2', label: 'QR tickets' },
+  { icon: 'verified_user', label: 'Zero service fees' },
 ]
 
-function HomeHero({ onSearch, featuredEvent, isFeaturedLoading }) {
-  // A broken image link falls back to the stock concert photo instead of an empty hero.
-  const [failedImage, setFailedImage] = useState(null)
-  const eventImage = featuredEvent?.imageUrl
-  const background = eventImage && eventImage !== failedImage ? eventImage : concertPhoto
+const words = ['Your', 'seat', 'is', 'waiting.']
+
+const rise = (delay) => ({
+  initial: { opacity: 0, y: 28 },
+  animate: { opacity: 1, y: 0 },
+  transition: { type: 'spring', stiffness: 130, damping: 18, delay },
+})
+
+function HomeHero({ onSearch, events, isLoading }) {
+  const reduced = useReducedMotion()
+  const { scrollY } = useScroll()
+  const photoY = useTransform(scrollY, [0, 700], [0, reduced ? 0 : 140])
 
   const handleSubmit = (event) => {
     event.preventDefault()
-    const form = new FormData(event.currentTarget)
-    onSearch({ search: String(form.get('search') ?? '').trim(), category: String(form.get('category') ?? '') })
+    onSearch({ search: String(new FormData(event.currentTarget).get('search') ?? '').trim() })
   }
 
   return (
     <section className="theme-fixed relative isolate overflow-hidden bg-night text-blush">
-      <img
-        key={background}
-        src={background}
+      <motion.img
+        src={concertPhoto}
         alt=""
-        onError={() => setFailedImage(eventImage)}
-        className="absolute inset-0 -z-10 size-full object-cover object-center"
+        style={{ y: photoY }}
+        initial={{ scale: 1.15 }}
+        animate={{ scale: 1.05 }}
+        transition={{ duration: 1.6, ease: 'easeOut' }}
+        className="absolute inset-0 -z-20 size-full object-cover opacity-45"
       />
-      <div
-        className="absolute inset-0 -z-10 bg-gradient-to-b from-night/75 via-night/85 to-night lg:bg-gradient-to-r lg:from-night/95 lg:via-night/75 lg:to-night/20"
-        aria-hidden="true"
-      />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-night/70 via-transparent to-night/40" aria-hidden="true" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-night via-night/80 to-night/30" />
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-night to-transparent" />
+      <div aria-hidden="true" className="absolute -top-40 right-0 -z-10 size-[36rem] rounded-full bg-vermilion/40 blur-3xl motion-safe:animate-glow" />
 
-      <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-end gap-8 px-4 py-12 sm:px-6 lg:min-h-[580px] lg:grid-cols-12 lg:py-[72px]">
-        <div className="flex flex-col gap-6 lg:col-span-7">
-          <div className="flex flex-col gap-4">
-            <span className="inline-flex items-center gap-2 self-start rounded-full bg-vermilion px-3 py-1 text-xs leading-4 font-semibold tracking-wider text-on-accent uppercase">
-              <Icon name="confirmation_number" className="text-[16px]" />
-              Egypt Live Events &amp; Box Office
-            </span>
-            <h1 className="text-[32px] leading-[38px] font-bold tracking-[-0.02em] text-balance text-white lg:text-[56px] lg:leading-[62px] lg:tracking-[-0.025em]">
-              Book exact seats for Egypt&apos;s defining moments.
-            </h1>
-            <p className="max-w-prose text-base text-pretty">
-              Browse cinema premieres, Cairo Opera House concerts, stadium derbies, and Red Sea festivals. Create an
-              account in seconds to lock in your seats.
-            </p>
-          </div>
+      <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-14 px-4 py-14 sm:px-6 lg:min-h-[680px] lg:grid-cols-2 lg:py-20">
+        <div className="flex flex-col gap-7">
+          <motion.p {...rise(0)} className="flex items-center gap-3 text-xs font-bold tracking-[0.2em] uppercase">
+            <span aria-hidden="true" className="h-0.5 w-8 bg-brand-red" />
+            Egypt Live Events &amp; Box Office
+          </motion.p>
+          <h1 aria-label={words.join(' ')} className="text-6xl leading-[0.95] font-extrabold tracking-[-0.03em] text-white sm:text-8xl xl:text-[104px]">
+            {words.map((word, i) => (
+              <motion.span
+                key={word}
+                aria-hidden="true"
+                {...rise(0.08 + i * 0.08)}
+                className={`mr-[0.22em] inline-block ${i === words.length - 1 ? 'bg-gradient-to-r from-[#ff8a73] to-[#e0402c] bg-clip-text pr-1 text-transparent' : ''}`}
+              >
+                {word}
+              </motion.span>
+            ))}
+          </h1>
+          <motion.p {...rise(0.42)} className="max-w-md text-lg text-pretty text-blush/85">
+            Pick the exact seat on the plan, get a QR ticket in seconds and pay no service fees. Concerts, derbies,
+            cinema and more across Egypt.
+          </motion.p>
 
-          <form
+          <motion.form
+            {...rise(0.5)}
             role="search"
             onSubmit={handleSubmit}
-            className="grid grid-cols-1 items-center gap-2 rounded-xl border border-outline-variant bg-surface p-2 text-espresso shadow-lg md:grid-cols-12"
+            className="flex max-w-lg flex-col gap-2 rounded-2xl border border-white/15 bg-white/10 p-2 shadow-2xl backdrop-blur-xl sm:flex-row"
           >
-            <label className="relative flex items-center md:col-span-5">
+            <label className="flex-1">
               <span className="sr-only">Search events or venues</span>
-              <Icon name="search" className="pointer-events-none absolute left-3 text-[20px] text-muted" />
               <input
                 type="search"
                 name="search"
                 maxLength={100}
                 placeholder="Search events or venues..."
-                className="min-h-11 w-full rounded-lg bg-transparent pr-3 pl-10 text-sm placeholder:text-muted focus:ring-2 focus:ring-vermilion/40 focus:outline-none"
+                className="min-h-12 w-full rounded-xl bg-white px-4 text-sm text-espresso placeholder:text-muted focus:ring-2 focus:ring-brand-red focus:outline-none"
               />
-            </label>
-            <label className="relative flex items-center border-outline-variant md:col-span-4 md:border-l md:pl-2">
-              <span className="sr-only">Event category</span>
-              <Icon name="expand_more" className="pointer-events-none absolute right-3 text-[20px] text-muted" />
-              <select
-                name="category"
-                className="min-h-11 w-full cursor-pointer appearance-none rounded-lg bg-transparent pr-10 pl-3 text-sm focus:ring-2 focus:ring-vermilion/40 focus:outline-none"
-              >
-                <option value="">All Categories</option>
-                {categories.map(({ value }) => (
-                  <option key={value} value={value}>
-                    {value}
-                  </option>
-                ))}
-              </select>
             </label>
             <button
               type="submit"
-              className="min-h-11 w-full rounded-lg bg-vermilion px-4 text-sm font-semibold tracking-[0.01em] whitespace-nowrap text-on-accent transition-colors duration-[120ms] ease-out hover:bg-brand-red focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:ring-offset-2 focus-visible:outline-none md:col-span-3"
+              className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand-red px-6 text-sm font-bold whitespace-nowrap text-white transition hover:bg-vermilion focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none motion-safe:active:scale-95"
             >
-              Explore Events
+              Find a show
+              <Icon name="arrow_forward" className="text-[18px] motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
             </button>
-          </form>
+          </motion.form>
 
-          <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1">
-            {highlights.map(({ icon, label }) => (
-              <li key={label} className="flex items-center gap-2 text-sm">
-                <Icon name={icon} className="text-[20px] text-secondary-light" />
-                {label}
-              </li>
-            ))}
-          </ul>
+          {events.length > 0 && <NextTicket event={events[0]} />}
+
+          <motion.div {...rise(0.58)} className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+            <ul className="flex flex-wrap gap-x-6 gap-y-2">
+              {highlights.map(({ icon, label }) => (
+                <li key={label} className="flex items-center gap-2">
+                  <Icon name={icon} className="text-[20px] text-secondary-light" />
+                  {label}
+                </li>
+              ))}
+            </ul>
+            <Link to="/#categories" preventScrollReset className="font-semibold text-white underline underline-offset-4 hover:text-blush">
+              Browse categories
+            </Link>
+          </motion.div>
         </div>
 
-        <div className="lg:col-span-5 lg:w-full lg:max-w-md lg:justify-self-end">
-          <FeaturedEventCard event={featuredEvent} isLoading={isFeaturedLoading} />
-        </div>
+        <HeroTickets events={events} isLoading={isLoading} />
       </div>
     </section>
   )

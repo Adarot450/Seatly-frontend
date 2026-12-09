@@ -88,3 +88,15 @@ const compactFormatter = new Intl.NumberFormat('en', { notation: 'compact', maxi
 export function formatCompact(value) {
   return compactFormatter.format(value)
 }
+
+const stampFormatter = new Intl.DateTimeFormat('en-GB', {
+  weekday: 'short',
+  day: '2-digit',
+  month: 'short',
+  timeZone: EVENT_TIME_ZONE,
+})
+
+// The parts of a stamped date: { weekday: 'Sat', day: '12', month: 'Dec' }.
+export function formatDateStamp(iso) {
+  return Object.fromEntries(stampFormatter.formatToParts(new Date(iso)).map(({ type, value }) => [type, value]))
+}
