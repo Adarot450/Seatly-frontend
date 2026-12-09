@@ -8,8 +8,10 @@ import ReviewSummary from '../components/booking/ReviewSummary.jsx'
 import SeatConflictPanel from '../components/booking/SeatConflictPanel.jsx'
 import { useAuth } from '../hooks/useAuth.js'
 import { useEventSeating } from '../hooks/useEventSeating.js'
+import { useHoldSeats, useSeatHold } from '../hooks/useSeatHold.js'
 import { formatEventDate } from '../lib/format.js'
-import { bookingSeatsUrl, hasEventStarted, parseSeatIds } from '../lib/seats.js'
+import { releaseHold } from '../lib/seatHolds.js'
+import { bookingSeatsUrl, hasEventStarted, isSeatTaken, parseSeatIds } from '../lib/seats.js'
 
 function ReservationReviewPage() {
   const { eventId } = useParams()
@@ -23,10 +25,15 @@ function ReservationReviewPage() {
   const [now] = useState(() => Date.now())
 
   const requestedIds = parseSeatIds(searchParams.get('seats'))
+  // When the hold runs out the seats go back on sale, so the shopper starts again from the seat map.
+  const { heldByOthers, expiresAt } = useSeatHold(eventId, () =>
+    navigate(bookingSeatsUrl(eventId, []), { replace: true, state: { holdExpired: true } }),
+  )
   const requestedSeats = (seats ?? []).filter((seat) => requestedIds.includes(seat.seatId))
-  const availableSeats = requestedSeats.filter((seat) => !seat.isBooked)
-  const unavailableSeats = requestedSeats.filter((seat) => seat.isBooked)
+  const availableSeats = requestedSeats.filter((seat) => !isSeatTaken(seat, heldByOthers))
+  const unavailableSeats = requestedSeats.filter((seat) => isSeatTaken(seat, heldByOthers))
   const seatMapUrl = bookingSeatsUrl(eventId, availableSeats.map((seat) => seat.seatId))
+  useHoldSeats(eventId, seats && !isSubmitting ? availableSeats.map((seat) => seat.seatId) : null)
 
   const confirm = async () => {
     setIsSubmitting(true)
@@ -36,6 +43,7 @@ function ReservationReviewPage() {
         { eventId: event.eventId, seatIds: availableSeats.map((seat) => seat.seatId) },
         { token },
       )
+      releaseHold(eventId)
       navigate(`/bookings/${booking.bookingId}`, { replace: true, state: { booking } })
     } catch (requestError) {
       setIsSubmitting(false)
@@ -112,6 +120,7 @@ function ReservationReviewPage() {
         <ReviewSummary
           ticketPrice={event.ticketPrice}
           seatCount={availableSeats.length}
+          holdExpiresAt={expiresAt}
           isSubmitting={isSubmitting || isLoading}
           error={submitError}
           onConfirm={confirm}

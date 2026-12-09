@@ -244,7 +244,7 @@ export function buildSeatLayout(seats, category) {
 }
 
 // Finds `count` free seats side by side in one section, preferring the venue's best rows and the centre line.
-export function findBestBlock(layout, count) {
+export function findBestBlock(layout, count, isTaken = (seat) => seat.isBooked) {
   let best = null
   layout.rows.forEach((row, rowIndex) => {
     const rowCost = Math.abs(rowIndex - layout.idealRow) * 4
@@ -256,7 +256,7 @@ export function findBestBlock(layout, count) {
     for (const group of sections.values()) {
       for (let start = 0; start + count <= group.length; start += 1) {
         const block = group.slice(start, start + count)
-        if (block.some((placed) => placed.seat.isBooked)) continue
+        if (block.some((placed) => isTaken(placed.seat))) continue
         const centerX = (block[0].x + block[block.length - 1].x) / 2
         const cost = rowCost + Math.abs(centerX) / layout.pitch
         if (!best || cost < best.cost) best = { cost, ids: block.map((placed) => placed.seat.seatId) }

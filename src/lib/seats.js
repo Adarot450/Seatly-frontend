@@ -22,9 +22,15 @@ export function serializeSeatIds(ids) {
   return ids.join(',')
 }
 
-export function getSeatState(seat, selectedIds) {
+export function getSeatState(seat, selectedIds, heldIds) {
   if (seat.isBooked) return 'booked'
-  return selectedIds.has(seat.seatId) ? 'selected' : 'available'
+  if (selectedIds.has(seat.seatId)) return 'selected'
+  return heldIds?.has(seat.seatId) ? 'held' : 'available'
+}
+
+// A seat can't be picked when it's booked or another shopper is holding it.
+export function isSeatTaken(seat, heldIds) {
+  return seat.isBooked || Boolean(heldIds?.has(seat.seatId))
 }
 
 export function seatLabel(seat) {
