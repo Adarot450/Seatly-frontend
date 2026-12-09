@@ -1,20 +1,46 @@
 import { useRef, useState } from 'react'
 import { Link, Navigate, useParams, useSearchParams } from 'react-router'
-import { CategoryTiles } from '../components/categories/CategoryPicker.jsx'
+import concertPhoto from '../assets/concert-shkoon-cairo.jpg'
 import EventResults from '../components/events/EventResults.jsx'
+import Reveal from '../components/motion/Reveal.jsx'
 import Button from '../components/ui/Button.jsx'
 import Icon from '../components/ui/Icon.jsx'
 import StatusPanel from '../components/ui/StatusPanel.jsx'
 import { useEvents } from '../hooks/useEvents.js'
-import { normalizeCategory } from '../lib/categories.js'
+import { categories, categoryPath, normalizeCategory } from '../lib/categories.js'
+import { eventGuide } from '../lib/eventGuide.js'
 import { parsePage, toEventsSearchParams } from '../lib/eventsUrl.js'
 import { toDateParam } from '../lib/format.js'
 
 const PAGE_SIZE = 9
 
-const eyebrow = 'text-xs leading-4 font-semibold tracking-[0.02em] text-vermilion uppercase'
-const pageTitle =
-  'text-2xl leading-[30px] font-bold tracking-[-0.01em] lg:text-4xl lg:leading-[42px] lg:tracking-[-0.015em]'
+const chip =
+  'inline-flex shrink-0 items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-semibold transition-colors duration-[120ms] focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none'
+const idleChip = 'border-outline-variant bg-surface text-espresso hover:bg-surface-container-low'
+
+// Switch category without going back; the row scrolls sideways on phones.
+function CategoryChips({ current }) {
+  return (
+    <nav aria-label="Categories" className="-mx-4 flex gap-2 overflow-x-auto px-4 py-1 sm:mx-0 sm:flex-wrap sm:px-0">
+      <Link to="/#categories" className={`${chip} ${idleChip}`}>
+        All
+      </Link>
+      {categories.map(({ value, icon }) => (
+        <Link
+          key={value}
+          to={categoryPath(value)}
+          aria-current={value === current ? 'page' : undefined}
+          // Keeps the current chip in view on narrow screens.
+          ref={value === current ? (node) => node?.parentElement.scrollTo({ left: node.offsetLeft - node.parentElement.offsetLeft - 16 }) : undefined}
+          className={`${chip} ${value === current ? 'border-vermilion bg-vermilion text-on-accent' : idleChip}`}
+        >
+          <Icon name={icon} className="text-[18px]" />
+          {value}
+        </Link>
+      ))}
+    </nav>
+  )
+}
 
 function CategoryEvents({ category }) {
   const [searchParams, setSearchParams] = useSearchParams()
@@ -31,27 +57,27 @@ function CategoryEvents({ category }) {
   }
 
   return (
-    <div className="mx-auto flex max-w-[1280px] flex-col gap-6 px-4 py-12 sm:px-6">
-      <header className="flex flex-col gap-4">
-        <Link
-          to="/categories"
-          className="inline-flex items-center gap-1 self-start rounded text-sm font-semibold tracking-[0.01em] text-muted transition-colors duration-[120ms] hover:text-vermilion focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none"
-        >
-          <Icon name="arrow_back" className="text-[18px]" />
-          All categories
-        </Link>
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="flex flex-col gap-1">
-            <span className={eyebrow}>Categories</span>
-            <h1 className={pageTitle}>{category} Events in Egypt</h1>
-          </div>
+    <>
+      <header className="theme-fixed relative isolate overflow-hidden bg-night text-blush">
+        {data && <img src={data.items[0]?.imageUrl || concertPhoto} alt="" className="absolute inset-0 -z-20 size-full object-cover opacity-50" />}
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-night via-night/80 to-night/20" />
+        <Reveal className="mx-auto max-w-[1280px] px-4 py-14 sm:px-6 lg:py-20">
+          <p className="flex items-center gap-3 text-xs font-bold tracking-[0.2em] uppercase">
+            <span aria-hidden="true" className="h-0.5 w-8 bg-brand-red" />
+            Categories
+          </p>
+          <h1 className="mt-4 text-4xl leading-none font-extrabold tracking-[-0.02em] text-white lg:text-6xl">{category} in Egypt</h1>
+          <p className="mt-4 max-w-xl text-lg text-blush/85">{eventGuide(category).intro}</p>
           {data && (
-            <p aria-live="polite" className="font-mono text-xs leading-4 font-medium tracking-[0.02em] text-muted tabular-nums">
+            <p aria-live="polite" className="mt-4 font-mono text-xs font-medium tracking-[0.02em] text-blush/70 tabular-nums">
               Showing {data.items.length} of {totalItems} upcoming {totalItems === 1 ? 'event' : 'events'}
             </p>
           )}
-        </div>
+        </Reveal>
       </header>
+
+      <div className="mx-auto flex max-w-[1280px] flex-col gap-6 px-4 py-8 sm:px-6">
+        <CategoryChips current={category} />
 
       <section ref={resultsRef} aria-label={`${category} events`} className="scroll-mt-[96px]">
         <div aria-live="polite">
@@ -72,7 +98,8 @@ function CategoryEvents({ category }) {
           />
         </div>
       </section>
-    </div>
+      </div>
+    </>
   )
 }
 
@@ -80,18 +107,9 @@ function CategoriesPage() {
   const { category: slug } = useParams()
   const category = normalizeCategory(slug)
 
-  if (slug && !category) return <Navigate to="/categories" replace />
-  if (category) return <CategoryEvents key={category} category={category} />
-
-  return (
-    <div className="mx-auto flex max-w-[1280px] flex-col gap-8 px-4 py-12 sm:px-6">
-      <header className="flex flex-col gap-1">
-        <span className={eyebrow}>Categories</span>
-        <h1 className={pageTitle}>What are you in the mood for?</h1>
-      </header>
-      <CategoryTiles />
-    </div>
-  )
+  // The category list lives on the home page, so /categories and unknown names go there.
+  if (!category) return <Navigate to="/#categories" replace />
+  return <CategoryEvents key={category} category={category} />
 }
 
 export default CategoriesPage

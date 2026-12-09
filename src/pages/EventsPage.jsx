@@ -9,7 +9,7 @@ import { normalizeCategory } from '../lib/categories.js'
 import { CUSTOM_RANGE, getDateRangeOptions, normalizeDateParam, normalizeDateRange, resolveDateRange } from '../lib/dateRanges.js'
 import { parsePage, toEventsSearchParams } from '../lib/eventsUrl.js'
 
-const PAGE_SIZE = 6
+const PAGE_SIZE = 12
 
 function EventsPage() {
   const [searchParams, setSearchParams] = useSearchParams()
@@ -63,15 +63,15 @@ function EventsPage() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-1">
             <span className="text-xs leading-4 font-semibold tracking-[0.02em] text-vermilion uppercase">
-              Events Directory
+              Events
             </span>
             <h1 className="text-2xl leading-[30px] font-bold tracking-[-0.01em] lg:text-4xl lg:leading-[42px] lg:tracking-[-0.015em]">
-              All Active Events in Egypt
+              All events in Egypt
             </h1>
           </div>
           {data && (
             <p aria-live="polite" className="font-mono text-xs leading-4 font-medium tracking-[0.02em] text-muted tabular-nums">
-              Showing {data.items.length} of {totalItems} active {totalItems === 1 ? 'event' : 'events'}
+              Showing {data.items.length} of {totalItems} upcoming {totalItems === 1 ? 'event' : 'events'}
             </p>
           )}
         </div>
