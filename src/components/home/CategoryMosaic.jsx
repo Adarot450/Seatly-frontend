@@ -14,6 +14,9 @@ const HEADER_HEIGHT = 56
 function CategoryMosaic({ events }) {
   const section = useRef(null)
   const { hash, key } = useLocation()
+  // Weekend and trending sit above and grow when events arrive, so glide again once they have.
+  const ready = events.length > 0
+
   // The navbar links here with #categories. The element's id differs on purpose, so the router
   // doesn't jump to it instantly and this can glide there instead.
   useEffect(() => {
@@ -27,7 +30,7 @@ function CategoryMosaic({ events }) {
       clearTimeout(timer)
       stop?.()
     }
-  }, [hash, key])
+  }, [hash, key, ready])
 
   const tiles = categories
     .map((category) => {
@@ -40,7 +43,7 @@ function CategoryMosaic({ events }) {
     <section id="category-list" ref={section} aria-labelledby="categories-heading" className="mx-auto max-w-[1280px] px-4 py-12 sm:px-6 lg:py-16">
       <Reveal>
         <h2 id="categories-heading" className="mb-8 text-4xl leading-none font-extrabold tracking-[-0.02em] lg:text-6xl">
-          Pick your scene
+          Browse by category
         </h2>
       </Reveal>
       <ul className="grid auto-rows-[8rem] grid-cols-2 gap-4 lg:auto-rows-[9.5rem] lg:grid-cols-4">
