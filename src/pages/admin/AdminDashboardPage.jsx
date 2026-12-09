@@ -3,6 +3,7 @@ import BookingStatusChart from '../../components/admin/charts/BookingStatusChart
 import CategoryTicketsChart from '../../components/admin/charts/CategoryTicketsChart.jsx'
 import OccupancyChart from '../../components/admin/charts/OccupancyChart.jsx'
 import RevenueChart from '../../components/admin/charts/RevenueChart.jsx'
+import SeatHeatmapChart from '../../components/admin/charts/SeatHeatmapChart.jsx'
 import EventBreakdownTable from '../../components/admin/EventBreakdownTable.jsx'
 import OccupancyBar from '../../components/admin/OccupancyBar.jsx'
 import { DashboardSkeleton } from '../../components/admin/DashboardSkeleton.jsx'
@@ -88,6 +89,7 @@ function AdminDashboardPage() {
           <CategoryTicketsChart {...historyProps} className="lg:col-span-7" />
           <BookingStatusChart confirmed={stats.confirmedBookings} cancelled={stats.cancelledBookings} className="lg:col-span-5" />
           <OccupancyChart events={stats.eventBreakdown} overallRate={stats.overallOccupancyRate} className="lg:col-span-12" />
+          <SeatHeatmapChart events={stats.eventBreakdown} className="lg:col-span-12" />
         </div>
 
         <section aria-labelledby="breakdown-heading" className="flex flex-col gap-4">
