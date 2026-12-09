@@ -2,7 +2,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { Link } from 'react-router'
 import concertPhoto from '../../assets/concert-shkoon-cairo.jpg'
 import Icon from '../ui/Icon.jsx'
-import HeroTickets from './HeroTickets.jsx'
+import HeroTickets, { NextTicket } from './HeroTickets.jsx'
 
 const highlights = [
   { icon: 'event_seat', label: 'Exact seats' },
@@ -90,6 +90,8 @@ function HomeHero({ onSearch, events, isLoading }) {
               <Icon name="arrow_forward" className="text-[18px] motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
             </button>
           </motion.form>
+
+          {events.length > 0 && <NextTicket event={events[0]} />}
 
           <motion.div {...rise(0.58)} className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
             <ul className="flex flex-wrap gap-x-6 gap-y-2">
