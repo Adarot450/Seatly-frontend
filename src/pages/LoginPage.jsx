@@ -4,12 +4,13 @@ import AuthLayout from '../components/auth/AuthLayout.jsx'
 import FormField from '../components/auth/FormField.jsx'
 import { useAuth } from '../hooks/useAuth.js'
 import { useZodForm } from '../hooks/useZodForm.js'
+import { categories } from '../lib/categories.js'
 import { applyServerErrors } from '../lib/forms.js'
 import { loginSchema } from '../schemas/auth.js'
 
 const stats = [
-  { value: '8', label: 'Event Categories' },
-  { value: '3', label: 'Booking Modes' },
+  { value: categories.length, label: 'Event Categories' },
+  { value: '1', label: 'QR Ticket per Booking' },
   { value: 'EGP 0', label: 'Service Fees' },
 ]
 
@@ -47,7 +48,7 @@ function LoginPage() {
           <br className="hidden lg:block" /> to Egypt&apos;s live culture.
         </>
       }
-      description="Access your reserved seats, browse individual digital QR tickets, and manage upcoming reservations across Cairo, Giza, Alexandria, and El Alamein."
+      description="Access your reserved seats, open your digital QR tickets, and manage upcoming reservations across Cairo, Giza, Aswan, and El Gouna."
       highlights={
         <dl className="grid grid-cols-3 gap-4">
           {stats.map(({ value, label }) => (
