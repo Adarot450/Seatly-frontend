@@ -4,7 +4,7 @@ import Icon from '../../ui/Icon.jsx'
 // Screen readers get the numbers as a table; the drawn chart is a visual copy of it.
 function DataTable({ caption, columns, rows }) {
   return (
-    <table className="sr-only">
+    <table>
       <caption>{caption}</caption>
       <thead>
         <tr>
@@ -50,7 +50,12 @@ function ChartCard({ id, title, description, actions, isLoading, error, onRetry,
     body = (
       <>
         <div aria-hidden="true">{children}</div>
-        {table && <DataTable {...table} />}
+        {table && (
+          // Tables ignore the 1px width of sr-only, so a wrapper has to do the hiding.
+          <div className="sr-only">
+            <DataTable {...table} />
+          </div>
+        )}
       </>
     )
   }
