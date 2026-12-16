@@ -64,8 +64,22 @@ export const router = createBrowserRouter([
       {
         element: <RequireAuth />,
         children: [
-          { path: 'events/:eventId/book', element: <SeatSelectionPage /> },
-          { path: 'events/:eventId/book/review', element: <ReservationReviewPage /> },
+          {
+            path: 'events/:eventId/book',
+            element: (
+              <RedirectAdmin to="/admin/events">
+                <SeatSelectionPage />
+              </RedirectAdmin>
+            ),
+          },
+          {
+            path: 'events/:eventId/book/review',
+            element: (
+              <RedirectAdmin to="/admin/events">
+                <ReservationReviewPage />
+              </RedirectAdmin>
+            ),
+          },
           {
             path: 'bookings',
             element: (

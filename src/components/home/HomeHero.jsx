@@ -1,4 +1,4 @@
-import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
+import { motion } from 'motion/react'
 import { Link } from 'react-router'
 import concertPhoto from '../../assets/concert-shkoon-cairo.jpg'
 import Icon from '../ui/Icon.jsx'
@@ -19,10 +19,6 @@ const rise = (delay) => ({
 })
 
 function HomeHero({ onSearch, events, isLoading }) {
-  const reduced = useReducedMotion()
-  const { scrollY } = useScroll()
-  const photoY = useTransform(scrollY, [0, 700], [0, reduced ? 0 : 140])
-
   const handleSubmit = (event) => {
     event.preventDefault()
     onSearch({ search: String(new FormData(event.currentTarget).get('search') ?? '').trim() })
@@ -33,11 +29,10 @@ function HomeHero({ onSearch, events, isLoading }) {
       <motion.img
         src={concertPhoto}
         alt=""
-        style={{ y: photoY }}
         initial={{ scale: 1.15 }}
         animate={{ scale: 1.05 }}
         transition={{ duration: 1.6, ease: 'easeOut' }}
-        className="absolute inset-0 -z-20 size-full object-cover opacity-45"
+        className="absolute inset-0 -z-20 size-full object-cover opacity-45 motion-safe:scroll-drift"
       />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-night via-night/80 to-night/30" />
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-night to-transparent" />

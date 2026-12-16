@@ -3,6 +3,7 @@ import { AuthCard, FormError, SubmitButton } from '../components/auth/AuthCard.j
 import AuthLayout from '../components/auth/AuthLayout.jsx'
 import FormField from '../components/auth/FormField.jsx'
 import { useAuth } from '../hooks/useAuth.js'
+import { useToast } from '../hooks/useToast.js'
 import { useZodForm } from '../hooks/useZodForm.js'
 import { applyServerErrors } from '../lib/forms.js'
 import { registerSchema } from '../schemas/auth.js'
@@ -27,6 +28,7 @@ function CheckIcon() {
 
 function RegisterPage() {
   const { register: createAccount } = useAuth()
+  const toast = useToast()
   const navigate = useNavigate()
   const location = useLocation()
   const redirectTo = location.state?.from ?? '/'
@@ -42,9 +44,11 @@ function RegisterPage() {
 
   const onSubmit = async ({ fullName, email, password }) => {
     try {
-      await createAccount({ fullName, email, password })
+      const user = await createAccount({ fullName, email, password })
+      toast.success(`Welcome to Seatly, ${user.fullName}.`, { title: 'Account created' })
       navigate(redirectTo, { replace: true })
     } catch (error) {
+      toast.error(error.message, { title: "Couldn't create account" })
       if (error.status === 409) {
         setError('email', { type: 'server', message: error.message }, { shouldFocus: true })
       } else {

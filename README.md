@@ -35,7 +35,14 @@ npm run dev
 
 Open http://localhost:5173. The API only accepts requests from that address by default, so if Vite picks another port, add it to `Cors:AllowedOrigins` in the API.
 
-In development the API seeds an admin and a client account. The logins are in its README.
+### Test accounts
+
+In development the API seeds these accounts:
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | `admin@tazkarti.com` | `Admin@123` |
+| Client | `client@tazkarti.com` | `Client@123` |
 
 ### Configuration
 

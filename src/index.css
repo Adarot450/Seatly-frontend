@@ -100,6 +100,21 @@
   }
 }
 
+/* The hero photo drifts down slower than the page scrolls. Browsers without scroll timelines keep it still. */
+@utility scroll-drift {
+  @supports (animation-timeline: scroll()) {
+    animation: scroll-drift linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 700px;
+  }
+}
+
+@keyframes scroll-drift {
+  to {
+    translate: 0 140px;
+  }
+}
+
 @keyframes skeleton-sweep {
   to {
     translate: 100% 0;

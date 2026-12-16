@@ -3,6 +3,7 @@ import { AuthCard, FormError, SubmitButton } from '../components/auth/AuthCard.j
 import AuthLayout from '../components/auth/AuthLayout.jsx'
 import FormField from '../components/auth/FormField.jsx'
 import { useAuth } from '../hooks/useAuth.js'
+import { useToast } from '../hooks/useToast.js'
 import { useZodForm } from '../hooks/useZodForm.js'
 import { categories } from '../lib/categories.js'
 import { applyServerErrors } from '../lib/forms.js'
@@ -16,6 +17,7 @@ const stats = [
 
 function LoginPage() {
   const { login } = useAuth()
+  const toast = useToast()
   const navigate = useNavigate()
   const location = useLocation()
   const redirectTo = location.state?.from ?? '/'
@@ -29,11 +31,14 @@ function LoginPage() {
 
   const onSubmit = async (credentials) => {
     try {
-      await login(credentials)
+      const user = await login(credentials)
+      toast.success(`Welcome back, ${user.fullName}.`, { title: 'Signed in' })
       navigate(redirectTo, { replace: true })
     } catch (error) {
+      const message = error.status === 401 ? 'Incorrect email or password.' : error.message
+      toast.error(message, { title: "Couldn't sign in" })
       if (error.status === 401) {
-        setError('root.server', { type: 'server', message: 'Incorrect email or password.' })
+        setError('root.server', { type: 'server', message })
       } else {
         applyServerErrors(setError, error, ['email', 'password'])
       }

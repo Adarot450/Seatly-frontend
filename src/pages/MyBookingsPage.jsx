@@ -6,6 +6,7 @@ import Button from '../components/ui/Button.jsx'
 import Icon from '../components/ui/Icon.jsx'
 import StatusPanel from '../components/ui/StatusPanel.jsx'
 import { useMyBookings } from '../hooks/useMyBookings.js'
+import { useToast } from '../hooks/useToast.js'
 import { groupBookings, isAccessError } from '../lib/bookings.js'
 import { bookingCode } from '../lib/seats.js'
 
@@ -87,26 +88,25 @@ function MyBookingsPage() {
   const { bookings, error, isLoading, reload, replaceBooking } = useMyBookings()
   const [now] = useState(() => Date.now())
   const [bookingToCancel, setBookingToCancel] = useState(null)
-  const [notice, setNotice] = useState(null)
+  const toast = useToast()
 
   const groups = useMemo(() => (bookings ? groupBookings(bookings, now) : null), [bookings, now])
   const counts = groups && Object.fromEntries(TABS.map((tab) => [tab.id, groups[tab.id].length]))
   const tab = TABS.find((t) => t.id === activeTab)
 
   const changeTab = (next) => {
-    setNotice(null)
     setSearchParams(next === 'upcoming' ? {} : { tab: next }, { replace: true })
   }
 
   const handleCancelled = (updated) => {
     replaceBooking(updated)
     setBookingToCancel(null)
-    setNotice(`Reservation #${bookingCode(updated.bookingId)} was cancelled and its seats were released.`)
+    toast.success(`#${bookingCode(updated.bookingId)} was cancelled and its seats were released.`, { title: 'Reservation cancelled' })
   }
 
   const handleStale = () => {
     setBookingToCancel(null)
-    setNotice('That reservation had already been cancelled. Your list has been refreshed.')
+    toast.info('This reservation was already cancelled. Your list has been refreshed.', { title: 'Already cancelled' })
     reload()
   }
 
@@ -169,15 +169,6 @@ function MyBookingsPage() {
         <h1 className="text-3xl leading-[38px] font-bold tracking-[-0.01em] lg:text-4xl lg:leading-[44px] lg:tracking-[-0.015em]">
           My Bookings
         </h1>
-      </div>
-
-      <div aria-live="polite" className="contents">
-        {notice && (
-          <p className="flex items-center gap-2 rounded-lg bg-secondary-container px-4 py-3 text-sm text-on-secondary-container">
-            <Icon name="check_circle" className="text-[18px]" />
-            {notice}
-          </p>
-        )}
       </div>
 
       {content}

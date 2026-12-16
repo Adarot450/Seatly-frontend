@@ -9,15 +9,17 @@ import SeatConflictPanel from '../components/booking/SeatConflictPanel.jsx'
 import { useAuth } from '../hooks/useAuth.js'
 import { useEventSeating } from '../hooks/useEventSeating.js'
 import { useHoldSeats, useSeatHold } from '../hooks/useSeatHold.js'
+import { useToast } from '../hooks/useToast.js'
 import { formatEventDate } from '../lib/format.js'
 import { releaseHold } from '../lib/seatHolds.js'
-import { bookingSeatsUrl, hasEventStarted, isSeatTaken, parseSeatIds } from '../lib/seats.js'
+import { bookingCode, bookingSeatsUrl, hasEventStarted, isSeatTaken, parseSeatIds } from '../lib/seats.js'
 
 function ReservationReviewPage() {
   const { eventId } = useParams()
   const [searchParams] = useSearchParams()
   const navigate = useNavigate()
   const { user, token, expireSession } = useAuth()
+  const toast = useToast()
   const { event, seats, error, isLoading, reload } = useEventSeating(eventId)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState(null)
@@ -44,9 +46,11 @@ function ReservationReviewPage() {
         { token },
       )
       releaseHold(eventId)
+      toast.success(`#${bookingCode(booking.bookingId)} for "${event.title}" is confirmed.`, { title: 'Reservation confirmed' })
       navigate(`/bookings/${booking.bookingId}`, { replace: true, state: { booking } })
     } catch (requestError) {
       setIsSubmitting(false)
+      toast.error(requestError.message, { title: "Couldn't complete reservation" })
       if (requestError.status === 401) {
         expireSession(token)
       } else if (requestError.status === 409) {

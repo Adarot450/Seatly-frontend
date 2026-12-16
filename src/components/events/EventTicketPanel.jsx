@@ -1,5 +1,7 @@
+import { useAuth } from '../../hooks/useAuth.js'
 import { formatPrice } from '../../lib/format.js'
 import { MAX_SEATS_PER_BOOKING } from '../../lib/seats.js'
+import OccupancyBar from '../admin/OccupancyBar.jsx'
 import SeatAvailability from '../home/SeatAvailability.jsx'
 import Button from '../ui/Button.jsx'
 import Icon from '../ui/Icon.jsx'
@@ -11,8 +13,9 @@ function bookingState(event, hasStarted) {
 }
 
 function EventTicketPanel({ event, hasStarted }) {
+  const { user } = useAuth()
   const closed = bookingState(event, hasStarted)
-  const availablePercent = event.totalSeats > 0 ? Math.round((event.availableSeats / event.totalSeats) * 100) : 0
+  const availableRate = event.totalSeats > 0 ? event.availableSeats / event.totalSeats : 0
 
   return (
     <aside
@@ -37,19 +40,18 @@ function EventTicketPanel({ event, hasStarted }) {
             {event.availableSeats} / {event.totalSeats}
           </span>
         </div>
-        <div
-          role="progressbar"
-          aria-label="Seats left"
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={availablePercent}
-          className="h-2 overflow-hidden rounded-full bg-surface-container"
-        >
-          <div className="h-full rounded-full bg-vermilion" style={{ width: `${availablePercent}%` }} />
-        </div>
+        <OccupancyBar rate={availableRate} label="Seats left" tone="vermilion" />
       </div>
 
-      {closed ? (
+      {user?.role === 'Admin' ? (
+        <>
+          <Button variant="primary" to={`/admin/events/${event.eventId}/edit`} className="w-full">
+            <Icon name="edit" className="text-[18px]" />
+            Edit event
+          </Button>
+          <p className="text-center text-xs leading-4 text-muted">Seats can only be reserved from a customer account.</p>
+        </>
+      ) : closed ? (
         <div className="flex flex-col gap-3">
           <Button variant="primary" className="w-full" disabled>
             {closed.label}
