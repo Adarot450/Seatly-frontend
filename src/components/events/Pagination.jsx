@@ -13,7 +13,7 @@ function getPageItems(current, total) {
 }
 
 const stepButton =
-  'inline-flex min-h-10 items-center gap-1 rounded-lg border border-outline-variant bg-surface px-4 text-xs leading-4 font-semibold tracking-[0.02em] text-espresso transition-colors duration-[120ms] ease-out hover:bg-surface-container-low focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-surface-container-low disabled:text-muted'
+  'inline-flex min-h-10 pointer-coarse:min-h-11 items-center gap-1 rounded-lg border border-outline-variant bg-surface px-4 text-xs leading-4 font-semibold tracking-[0.02em] text-espresso transition-colors duration-[120ms] ease-out hover:bg-surface-container-low focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-surface-container-low disabled:text-muted'
 
 function Pagination({ currentPage, totalPages, disabled, onPageChange }) {
   if (totalPages <= 1) return null

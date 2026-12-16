@@ -26,7 +26,7 @@ function EventBreakdownTable({ events }) {
               <td data-wide className={td}>
                 <Link
                   to={`/admin/events/${event.eventId}/edit`}
-                  className="font-semibold text-espresso hover:text-vermilion focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none"
+                  className="tap font-semibold text-espresso hover:text-vermilion focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none"
                 >
                   {event.title}
                 </Link>

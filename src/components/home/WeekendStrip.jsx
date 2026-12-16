@@ -71,7 +71,7 @@ function WeekendStrip({ events }) {
                   aria-pressed={isSelected}
                   disabled={day.isPast || !weekend.some((event) => dayOf(event) === day.key)}
                   onClick={() => setSelectedDay(isSelected ? null : day.key)}
-                  className={`min-h-10 rounded-full border px-4 text-sm font-semibold focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none disabled:opacity-40 ${isSelected ? 'border-vermilion bg-vermilion text-on-accent' : 'border-outline-variant bg-surface'}`}
+                  className={`min-h-10 pointer-coarse:min-h-11 rounded-full border px-4 text-sm font-semibold focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none disabled:opacity-40 ${isSelected ? 'border-vermilion bg-vermilion text-on-accent' : 'border-outline-variant bg-surface'}`}
                 >
                   {day.label}
                 </button>
