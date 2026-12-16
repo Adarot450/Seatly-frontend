@@ -8,7 +8,7 @@ export function BookingPageShell({ header, children }) {
   return (
     <>
       {header}
-      <div className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6 lg:py-12">{children}</div>
+      <div className="mx-auto max-w-[1280px] px-4 py-4 sm:px-6 sm:py-8 lg:py-12">{children}</div>
     </>
   )
 }

@@ -272,7 +272,7 @@ function SeatMapCanvas({ layout, selectedIds, heldIds, onToggle, onHover, label 
   }, [])
 
   return (
-    <svg viewBox={layout.viewBox} role="group" aria-label={label} className="block h-auto w-full touch-pan-x touch-pan-y select-none">
+    <svg viewBox={layout.viewBox} role="group" aria-label={label} className="block h-auto w-full touch-manipulation select-none">
       <defs>
         <linearGradient id={beamId} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" className="[stop-color:var(--color-vermilion)]" stopOpacity="0.16" />
