@@ -121,7 +121,7 @@ function EventForm({ initialValues, layoutLocked = false, submitLabel, pendingLa
   }
 
   return (
-    <form noValidate onSubmit={handleSubmit(submit)} className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+    <form noValidate onSubmit={handleSubmit(submit)} className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
       <div className="flex min-w-0 flex-col gap-6">
         <Section title="Event details">
           <FormField label="Title" error={errors.title?.message} maxLength={150} {...register('title')} />
