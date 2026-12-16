@@ -4,13 +4,13 @@ import Button from '../ui/Button.jsx'
 import Icon from '../ui/Icon.jsx'
 import EventStatusBadge from './EventStatusBadge.jsx'
 
-const th = 'px-4 py-3 text-left text-xs font-semibold tracking-[0.08em] text-muted uppercase'
-const td = 'px-4 py-3 align-middle'
+const th = 'px-3 py-3 text-left text-xs font-semibold tracking-[0.08em] text-muted uppercase'
+const td = 'px-3 py-3 align-middle'
 
 function AdminEventsTable({ events, pendingId, onDeactivate, onReactivate }) {
   return (
     <div className="relative overflow-x-auto rounded-xl border border-outline-variant bg-surface">
-      <table className="w-full min-w-[960px] text-sm">
+      <table className="stack-table w-full text-sm">
         <caption className="sr-only">Events</caption>
         <thead className="border-b border-outline-variant bg-surface-container-low">
           <tr>
@@ -33,27 +33,27 @@ function AdminEventsTable({ events, pendingId, onDeactivate, onReactivate }) {
                 key={event.eventId}
                 className={`transition-colors duration-[120ms] hover:bg-surface-container-low ${event.isActive ? '' : 'bg-surface-container-low/60'}`}
               >
-                <td className={td}>
+                <td data-wide className={`${td} w-full max-w-0`}>
                   <div className="flex items-center gap-3">
                     <EventImage src={event.imageUrl} alt={event.title} className="h-12 w-16 shrink-0 rounded-lg" />
                     <div className="min-w-0">
-                      <p className="truncate font-semibold text-espresso">{event.title}</p>
-                      <p className="truncate text-xs text-muted">
+                      <p className="font-semibold text-espresso xl:truncate">{event.title}</p>
+                      <p className="text-xs text-muted xl:truncate">
                         {event.category} · {event.location}
                       </p>
                     </div>
                   </div>
                 </td>
-                <td className={`${td} whitespace-nowrap text-muted`}>{formatEventDateLong(event.eventDate)}</td>
-                <td className={`${td} text-right whitespace-nowrap tabular-nums`}>{formatPrice(event.ticketPrice)}</td>
-                <td className={`${td} text-right whitespace-nowrap tabular-nums`}>
+                <td data-label="Date" className={`${td} whitespace-nowrap text-muted`}>{formatEventDateLong(event.eventDate)}</td>
+                <td data-label="Price" className={`${td} text-right whitespace-nowrap tabular-nums`}>{formatPrice(event.ticketPrice)}</td>
+                <td data-label="Seats booked" className={`${td} text-right whitespace-nowrap tabular-nums`}>
                   {booked} / {event.totalSeats}
                 </td>
-                <td className={td}>
+                <td data-label="Status" className={td}>
                   <EventStatusBadge isActive={event.isActive} />
                 </td>
-                <td className={td}>
-                  <div className="flex justify-end gap-2">
+                <td data-wide className={td}>
+                  <div className="flex gap-2 *:flex-1 xl:justify-end xl:*:flex-none">
                     <Button size="sm" to={`/admin/events/${event.eventId}/edit`} aria-label={`Edit ${event.title}`}>
                       <Icon name="edit" className="text-[18px]" />
                       Edit

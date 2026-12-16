@@ -87,9 +87,9 @@ function SeatHeatmapChart({ events, className }) {
       }}
     >
       <div className="overflow-x-auto">
-        <div className="flex min-w-[560px] flex-col gap-2">
+        <div className="flex flex-col gap-3 sm:min-w-[560px] sm:gap-2">
           <div className="flex items-end gap-3 text-[11px] max-sm:text-xs font-semibold tracking-[0.04em] text-muted uppercase">
-            <span className="w-40 shrink-0 sm:w-56">Event · stage side first</span>
+            <span className="w-56 shrink-0 max-sm:hidden">Event · stage side first</span>
             <div className="flex flex-1 gap-1">
               {headerLabels.map((label) => (
                 <span key={label} className="min-w-3 flex-1 text-center font-mono">
@@ -100,12 +100,12 @@ function SeatHeatmapChart({ events, className }) {
           </div>
           <ul className="flex flex-col gap-1.5">
             {shown.map((event, eventIndex) => (
-              <li key={event.eventId} className="flex items-center gap-3">
-                <div className="w-40 shrink-0 sm:w-56">
+              <li key={event.eventId} className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
+                <div className="min-w-0 sm:w-56 sm:shrink-0">
                   <p className="truncate text-sm font-semibold">{event.title}</p>
                   <p className="text-xs text-muted tabular-nums">{formatRate(event.occupancyRate)} booked</p>
                 </div>
-                <div className="flex flex-1 gap-1">
+                <div className="flex gap-1 sm:flex-1">
                   {Array.from({ length: columnCount }, (_, index) => {
                     const row = plans[eventIndex][index]
                     if (!row) return <span key={index} className="h-8 min-w-3 flex-1" />
