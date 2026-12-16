@@ -39,7 +39,7 @@ function BookingSteps({ currentStep }) {
 function BookingHeader({ backTo, backLabel = 'Back', title, subtitle, currentStep }) {
   return (
     <div className="border-b border-outline-variant bg-surface">
-      <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
+      <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2.5 sm:gap-4 sm:px-6 sm:py-4 short:py-1.5">
         <div className="flex min-w-0 items-center gap-4">
           <Link
             to={backTo}
@@ -50,7 +50,7 @@ function BookingHeader({ backTo, backLabel = 'Back', title, subtitle, currentSte
           </Link>
           <div className="h-8 w-px shrink-0 bg-outline-variant" />
           <div className="min-w-0">
-            <h1 className="truncate font-sans text-base leading-6 font-semibold">{title}</h1>
+            <h1 className="line-clamp-2 font-sans text-base leading-6 font-semibold">{title}</h1>
             {subtitle && <p className="truncate text-xs leading-4 tracking-[0.01em] text-muted">{subtitle}</p>}
           </div>
         </div>

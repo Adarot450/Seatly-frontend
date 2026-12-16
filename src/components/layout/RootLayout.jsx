@@ -36,7 +36,7 @@ function SiteHeader() {
 
   return (
     <header
-      className={`sticky top-0 z-30 border-b border-outline-variant backdrop-blur-xl transition-[background-color,box-shadow] duration-300 ${compact ? 'bg-surface/80 shadow-lg shadow-black/10' : 'bg-surface'}`}
+      className={`sticky top-0 z-30 short:static border-b border-outline-variant backdrop-blur-xl transition-[background-color,box-shadow] duration-300 ${compact ? 'bg-surface/80 shadow-lg shadow-black/10' : 'bg-surface'}`}
     >
       <div
         className={`mx-auto flex max-w-[1280px] items-center justify-between gap-3 px-4 transition-[height] duration-300 sm:gap-6 sm:px-6 md:grid md:grid-cols-[1fr_auto_1fr] ${compact ? 'h-14' : 'h-[72px]'}`}
