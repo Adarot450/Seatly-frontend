@@ -3,14 +3,14 @@ import { seatLabel } from '../../lib/seats.js'
 import EventImage from '../home/EventImage.jsx'
 
 const cardClass = 'flex flex-col gap-4 rounded-xl border border-outline-variant bg-surface p-6'
-const eyebrowClass = 'text-[11px] leading-[14px] font-semibold tracking-[0.03em] text-vermilion uppercase'
+const eyebrowClass = 'text-[11px] max-sm:text-xs leading-[14px] font-semibold tracking-[0.03em] text-vermilion uppercase'
 
 export function SeatChips({ seats, tone = 'default' }) {
   const toneClass = tone === 'unavailable' ? 'bg-error-container text-on-error-container line-through' : 'bg-surface-container text-espresso'
   return (
     <ul className="flex flex-wrap gap-2">
       {seats.map((seat) => (
-        <li key={seat.seatId} className={`rounded-md px-2 py-1 font-mono text-[11px] leading-4 ${toneClass}`}>
+        <li key={seat.seatId} className={`rounded-md px-2 py-1 font-mono text-[11px] max-sm:text-xs leading-4 ${toneClass}`}>
           {seatLabel(seat)}
         </li>
       ))}

@@ -13,7 +13,7 @@ function SeatConflictPanel({ message, unavailableSeats, seatMapUrl }) {
           <Icon name="event_busy" className="text-[24px]" />
         </span>
         <div className="flex flex-col gap-1">
-          <span className="text-[11px] leading-[14px] font-semibold tracking-[0.03em] text-error uppercase">Seat conflict detected</span>
+          <span className="text-[11px] max-sm:text-xs leading-[14px] font-semibold tracking-[0.03em] text-error uppercase">Seat conflict detected</span>
           <h2 id="seat-conflict-title" className="font-sans text-2xl leading-[30px] font-bold tracking-[-0.01em]">
             Reservation not completed
           </h2>

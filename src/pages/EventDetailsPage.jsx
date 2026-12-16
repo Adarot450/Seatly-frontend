@@ -19,7 +19,7 @@ function BackButton({ className = '' }) {
     <button
       type="button"
       onClick={() => (hasHistory ? navigate(-1) : navigate('/events'))}
-      className={`inline-flex items-center gap-1 self-start rounded text-sm font-semibold tracking-[0.01em] text-muted transition-colors duration-120 hover:text-vermilion focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none ${className}`}
+      className={`tap inline-flex items-center gap-1 self-start rounded text-sm font-semibold tracking-[0.01em] text-muted transition-colors duration-120 hover:text-vermilion focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none ${className}`}
     >
       <Icon name="arrow_back" className="text-[18px]" />
       Back
@@ -53,7 +53,7 @@ function EventDetails({ event }) {
       />
 
       <header className="flex flex-col gap-3">
-        <span className="inline-flex items-center gap-1 self-start rounded-full bg-surface-container px-3 py-1 text-[11px] leading-[14px] font-semibold tracking-[0.03em] text-vermilion uppercase">
+        <span className="inline-flex items-center gap-1 self-start rounded-full bg-surface-container px-3 py-1 text-[11px] max-sm:text-xs leading-[14px] font-semibold tracking-[0.03em] text-vermilion uppercase">
           <Icon name={categoryIcon} className="text-[14px]" />
           {event.category}
         </span>

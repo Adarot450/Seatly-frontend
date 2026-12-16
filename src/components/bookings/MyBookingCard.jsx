@@ -4,7 +4,7 @@ import EventImage from '../home/EventImage.jsx'
 import Button from '../ui/Button.jsx'
 import Icon from '../ui/Icon.jsx'
 
-const pillBase = 'rounded-full px-2.5 py-0.5 text-[11px] leading-[14px] font-semibold tracking-[0.03em] whitespace-nowrap'
+const pillBase = 'rounded-full px-2.5 py-0.5 text-[11px] max-sm:text-xs leading-[14px] font-semibold tracking-[0.03em] whitespace-nowrap'
 
 const pillTone = {
   Confirmed: 'bg-secondary-container text-on-secondary-container',

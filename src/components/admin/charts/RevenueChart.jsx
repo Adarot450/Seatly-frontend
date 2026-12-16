@@ -16,7 +16,7 @@ function RangePicker({ value, onChange }) {
           type="button"
           aria-pressed={range.id === value}
           onClick={() => onChange(range.id)}
-          className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors duration-[120ms] focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none ${
+          className={`rounded-md px-3 py-1.5 pointer-coarse:min-h-11 text-xs font-semibold transition-colors duration-[120ms] focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none ${
             range.id === value ? 'bg-espresso text-alabaster' : 'text-muted hover:text-espresso'
           }`}
         >

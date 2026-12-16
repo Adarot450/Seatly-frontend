@@ -1,6 +1,6 @@
 const LOW_STOCK_THRESHOLD = 20
 
-const pillBase = 'rounded-full px-2.5 py-0.5 text-[11px] leading-[14px] font-semibold tracking-[0.03em] whitespace-nowrap'
+const pillBase = 'rounded-full px-2.5 py-0.5 text-[11px] max-sm:text-xs leading-[14px] font-semibold tracking-[0.03em] whitespace-nowrap'
 
 function SeatAvailability({ availableSeats }) {
   if (availableSeats <= 0) {

@@ -25,18 +25,18 @@ function EventCard({ event }) {
         {stamp && (
           <span aria-hidden="true" className="absolute top-3 right-3 flex rotate-3 flex-col items-center rounded-lg border border-outline-variant bg-surface px-3 py-1 shadow-lg">
             <span className="font-headline text-2xl leading-6 font-bold">{stamp.day}</span>
-            <span className="text-[10px] font-semibold tracking-wider text-vermilion uppercase">{stamp.month}</span>
+            <span className="text-[10px] max-sm:text-xs font-semibold tracking-wider text-vermilion uppercase">{stamp.month}</span>
           </span>
         )}
       </div>
       <div className="flex flex-1 flex-col justify-between gap-4 p-6">
         <div className="flex flex-col gap-1">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] leading-[14px] font-semibold tracking-[0.03em] text-vermilion uppercase">
+            <span className="text-[11px] max-sm:text-xs leading-[14px] font-semibold tracking-[0.03em] text-vermilion uppercase">
               {event.category}
             </span>
             {isSellingFast(event) ? (
-              <span className="rounded-full bg-vermilion px-2.5 py-0.5 text-[11px] leading-[14px] font-semibold tracking-[0.03em] whitespace-nowrap text-on-accent">
+              <span className="rounded-full bg-vermilion px-2.5 py-0.5 text-[11px] max-sm:text-xs leading-[14px] font-semibold tracking-[0.03em] whitespace-nowrap text-on-accent">
                 Selling fast · {event.availableSeats} left
               </span>
             ) : (

@@ -165,7 +165,7 @@ function MyBookingsPage() {
   return (
     <div className="mx-auto flex max-w-[1040px] flex-col gap-8 px-4 py-8 sm:px-6 lg:py-12">
       <div className="flex flex-col gap-1">
-        <span className="text-[11px] leading-[14px] font-semibold tracking-[0.03em] text-vermilion uppercase">Customer Account</span>
+        <span className="text-[11px] max-sm:text-xs leading-[14px] font-semibold tracking-[0.03em] text-vermilion uppercase">Customer Account</span>
         <h1 className="text-3xl leading-[38px] font-bold tracking-[-0.01em] lg:text-4xl lg:leading-[44px] lg:tracking-[-0.015em]">
           My Bookings
         </h1>

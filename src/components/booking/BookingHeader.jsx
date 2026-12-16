@@ -21,7 +21,7 @@ function BookingSteps({ currentStep }) {
               }`}
             >
               <span
-                className={`flex size-6 items-center justify-center rounded-full text-[11px] ${
+                className={`flex size-6 items-center justify-center rounded-full text-[11px] max-sm:text-xs ${
                   isCurrent || isDone ? 'bg-vermilion text-on-accent' : 'bg-surface-container text-muted'
                 }`}
               >
@@ -43,7 +43,7 @@ function BookingHeader({ backTo, backLabel = 'Back', title, subtitle, currentSte
         <div className="flex min-w-0 items-center gap-4">
           <Link
             to={backTo}
-            className="inline-flex min-h-10 shrink-0 items-center gap-1 rounded-lg border border-outline-variant bg-surface px-3 text-sm font-semibold text-espresso transition-colors duration-[120ms] hover:bg-surface-container-low focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none"
+            className="inline-flex min-h-10 pointer-coarse:min-h-11 shrink-0 items-center gap-1 rounded-lg border border-outline-variant bg-surface px-3 text-sm font-semibold text-espresso transition-colors duration-[120ms] hover:bg-surface-container-low focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none"
           >
             <Icon name="arrow_back" className="text-[18px]" />
             {backLabel}

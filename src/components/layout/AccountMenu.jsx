@@ -5,7 +5,7 @@ import Avatar from '../ui/Avatar.jsx'
 import Icon from '../ui/Icon.jsx'
 
 const item =
-  'flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-sm font-semibold outline-none data-[highlighted]:bg-surface-container data-[highlighted]:text-vermilion'
+  'flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-sm font-semibold outline-none pointer-coarse:py-3 data-[highlighted]:bg-surface-container data-[highlighted]:text-vermilion'
 const separator = 'my-1 h-px bg-outline-variant'
 
 function LinkItem({ to, icon, state, className = '', children }) {
@@ -31,7 +31,7 @@ function AccountMenu({ navLinks }) {
     <Menu.Root modal={false}>
       <Menu.Trigger
         aria-label={isAuthenticated ? 'Account menu' : 'Menu'}
-        className={`group inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border border-outline-variant text-sm font-semibold transition-colors hover:bg-surface-container-low focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none data-[state=open]:border-vermilion ${isAuthenticated ? 'p-0.5 sm:pr-2' : 'size-10 justify-center md:hidden'}`}
+        className={`group inline-flex min-h-10 pointer-coarse:min-h-11 cursor-pointer items-center gap-2 rounded-full border border-outline-variant text-sm font-semibold transition-colors hover:bg-surface-container-low focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none data-[state=open]:border-vermilion ${isAuthenticated ? 'p-0.5 sm:pr-2' : 'size-10 justify-center pointer-coarse:size-11 md:hidden'}`}
       >
         {isAuthenticated ? (
           <>

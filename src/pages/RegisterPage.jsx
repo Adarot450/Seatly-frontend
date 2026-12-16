@@ -126,7 +126,7 @@ function RegisterPage() {
       <div className="text-center">
         <Link
           to="/"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.02em] text-muted hover:text-espresso"
+          className="tap inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.02em] text-muted hover:text-espresso"
         >
           <span aria-hidden="true">←</span>
           Continue browsing as Guest

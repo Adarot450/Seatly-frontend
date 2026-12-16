@@ -88,7 +88,7 @@ function SeatHeatmapChart({ events, className }) {
     >
       <div className="overflow-x-auto">
         <div className="flex min-w-[560px] flex-col gap-2">
-          <div className="flex items-end gap-3 text-[11px] font-semibold tracking-[0.04em] text-muted uppercase">
+          <div className="flex items-end gap-3 text-[11px] max-sm:text-xs font-semibold tracking-[0.04em] text-muted uppercase">
             <span className="w-40 shrink-0 sm:w-56">Event · stage side first</span>
             <div className="flex flex-1 gap-1">
               {headerLabels.map((label) => (

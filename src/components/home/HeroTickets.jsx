@@ -43,7 +43,7 @@ function HeroTicket({ event, slot, index, onActive }) {
           <EventImage src={event.imageUrl} alt="" className="h-full w-28 shrink-0" />
           <div className="flex min-w-0 flex-1 flex-col justify-between p-5">
             <div>
-              <p className="text-[11px] font-bold tracking-[0.12em] text-vermilion uppercase">{event.category}</p>
+              <p className="text-[11px] max-sm:text-xs font-bold tracking-[0.12em] text-vermilion uppercase">{event.category}</p>
               <p className="line-clamp-2 font-headline text-2xl leading-7 font-extrabold uppercase">{event.title}</p>
             </div>
             <div>
@@ -122,7 +122,7 @@ function Countdown({ event, label }) {
       className="relative z-40 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/15 bg-white/10 p-3 text-white shadow-2xl backdrop-blur-xl sm:px-5"
     >
       <div className="min-w-0 flex-1 basis-32">
-        <p className="flex items-center gap-2 text-[11px] font-bold tracking-[0.12em] uppercase">
+        <p className="flex items-center gap-2 text-[11px] max-sm:text-xs font-bold tracking-[0.12em] uppercase">
           <span className="size-2 rounded-full bg-brand-red motion-safe:animate-pulse" aria-hidden="true" />
           {label}
         </p>
@@ -151,7 +151,7 @@ export function NextTicket({ event }) {
       className="flex overflow-hidden rounded-2xl bg-surface text-espresso shadow-2xl shadow-black/50 focus-visible:ring-4 focus-visible:ring-vermilion/60 focus-visible:outline-none sm:hidden"
     >
       <div className="min-w-0 flex-1 p-3">
-        <p className="text-[11px] font-bold tracking-[0.12em] text-vermilion uppercase">Next up · {event.category}</p>
+        <p className="text-[11px] max-sm:text-xs font-bold tracking-[0.12em] text-vermilion uppercase">Next up · {event.category}</p>
         <p className="truncate font-headline text-lg font-extrabold uppercase">{event.title}</p>
         <p className="font-mono text-xs font-semibold tabular-nums">
           {formatPrice(event.ticketPrice)} · {formatEventTime(event.eventDate)} · Book seats →

@@ -77,7 +77,7 @@ function AdminSidebar() {
         </button>
       </div>
 
-      <Link to="/" className={`inline-flex items-center gap-2 self-start rounded text-sm font-semibold text-muted hover:text-espresso lg:hidden ${focusRing}`}>
+      <Link to="/" className={`tap inline-flex items-center gap-2 self-start rounded text-sm font-semibold text-muted hover:text-espresso lg:hidden ${focusRing}`}>
         <Icon name="arrow_back" className="text-[18px]" />
         Back to site
       </Link>

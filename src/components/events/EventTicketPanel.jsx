@@ -67,7 +67,7 @@ function EventTicketPanel({ event, hasStarted }) {
             Select Seats
             <Icon name="arrow_forward" className="text-[18px]" />
           </Button>
-          <p className="text-center text-[11px] leading-4 text-muted">
+          <p className="text-center text-[11px] max-sm:text-xs leading-4 text-muted">
             Zero booking fees. Up to {MAX_SEATS_PER_BOOKING} seats per booking, one digital QR ticket.
           </p>
         </>
