@@ -149,7 +149,7 @@ function Ticket({ booking, state, holderName, flipped = false, ref }) {
               <div className="flex flex-col">
                 <span className="text-xs leading-4 text-muted">Ticket no.</span>
                 <span className="font-mono text-lg leading-7 font-semibold tracking-[0.08em] text-vermilion">{code}</span>
-                <span className="font-mono text-[10px] leading-4 text-muted">Issued {formatEventDay(booking.bookingDate)}</span>
+                <span className="font-mono text-[10px] max-sm:text-xs leading-4 text-muted">Issued {formatEventDay(booking.bookingDate)}</span>
               </div>
               <div aria-hidden="true" className="ticket-barcode h-10 w-28 shrink-0 text-espresso/70 sm:w-40" />
             </div>

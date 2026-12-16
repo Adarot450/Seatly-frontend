@@ -11,7 +11,7 @@ const variants = {
 }
 
 const sizes = {
-  sm: 'min-h-10',
+  sm: 'min-h-10 pointer-coarse:min-h-11',
   md: 'min-h-11',
 }
 

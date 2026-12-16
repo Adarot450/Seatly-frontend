@@ -6,7 +6,7 @@ import Logo from '../ui/Logo.jsx'
 
 const CURRENT_YEAR = new Date().getFullYear()
 
-const linkClass = 'text-sm text-muted transition-colors hover:text-vermilion'
+const linkClass = 'tap text-sm text-muted transition-colors hover:text-vermilion'
 const headingClass = 'mb-3 text-xs font-bold tracking-[0.14em] uppercase'
 
 const explore = [
@@ -62,7 +62,7 @@ function SiteFooter() {
         </div>
         <nav aria-label="Footer">
           <p className={headingClass}>Explore</p>
-          <ul className="flex flex-col gap-2">
+          <ul className="flex flex-col gap-2 pointer-coarse:gap-0">
             {explore.map(([label, to]) => (
               <li key={to}>
                 <Link to={to} className={linkClass}>
@@ -74,7 +74,7 @@ function SiteFooter() {
         </nav>
         <nav aria-label="Categories">
           <p className={headingClass}>Categories</p>
-          <ul className="grid grid-cols-2 gap-2">
+          <ul className="grid grid-cols-2 gap-2 pointer-coarse:gap-y-0">
             {categories.map(({ value }) => (
               <li key={value}>
                 <Link to={categoryPath(value)} className={linkClass}>
@@ -88,10 +88,10 @@ function SiteFooter() {
       </div>
       <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-outline-variant px-4 py-5 text-xs text-muted">
         <p>© {CURRENT_YEAR} Seatly</p>
-        <Link to="/terms" className="hover:text-vermilion">
+        <Link to="/terms" className="tap hover:text-vermilion">
           Terms
         </Link>
-        <Link to="/privacy" className="hover:text-vermilion">
+        <Link to="/privacy" className="tap hover:text-vermilion">
           Privacy
         </Link>
       </div>

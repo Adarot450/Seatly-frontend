@@ -36,7 +36,7 @@ function LegendItem({ state, label }) {
 function QuickPick({ onPick }) {
   const [count, setCount] = useState(2)
   const stepClass =
-    'flex size-9 items-center justify-center rounded-md text-espresso transition-colors hover:bg-surface-container focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none disabled:opacity-40'
+    'flex size-9 pointer-coarse:size-11 items-center justify-center rounded-md text-espresso transition-colors hover:bg-surface-container focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none disabled:opacity-40'
   return (
     <div className="flex items-center gap-2">
       <div role="group" aria-label="Number of seats for best available" className="flex items-center rounded-lg border border-outline-variant">
@@ -59,7 +59,7 @@ function QuickPick({ onPick }) {
       <button
         type="button"
         onClick={() => onPick(count)}
-        className="min-h-9 rounded-lg bg-espresso px-3 text-sm font-semibold text-alabaster transition-colors hover:bg-vermilion hover:text-on-accent focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:ring-offset-2 focus-visible:outline-none"
+        className="min-h-9 pointer-coarse:min-h-11 rounded-lg bg-espresso px-3 text-sm font-semibold text-alabaster transition-colors hover:bg-vermilion hover:text-on-accent focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:ring-offset-2 focus-visible:outline-none"
       >
         Find best {count === 1 ? 'seat' : 'seats'}
       </button>

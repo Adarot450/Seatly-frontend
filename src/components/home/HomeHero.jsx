@@ -102,7 +102,7 @@ function HomeHero({ onSearch, events, isLoading }) {
                 </li>
               ))}
             </ul>
-            <Link to="/#categories" preventScrollReset className="font-semibold text-white underline underline-offset-4 hover:text-blush">
+            <Link to="/#categories" preventScrollReset className="tap font-semibold text-white underline underline-offset-4 hover:text-blush">
               Browse categories
             </Link>
           </motion.div>

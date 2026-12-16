@@ -32,7 +32,7 @@ function FormField({ label, hint, error, type = 'text', ...inputProps }) {
           type={isPassword && revealed ? 'text' : type}
           aria-invalid={Boolean(error)}
           aria-describedby={describedBy}
-          className={`${inputClass} ${error ? errorClass : okClass} ${isPassword ? 'pr-11 pl-3.5' : 'px-3.5'}`}
+          className={`${inputClass} ${error ? errorClass : okClass} ${isPassword ? 'pr-12 pl-3.5' : 'px-3.5'}`}
           {...inputProps}
         />
         {isPassword && (
@@ -41,7 +41,7 @@ function FormField({ label, hint, error, type = 'text', ...inputProps }) {
             onClick={() => setRevealed((value) => !value)}
             aria-label={revealed ? 'Hide password' : 'Show password'}
             aria-pressed={revealed}
-            className="absolute right-1 flex size-9 items-center justify-center rounded-lg text-muted hover:text-espresso focus-visible:ring-2 focus-visible:ring-vermilion/30 focus-visible:outline-none"
+            className="absolute right-1 flex size-9 pointer-coarse:size-11 items-center justify-center rounded-lg text-muted hover:text-espresso focus-visible:ring-2 focus-visible:ring-vermilion/30 focus-visible:outline-none"
           >
             <EyeIcon open={!revealed} />
           </button>

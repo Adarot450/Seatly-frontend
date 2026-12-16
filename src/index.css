@@ -107,6 +107,26 @@
 }
 
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+/* Phones held sideways. */
+@custom-variant short (@media (max-height: 500px));
+
+/* Gives a small text link a finger-sized hit area on touch screens. */
+@utility tap {
+  @media (pointer: coarse) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+}
+
+/* iOS zooms the page when a field under 16px is focused. Unlayered, so it wins over text-sm. */
+@media (pointer: coarse) {
+  input:not([type='checkbox'], [type='radio']),
+  select,
+  textarea {
+    font-size: 1rem;
+  }
+}
 
 /*
  * Night mode keeps the same warm palette, dimmed to cocoa and cream, with vermilion brightened

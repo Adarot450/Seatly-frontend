@@ -21,7 +21,7 @@ function BookingSummary({ event, selectedSeats, holdExpiresAt, onRemoveSeat, onC
       <div className="flex gap-4 border-b border-outline-variant pb-4">
         <EventImage src={event.imageUrl} alt={event.title} className="size-16 shrink-0 rounded-lg" />
         <div className="flex min-w-0 flex-col gap-0.5">
-          <span className="text-[11px] leading-[14px] font-semibold tracking-[0.03em] text-vermilion uppercase">
+          <span className="text-[11px] max-sm:text-xs leading-[14px] font-semibold tracking-[0.03em] text-vermilion uppercase">
             {event.category}
           </span>
           <h2 className="truncate font-sans text-base leading-6 font-semibold">{event.title}</h2>
@@ -56,7 +56,7 @@ function BookingSummary({ event, selectedSeats, holdExpiresAt, onRemoveSeat, onC
                   type="button"
                   onClick={() => onRemoveSeat(seat)}
                   aria-label={`Remove row ${seat.rowLabel}, seat ${seat.seatNumber}`}
-                  className="inline-flex items-center gap-1 rounded-md bg-surface-container px-2 py-1 font-mono text-[11px] leading-4 text-espresso transition-colors hover:bg-blush focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none"
+                  className="inline-flex items-center gap-1 rounded-md bg-surface-container px-2 py-1 font-mono text-[11px] max-sm:text-xs leading-4 text-espresso transition-colors hover:bg-blush focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none"
                 >
                   {seatLabel(seat)}
                   <Icon name="close" className="text-[12px] text-muted" />
@@ -86,7 +86,7 @@ function BookingSummary({ event, selectedSeats, holdExpiresAt, onRemoveSeat, onC
         {count === 0 ? 'Review seats' : `Review ${pluralSeats(count).toLowerCase()}`}
       </Button>
 
-      <p className="text-center text-[11px] leading-4 text-muted">
+      <p className="text-center text-[11px] max-sm:text-xs leading-4 text-muted">
         Zero booking fees. One digital QR ticket covers all your seats.
       </p>
     </aside>

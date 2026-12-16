@@ -84,7 +84,7 @@ function EventAbout({ event }) {
           />
           <div className="flex flex-wrap items-center justify-between gap-3 p-5">
             <p className="text-sm font-semibold">{event.location}</p>
-            <a href={mapUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-sm font-semibold text-vermilion hover:text-brand-red">
+            <a href={mapUrl} target="_blank" rel="noreferrer" className="tap inline-flex items-center gap-1 text-sm font-semibold text-vermilion hover:text-brand-red">
               <Icon name="map" className="text-[18px]" />
               Open in Google Maps
             </a>
@@ -101,7 +101,7 @@ function EventAbout({ event }) {
             <li key={line}>{line}</li>
           ))}
         </ul>
-        <Link to="/help" className="self-start text-sm font-semibold text-vermilion hover:text-brand-red">
+        <Link to="/help" className="tap self-start text-sm font-semibold text-vermilion hover:text-brand-red">
           More questions? Read the help page
         </Link>
       </Reveal>
