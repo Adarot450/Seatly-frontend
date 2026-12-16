@@ -9,7 +9,7 @@ const td = 'px-4 py-4 align-middle'
 function EventBreakdownTable({ events }) {
   return (
     <div className="relative overflow-x-auto rounded-xl border border-outline-variant bg-surface">
-      <table className="w-full min-w-[760px] text-sm">
+      <table className="stack-table w-full text-sm">
         <caption className="sr-only">Sales and occupancy per event</caption>
         <thead className="border-b border-outline-variant bg-surface-container-low">
           <tr>
@@ -23,7 +23,7 @@ function EventBreakdownTable({ events }) {
         <tbody className="divide-y divide-outline-variant">
           {events.map((event) => (
             <tr key={event.eventId} className="transition-colors duration-[120ms] hover:bg-surface-container-low">
-              <td className={td}>
+              <td data-wide className={td}>
                 <Link
                   to={`/admin/events/${event.eventId}/edit`}
                   className="font-semibold text-espresso hover:text-vermilion focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none"
@@ -32,10 +32,10 @@ function EventBreakdownTable({ events }) {
                 </Link>
                 <p className="mt-0.5 text-xs text-muted">{formatEventDateLong(event.eventDate)}</p>
               </td>
-              <td className={td}>
+              <td data-label="Status" className={td}>
                 <EventStatusBadge isActive={event.isActive} />
               </td>
-              <td className={`${td} w-56`}>
+              <td data-wide className={`${td} w-56`}>
                 <div className="flex items-center justify-between gap-2 text-xs text-muted tabular-nums">
                   <span>
                     {event.bookedSeats} / {event.totalSeats} seats
@@ -44,8 +44,8 @@ function EventBreakdownTable({ events }) {
                 </div>
                 <OccupancyBar rate={event.occupancyRate} label={`${event.title} occupancy`} className="mt-1.5" />
               </td>
-              <td className={`${td} text-right tabular-nums`}>{event.confirmedBookings}</td>
-              <td className={`${td} text-right font-semibold tabular-nums`}>{formatPrice(event.revenue)}</td>
+              <td data-label="Bookings" className={`${td} text-right tabular-nums`}>{event.confirmedBookings}</td>
+              <td data-label="Revenue" className={`${td} text-right font-semibold tabular-nums`}>{formatPrice(event.revenue)}</td>
             </tr>
           ))}
         </tbody>
