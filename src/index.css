@@ -325,4 +325,7 @@
   .stack-table tr {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+  .stack-table td[data-wide] {
+    grid-column: span 2;
+  }
 }

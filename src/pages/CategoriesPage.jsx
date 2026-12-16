@@ -15,7 +15,7 @@ import { toDateParam } from '../lib/format.js'
 const PAGE_SIZE = 9
 
 const chip =
-  'inline-flex shrink-0 items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-semibold transition-colors duration-[120ms] focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none'
+  'inline-flex shrink-0 items-center gap-1.5 rounded-full border px-4 py-2 pointer-coarse:min-h-11 text-sm font-semibold transition-colors duration-[120ms] focus-visible:ring-2 focus-visible:ring-vermilion/40 focus-visible:outline-none'
 const idleChip = 'border-outline-variant bg-surface text-espresso hover:bg-surface-container-low'
 
 // Switch category without going back; the row scrolls sideways on phones.

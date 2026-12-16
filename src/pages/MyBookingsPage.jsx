@@ -50,7 +50,7 @@ function BookingTabs({ activeTab, counts, onChange }) {
             tabIndex={isActive ? 0 : -1}
             onClick={() => onChange(tab.id)}
             onKeyDown={handleKeyDown}
-            className={`border-b-2 pb-3 text-sm font-semibold tracking-[0.01em] whitespace-nowrap transition-colors duration-[120ms] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vermilion/40 ${
+            className={`pointer-coarse:min-h-11 border-b-2 pb-3 text-sm font-semibold tracking-[0.01em] whitespace-nowrap transition-colors duration-[120ms] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vermilion/40 ${
               isActive ? 'border-vermilion text-vermilion' : 'border-transparent text-muted hover:text-espresso'
             }`}
           >
